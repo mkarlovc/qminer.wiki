@@ -19,3 +19,8 @@ QMiner is build on top of GLib library (src/glib). QMiner also requires the foll
 + [Code Documentation](http://agava.ijs.si/~blazf/qminer/)
 + [GLib Code Documentation](http://agava.ijs.si/~blazf/glib/)
 + [Store Serialization Format](wiki/Store-Serialization-Format)
+
+Acknowledgement
+---------------
+
+Parts of the library were developed under [XLike FP7 project](http://www.xlike.org/).
