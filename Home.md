@@ -7,7 +7,7 @@ Documentation
 + [Example](wiki/Example)
 + [JavaScript API](wiki/JavaScript)
 + [Store definition](wiki/Store-definition)
-+ [Query Language](wiki/QueryLang)
++ [Query Language](wiki/Query-Language)
 + [Configuration](wiki/Configuration)
 
 Codebase
@@ -17,4 +17,5 @@ QMiner is build on top of GLib library (src/glib). QMiner also requires the foll
 
 + [Architecture](wiki/Architecture)
 + [Code Documentation](http://agava.ijs.si/~blazf/qminer/)
-+ [Store Serialization Format](wiki/SerializationFormat)
++ [GLib Code Documentation](http://agava.ijs.si/~blazf/glib/)
++ [Store Serialization Format](wiki/Store-Serialization-Format)
