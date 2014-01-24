@@ -6,7 +6,7 @@ Documentation
 + [Quick Start](wiki/Introduction)
 + [Example](wiki/Example)
 + [JavaScript API](wiki/JavaScript)
-+ [Store definition](wiki/StoreDef)
++ [Store definition](wiki/Store-definition)
 + [Query Language](wiki/QueryLang)
 + [Configuration](wiki/Configuration)
 
