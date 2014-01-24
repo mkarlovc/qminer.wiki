@@ -1,1 +1,20 @@
-Welcome to the qminer wiki!
+QMiner is an analytics platform for large-scale real-time streams containing structured and unstructured data. It is designed to for scaling to millions of instances on high-end commodity hardware, providing efficient storage, retrieval and analytics mechanisms with real-time response.
+
+Documentation
+------------------
+
++ [Quick Start](wiki/Introduction)
++ [Example](wiki/Example)
++ [JavaScript API](wiki/JavaScript)
++ [Store definition](wiki/StoreDef)
++ [Query Language](wiki/QueryLang)
++ [Configuration](wiki/Configuration)
+
+Codebase
+--------
+
+QMiner is build on top of GLib library (src/glib). QMiner also requires the following external libararies, that are included in the repository: [libuv](https://github.com/joyent/libuv) and [V8 3.18](https://code.google.com/p/v8/).
+
++ [Architecture](wiki/Architecture)
++ [Code Documentation](http://agava.ijs.si/~blazf/qminer/)
++ [Store Serialization Format](wiki/SerializationFormat)
