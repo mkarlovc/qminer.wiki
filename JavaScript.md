@@ -9,9 +9,17 @@ JavaScript API requires [initialized work environment](Introduction).
 The documentation is organized in the following sections:
 - [Libraries](#libraries)
 - [Core QMiner objects](#core-qminer-objects)
-- Stream aggregates
-- Feature extraction
-- Machine learning
+  - [QMiner](#qminer)
+  - [Store](#store)
+  - [Record set](#record-set)
+  - [Record](#record)
+  - [Trigger](#trigger)
+  - [Index key](#index-key)
+- [Aggregates](#aggregates)
+- [Stream aggregates](#stream-aggregates)
+- [Analytics](#analytics)
+  - [Feature extraction](#feature-extraction)
+  - [Machine learning](#machine-learning)
 - HTTP server and client
 - File system
 - System (console, process)
@@ -40,9 +48,12 @@ import "util.js"
 QMiner (`qm`) is the core object in the API and is available in any script.
 
 **Properties**:
+
 - `a = qm.args` -- array of command-line arguments used to start current QMiner instance (TODO: move it to `process` object)
+- `qm.analytics` -- object containing analytics functions; details are in [Analytics](#analytics) section
 
 **Functions**:
+
 - `s = qm.store(storeName)` -- store with name `storeName`; `null` when no such store
 - `a = qm.getStoreList()` -- an array listing all existing stores
 - `qm.createStore(storeDef)` -- create new store(s) based on given [definition](Store Definition)
@@ -65,6 +76,7 @@ var record = store[1234];
 ```
 
 **Properties**:
+
 - `store.name` -- name of the store
 - `store.empty` -- `true` when store is empty
 - `store.length` -- number of records in the store
@@ -74,14 +86,18 @@ var record = store[1234];
 - `store.keys` -- array of all the [index keys](#index-key)
 
 **Functions**:
+
 - `store.add(record)` -- add `record` to the store 
 - `store.addTrigger(trigger)` -- add `trigger` to the store triggers
 - `r = store[recordId]` -- get record with ID `recordId`; returns `null` when no such record exists
 - `r = store.rec(recordName)` -- get record named `recordName`; returns `null` when no such record exists
 - `rs = store.sample(sampleSize)` -- create a record set containing a random sample of `sampleSize` records
 - `key = store.key(keyName)` -- get [index key](#index-key) named `keyName`
+- `store.addStreamAggr(TypeName, Parameters);` -- add new [stream aggregate](#stream-aggregates) of type `TypeName` to the store; stream aggregate is passed `Parameters` JSon in the constructor
+- `sa = store.getStreamAggr(Name)` -- returns current value of stream aggregate `Name`
 
 **Examples**:
+
 ```JavaScript
 // adding new record
 qm.store("Movies").add({
@@ -110,11 +126,59 @@ for (var i = 0; i < rs.length; i++) {
 
 ### Record set
 
+Record set holds a subset of records from a store. Records are stored in a vector. It can also hold a vector of [aggregates](#aggregates), which were computed over the records from the set.
+
+**Properties**:
+
+- `rs.store` -- store of the records
+- `rs.empty` -- `true` when record set is empty
+- `rs.length` -- number of records in the set
+- `rs.weighted` -- true when records in the set are assigned weights
+
+**Functions**:
+
+- `crs = rs.clone()` -- creates new instance of record set
+- `jrs = rs.join(JoinName)` -- executes a join `JoinName` on the records in the set, result is another record set
+- `jrs = rs.join(JoinName, SampleSize)` -- executes a join `JoinName` on a sample of `SampleSize` records in the set, result is another record set
+- `aggr = rs.aggr()` -- returns an array of all the [aggregates](#aggregates) contained in the records set
+- `aggr = rs.aggr(Query)` -- creates a new [aggregate](#aggregates) based on the `Query` parameters
+- `rs.trunc(Recs)` -- truncate to first `Recs` record
+- `srs = rs.sample(Recs)` -- create new record set by randomly sampling `Recs` records
+- `rs.shuffle(Seed)` -- shuffle order using random seed `Seed`
+- `rs.reverse()` -- reverse record order
+- `rs.sortById(Asc)` -- sort records according to record id; if `Asc > 0` sorted in ascending order
+- `rs.sortByFq(Asc)` -- sort records according to weight; if `Asc > 0` sorted in ascending order
+- `rs.sortByFq(FieldName, Asc)` -- sort records according to value of field `FieldName`; if `Asc > 0` sorted in ascending order
+- `rs.sort(comparator)` -- sort records according to `comparator` callback
+- `rs.filterById(minId, maxId)` -- keeps only records with ids between `minId` and `maxId`
+- `rs.filterByFq(minFq, maxFq)` -- keeps only records with weight between `minFq` and `maxFq`
+- `rs.filterByField(FieldName, minVal, maxVal)` -- keeps only records with numeric value of field `FieldName` between `minVal` and `maxVal`
+- `rs.filterByField(FieldName, Val)` -- keeps only records with string value of field `FieldName` equal to `Val`
+- `rs.filter(filter)` -- keeps only records that pass `filter` callback
+
+**Examples**:
+
+```JavaScript
+TODO
+```
+
 ### Record
+
+**Properties**:
+
+**Functions**:
+
+**Examples**:
+
+```JavaScript
+TODO
+```
 
 ### Trigger
 
 ### Index Key
+
+## Aggregates
 
 ## Stream Aggregates
 
@@ -144,6 +208,8 @@ Numeric Aggregate (+ Time Num Stream Aggregate)
 Numeric Groupped Aggregate (+ Time Num Stream Aggregate)
  - groupJoin - json describing one or more joinst to get to the grouping store
  - groupField - field around which numeric aggregates should be computed, if missing record name or ID is used
+
+## Analytics
 
 ### Feature Extractors
 
@@ -197,7 +263,7 @@ var ftrSpace = qm.newFeatureSpace([
   { $type: 'numeric', source: { store: 'Movies' }, field: 'Rating', normalize: true }
 ]);
 
-### Analytics
+### Machine Learning
 
 feature space
  - fs = qm.analytics.newFeatureSpace([... feature extractor JSon definitions ...])
