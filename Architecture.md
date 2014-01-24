@@ -1,7 +1,8 @@
 QMiner provides and integration of NoSQL-like storage backend with machine learning algorithms. The integration allows for sharing of resources between analytics and storage layers, reducing the redundancy in data structure. For example, free-text index and vector-space model can share the pre-processing (tokenization, normalization, etc.) and vocabulary, result in lower memory footprint and lower latency when operating on streaming data.
 
 QMiner architecture consists of several layers:
-![alt text][arch.png].
+
+![alt text](arch.png).
 
 The data is located at the bottom of the architecture diagram, and is stored either externally (e.g. in a database) or internally. Data Layer accesses the data through adapters, which must expose the data sources through a predefined interface. Data Layer provides efficient access to the data by indexing the records, and providing means to sample given a distribution over the records. Analytics layer provides support to define and construct feature vectors out of records and implements several machine learning algorithms, which can be applied to them. All implemented algorithms leverage the support provided by Data Layer. The system can be accessed via JavaScript API, located in the top layer.
 
@@ -12,7 +13,8 @@ The system is fully developed in C++, and can run on Linux or Windows.
 The basic Data Layer abstractions are similar to databases. The data is organized around stores (tables). One data point inside a store corresponds to a record (row or instance) and one record consists of one or more fields (columns or features). An application can have more stores. Each record is assigned a unique 64 bit ID. The store is required to implement fast retrieval of records using the ID, preferably in constant time. 
 
 Example store:
-[alt text][store.png]
+
+![alt text](store.png)
 
 The data can be stored in external database, or internally in QMiner. When data is stored externally, a C++ adapter needs to be written, which exposed in accordance with the above abstraction. When data is stored internally, data schema needs to be defined, which declares the stores, fields and their types. Details on how schema is defined and what data types it supports are given in [Store Definition](Store-definition)
 
@@ -52,7 +54,8 @@ QMiner contains the following stream aggregates, which work online on a data str
 Feature extractors are one of the core elements in QMiner. They can take a record, and transform it into a sparse feature vector. Feature vectors can either be consumed outside QMiner by the application, or internally using aggregators and machine learning algorithms. This abstraction enables support for both structured and unstructured data. Figure 3 shows an implementation of a typical machine learning scenario in QMiner.
 
 Typical learning pipeline in QMiner:
-[alt text](ftrext.png)
+
+![alt text](ftrext.png)
 
 There are two types of feature extractors. The primary feature extractor provides feature vector directly. Secondary feature extractors can combine the outputs of several primary or secondary feature extractors.
 
