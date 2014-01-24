@@ -1,0 +1,1 @@
+The central object in QMiner is Base
