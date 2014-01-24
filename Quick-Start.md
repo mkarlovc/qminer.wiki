@@ -2,6 +2,7 @@ Installation
 ------------
 
 Follow the following procedure to clone, build and test QMiner build:
+
 1. Clone to local repository
 2. Checkout and build third party libraries (V8, libuv)
 3. Build GLib and QMiner
