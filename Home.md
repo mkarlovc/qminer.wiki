@@ -3,7 +3,7 @@ QMiner is an analytics platform for large-scale real-time streams containing str
 Documentation
 ------------------
 
-+ [Quick Start](wiki/Introduction)
++ [Quick Start](wiki/Quick-Start)
 + [Example](wiki/Example)
 + [JavaScript API](wiki/JavaScript)
 + [Store definition](wiki/Store-definition)
