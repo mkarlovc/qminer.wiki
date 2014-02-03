@@ -182,6 +182,7 @@ TODO
 
 ## Stream Aggregates
 
+```
 Stream Aggregate:
  - type - aggregate type
  - name - aggregate name
@@ -208,11 +209,13 @@ Numeric Aggregate (+ Time Num Stream Aggregate)
 Numeric Groupped Aggregate (+ Time Num Stream Aggregate)
  - groupJoin - json describing one or more joinst to get to the grouping store
  - groupField - field around which numeric aggregates should be computed, if missing record name or ID is used
+```
 
 ## Analytics
 
 ### Feature Extractors
 
+```
 Feature extractor:
  - type -- which implementation to use [random, numeric, categorical, multinomial, text, join, pair]
  - source: -- from where are input records 
@@ -286,3 +289,4 @@ kmeans
      - k - number of clusters
      - maxIterations - max. number of iterations, stops sooner if convergence
      - randomSeed - 
+```
