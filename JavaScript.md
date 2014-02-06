@@ -259,11 +259,11 @@ Pair:
  - second -- JSon defining second feature extractor
 
 var ftrSpace = qm.newFeatureSpace([ 
-  { $type: 'text', source: { store: 'Movies' }, field: 'Title' },
-  { $type: 'text', source: { store: 'Movies' }, field: 'Plot' },
-  { $type: 'join', source: { store: 'Movies' }, join: 'Actor' },
-  { $type: 'join', source: { store: 'Movies' }, join: 'Director' },
-  { $type: 'numeric', source: { store: 'Movies' }, field: 'Rating', normalize: true }
+  { type: 'text', source: { store: 'Movies' }, field: 'Title' },
+  { type: 'text', source: { store: 'Movies' }, field: 'Plot' },
+  { type: 'join', source: { store: 'Movies' }, join: 'Actor' },
+  { type: 'join', source: { store: 'Movies' }, join: 'Director' },
+  { type: 'numeric', source: { store: 'Movies' }, field: 'Rating', normalize: true }
 ]);
 
 ### Machine Learning
