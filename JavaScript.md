@@ -250,6 +250,8 @@ BagOfWords:
    * object
       - type -- which stemmer to use [porter, none]
       - realWord -- true to use real word surrfice forms and not stemms
+ - mode -- how are multi-record cases merde
+   * string [ concatenate, centroid]
 
 Join:
  - bucketSize -- size of bucket in which we group consecutive records, default is 1
