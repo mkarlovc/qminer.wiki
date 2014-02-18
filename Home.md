@@ -1,5 +1,7 @@
 QMiner is an analytics platform for large-scale real-time streams containing structured and unstructured data. It is designed to for scaling to millions of instances on high-end commodity hardware, providing efficient storage, retrieval and analytics mechanisms with real-time response.
 
+**[Main project homepage](http://qminer.ijs.si/)**
+
 QMiner is developed in collaboration between [AILab](http://ailab.ijs.si/) at [Jozef Stefan Institute](http://www.ijs.si/) and [Quintelligence](http://quintelligence.com).
 
 Documentation
