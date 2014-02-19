@@ -267,9 +267,11 @@ var ftrSpace = qm.newFeatureSpace([
   { type: 'join', source: { store: 'Movies' }, join: 'Director' },
   { type: 'numeric', source: { store: 'Movies' }, field: 'Rating', normalize: true }
 ]);
+```
 
 ### Machine Learning
 
+```
 feature space
  - fs = qm.analytics.newFeatureSpace([... feature extractor JSon definitions ...])
  - fs.updateRecord(record)
@@ -292,3 +294,16 @@ kmeans
      - maxIterations - max. number of iterations, stops sooner if convergence
      - randomSeed - 
 ```
+
+### Time object
+
+Wrapper around TTm.
+
+Properties:
+ - `tm.string` - string representation of time
+ - `tm.timestamp` - unix timestamp representation of time (seconds since 1970)
+
+Functions:
+ - `tm.add(val, unit)` - adds `val` to the time; `unit` defines the unit of `val`, options are `second` (default), `minute`, `hour`, and `day`.
+ - `tm.sub(val, unit)` - subtracts `val` from the time; `unit` defines the unit, same as in `add`
+ - `tm.toJSON()` - returns json representation of time
