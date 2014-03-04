@@ -260,7 +260,7 @@ Pair:
  - first -- JSon defining first feature extractor
  - second -- JSon defining second feature extractor
 
-var ftrSpace = qm.newFeatureSpace([ 
+var ftrSpace = qm.analytics.newFeatureSpace([ 
   { type: 'text', source: { store: 'Movies' }, field: 'Title' },
   { type: 'text', source: { store: 'Movies' }, field: 'Plot' },
   { type: 'join', source: { store: 'Movies' }, join: 'Actor' },
