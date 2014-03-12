@@ -209,6 +209,11 @@ Numeric Aggregate (+ Time Num Stream Aggregate)
 Numeric Groupped Aggregate (+ Time Num Stream Aggregate)
  - groupJoin - json describing one or more joinst to get to the grouping store
  - groupField - field around which numeric aggregates should be computed, if missing record name or ID is used
+
+Ema Aggregate
+ - emaType - interpolation used in ema [previous, linear, next]
+ - invterval - time interval for definition of decay
+ - initWindow - time window of requiered values for initialization
 ```
 
 ## Analytics
