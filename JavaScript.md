@@ -216,8 +216,9 @@ Time series tick [timeSeriesTick]
 
 Ema Aggregate [ema]
  - emaType - interpolation used in ema [previous, linear, next]
- - invterval - time interval for definition of decay
- - initWindow - time window of requiered values for initialization
+ - interval - time interval for definition of decay (milliseconds)
+ - initWindow - time window of requiered values for initialization (milliseconds)
+ - inAggr - input aggregate implementig time series interface (E.g. tick)
 ```
 
 ## Analytics
