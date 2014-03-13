@@ -219,6 +219,16 @@ Ema Aggregate [ema]
  - interval - time interval for definition of decay (milliseconds)
  - initWindow - time window of requiered values for initialization (milliseconds)
  - inAggr - input aggregate implementig time series interface (E.g. tick)
+
+Resampler [resampler]
+ - outStore - where to store resampled records
+ - timestamp - field from input store providing time
+ - fields - array of fields to be interpolated
+   - name - name of the field (must be of type float)
+   - interpolator - type of interpolator to use [previous]
+ - createStore - true when outStore should be first created, default is false
+ - start - time when the interpolation starts
+ - interval - number of milliseconds between resampled records
 ```
 
 ## Analytics
