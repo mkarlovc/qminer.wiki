@@ -248,7 +248,7 @@ Random:
  - seed -- random seed, default 0
 
 Numeric:
- - normalize -- normalize values between 0.0 and 1.0, default is true
+ - normalize -- normalize values between 0.0 and 1.0, default is false
  - field -- name of the field from which to take the value
 
 Categorical:
