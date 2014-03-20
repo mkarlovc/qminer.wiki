@@ -265,6 +265,9 @@ Multinomial:
  - field -- name of the field from which to take the value
 
 BagOfWords:
+ - normalize -- normalize resulting vector of the extractor to have L2 norm 1.0, default is true
+ - weight -- type of weighting used for scoring terms. Options: none (1 if term occurs, 0 otherwise), tf (term frequency in the document), idf (inverse document frequency in the document), tfidf (default, product of tf and idf score)
+ - hashDimension -- (optional) hashing code to set fixed dimensionality, all values are hashed (TStr::GetPrimHashCd()) and divided modulo hashDimension to get corresponding dimension. 
  - field -- name of the field from which to take the value
  - stopwords -- default is english
    * string -- pre-defined stopword list [en, si, es, de]
