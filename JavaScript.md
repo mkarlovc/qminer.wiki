@@ -282,6 +282,10 @@ BagOfWords:
       - realWord -- true to use real word surrfice forms and not stemms
  - mode -- how are multi-record cases merde
    * string [ concatenate, centroid]
+ - stream -- details on forgetting old IDFs when running on stream
+   * field -- (optional) field name which is providing timestamp, if missing system time is used
+   * factor -- forgetting factor, by which old IDFs are multiplied after each iteration
+   * interval -- time between iterations when factor is applied, standard JSon time format is used to specify the interval duration (TODO: link describing TTm::GetMSecsFromJsonVal format)
 
 Join:
  - bucketSize -- size of bucket in which we group consecutive records, default is 1
