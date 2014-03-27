@@ -1,6 +1,6 @@
-QMiner functionality is accessible through a JavaScript API. The JavaScript environment is in some ways similar to Node.js, but omits any functionality not necessary for QMiner's core tasks. The API includes a simple HTTP srever with RESTful web-service support for defining application specific web-service APIs.
+QMiner functionality is accessible through a JavaScript API. The JavaScript environment is similar to Node.js, but omits any functionality not necessary for QMiner's core tasks. The API includes a simple HTTP server with RESTful web-service support for defining application specific web-service APIs.
 
-The JavaScript API is implemented using [V8 JavaScript Engine](https://code.google.com/p/v8/), which lives in the same process as core QMiner objects. This allows for fast manipulation of QMiner objects, since data is moved from C++ to JavaScript and back only when needed.
+The JavaScript API is implemented using [V8 JavaScript Engine](https://code.google.com/p/v8/), which lives in the same process as core QMiner objects. This allows for fast manipulation of QMiner objects, since data is moved from C++ to JavaScript and back only when needed. Currently, version 3.18 of V8 is used.
 
 JavaScript API requires [initialized work environment](Introduction).
 
@@ -26,20 +26,30 @@ The documentation is organized in the following sections:
 
 ## Libraries
 
-Scripts can load external libraries using `import` keyword, similar to C `include` keyword, followed by the name of the library to import. The library is imported by replacing the `import` statement with the the code from the imported library using a preprocessor.
+Scripts can load external libraries or modules in the same way as Node.js.
 
-Libraries are loaded from two places. The first is project's library folder (`src/lib/`) and the second is QMiner library folder (`QMINER_HOME/lib/`). Project's library folder has priority in case the library with the same name exists in both places.
-
-The QMiner system comes with the following libraries (their functionality is assumed imported in the following sections):
-- `util.js` -- adds several improvements to `qm`, `http` and other objects.
-- `test.js` -- support for writing unit tests
-
-Example:
+Library is loaded using `require` function:
 ```JavaScript
-import "util.js"
+var test = require('testModule.js');
 ```
 
-> There is a plan underway to replace `import` with `require` in an implementation similar to Node.js
+Modules export functionality by defining properties or functions on the `exports` object, for example (taken from Node.js documentation):
+```JavaScript
+var PI = Math.PI;
+exports.area = function (r) {
+  return PI * r * r;
+};
+exports.circumference = function (r) {
+  return 2 * PI * r;
+};
+```
+
+Libraries are loaded from two places. The first is project's library folder (`src/lib/`) and the second is QMiner library folder (`QMINER_HOME/lib/`). Project's library folder has priority in case the library with the same name exists in both places. Some libraries are implemented in C++, for example `analytics` and `time`.
+
+The QMiner system comes with the following libraries:
+- `analytics` -- main API for analytics techniques
+- `time` -- wrapper around user-friendly date-time object
+- `assert.js` -- support for writing unit tests
 
 ## Core QMiner objects
 
@@ -307,13 +317,13 @@ var ftrSpace = qm.analytics.newFeatureSpace([
 
 ```
 feature space
- - fs = qm.analytics.newFeatureSpace([... feature extractor JSon definitions ...])
+ - fs = require('analytics').newFeatureSpace([... feature extractor JSon definitions ...])
  - fs.updateRecord(record)
  - fs.updateRecords(record set)
  - fs.finishUpdate()
 
 svm
- - model = qm.analytics.trainSvmClassifier(ftrSpace, positive record set, negative record set, {c:1.0, j:1.0})
+ - model = require('analytics').trainSvmClassifier(ftrSpace, positive record set, negative record set, {c:1.0, j:1.0})
    - parameters
      - c - svm cost parameter (default is 1.0)
      - j - factor to multiply svm cost parameter for postiive examples with (default is 1.0)
@@ -322,20 +332,25 @@ svm
  - fs = model.featureSpace -- returnrs feature space used by SVM model
 
 kmeans
- - [record sets] = qm.analytics.trainKMeans(ftrSpace, record set, {k: 10, maxIterations: 10, randomSeed: 1})
+ - [record sets] = require('analytics').trainKMeans(ftrSpace, record set, {k: 10, maxIterations: 10, randomSeed: 1})
    - parameters:
      - k - number of clusters
      - maxIterations - max. number of iterations, stops sooner if convergence
      - randomSeed - 
+
+recursive linear regression
+ - model = require('analytics').recLogReg(...);
 ```
 
 ### Time object
 
-Wrapper around TTm.
+Wrapper around TTm. Used as return for `DateTime` field type. New one can be created using `require('time')`.
 
 Properties:
  - `tm.string` - string representation of time
  - `tm.timestamp` - unix timestamp representation of time (seconds since 1970)
+ - `tm.now` - returns new time object representing current local time
+ - `tm.nowUTC` - returns new time object represented current UTC time
 
 Functions:
  - `tm.add(val, unit)` - adds `val` to the time; `unit` defines the unit of `val`, options are `second` (default), `minute`, `hour`, and `day`.
