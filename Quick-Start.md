@@ -69,6 +69,6 @@ Once the engine starts, it creates a server listening on the specified port, def
 
 For more details check the following resources:
 + [JavaScript API](JavaScript)
-+ [Store definition](StoreDef)
++ [Store definition](Store-definition)
 + [Query Language](Query-Language)
 + [Configuration](Configuration)
