@@ -60,7 +60,7 @@ QMiner (`qm`) is the core object in the API and is available in any script.
 **Properties**:
 
 - `a = qm.args` -- array of command-line arguments used to start current QMiner instance (TODO: move it to `process` object)
-- `qm.analytics` -- object containing analytics functions; details are in [Analytics](#analytics) section
+- `qm.sysStat` -- statistics about system and qminer process (E.g. memory consumption).
 
 **Functions**:
 
