@@ -12,6 +12,7 @@ Documentation
 + [JavaScript API](wiki/JavaScript)
 + [Store definition](wiki/Store-definition)
 + [Query Language](wiki/Query-Language)
++ [Stream Aggregate](Stream-Aggregates)
 + [Configuration](wiki/Configuration)
 
 Codebase
