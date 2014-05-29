@@ -222,12 +222,12 @@ several functions from linear algebra.
 - `la.printVec(vec)` -- print the vector in the console, `vec` can be int or float vector
 - `la.printArray(arr)` -- print the javascript array `arr` in the console
 - `la.printMat(matrix)` -- print the `matrix` (dense or sparse) in the console as a dense matrix
-`x = la.genRandom()` -- `x` is a sample from a standard normal random variable
-`vec = la.genRandomVector(dim)` -- `vec` is a dense vector whose elements are independent samples from a standard normal random variable and whos dimension is `dim`
-`p = la.genRandomPerm(k)` -- returns a permutation of `k` elements. `p` is a javascript array of integers
-`i = la.randInt(n)` -- returns an integer `i` which is randomly selected from the set of integers `[0, ..., n-1]`
-`vec = la.randIntVec(n, k)` -- returns a JS array `vec`, which is a sample of `k` numbers from `[0,...,n-1]`, sampled without replacement. `k` must be smaller or equal to `n`
-`mat = la.genRandomMatrix(rows, cols)` -- `mat` is a dense matrix whose elements are independent samples from a standard normal random variable, with `rows` rows and `cols` columns (integers)
+- `x = la.genRandom()` -- `x` is a sample from a standard normal random variable
+- `vec = la.genRandomVector(dim)` -- `vec` is a dense vector whose elements are independent samples from a standard normal random variable and whos dimension is `dim`
+- `p = la.genRandomPerm(k)` -- returns a permutation of `k` elements. `p` is a javascript array of integers
+- `i = la.randInt(n)` -- returns an integer `i` which is randomly selected from the set of integers `[0, ..., n-1]`
+- `vec = la.randIntVec(n, k)` -- returns a JS array `vec`, which is a sample of `k` numbers from `[0,...,n-1]`, sampled without replacement. `k` must be smaller or equal to `n`
+- `mat = la.genRandomMatrix(rows, cols)` -- `mat` is a dense matrix whose elements are independent samples from a standard normal random variable, with `rows` rows and `cols` columns (integers)
 
 ### Vector
 
