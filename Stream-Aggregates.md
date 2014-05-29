@@ -1,10 +1,10 @@
 Description of parameters for declaring new stream aggregates
 
-## Stream Aggregate
+### Stream Aggregate
  - type - aggregate type
  - name - aggregate name
 
-## Time Stream Aggregate
+### Time Stream Aggregate
  - store - store name (implicit when called on a store in JavaScript API)
  - timeField - time field name
  - window 
@@ -12,26 +12,26 @@ Description of parameters for declaring new stream aggregates
      - units: second, minute, hour, day
      - number of miliseconds
 
-## Time Num Stream Aggregate (+ Time Stream Aggregate)
+### Time Num Stream Aggregate (+ Time Stream Aggregate)
  - field - numeric field name
 
-## Time Item Stream Aggregate (+ Time Stream Aggregate)
+### Time Item Stream Aggregate (+ Time Stream Aggregate)
  - join - json describing one or more joins (if null, no join)
  - field - item field name
 
-## Count Aggregate (+ Time Stream Aggregate)
+### Count Aggregate (+ Time Stream Aggregate)
 
-## Time series tick [timeSeriesTick]
+### Time series tick [timeSeriesTick]
  - timestamp - field name providing time (must be datetime)
  - value - field name providing value (must be float)
 
-## Ema Aggregate [ema]
+### Ema Aggregate [ema]
  - emaType - interpolation used in ema [previous, linear, next]
  - interval - time interval for definition of decay (milliseconds)
  - initWindow - time window of requiered values for initialization (milliseconds)
  - inAggr - input aggregate implementig time series interface (E.g. tick)
 
-## Resampler [resampler]
+### Resampler [resampler]
  - outStore - where to store resampled records
  - timestamp - field from input store providing time
  - fields - array of fields to be interpolated
