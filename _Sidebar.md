@@ -1,4 +1,4 @@
-Documentation
+Documentation:
 + [Home](Home)
 + [Quick Start](wiki/Quick-Start)
 + [Example](wiki/Example)
