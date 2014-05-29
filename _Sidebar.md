@@ -1,18 +1,18 @@
 Documentation:
-+ [Home](Home)
-+ [Quick Start](wiki/Quick-Start)
-+ [Example](wiki/Example)
-+ [JavaScript API](wiki/JavaScript)
-+ [Store Definition](wiki/Store-definition)
-+ [Query Language](wiki/Query-Language)
-+ [Stream Aggregates](wiki/Stream-Aggregates)
-+ [Feature Extractors](wiki/Feature-Extractors)
-+ [Configuration](wiki/Configuration)
++ [Home](https://github.com/qminer/qminer/wiki/Home)
++ [Quick Start](https://github.com/qminer/qminer/wiki/Quick-Start)
++ [Example](https://github.com/qminer/qminer/wiki/Example)
++ [JavaScript API](https://github.com/qminer/qminer/wiki/JavaScript)
++ [Store Definition](https://github.com/qminer/qminer/wiki/Store-definition)
++ [Query Language](https://github.com/qminer/qminer/wiki/Query-Language)
++ [Stream Aggregates](https://github.com/qminer/qminer/wiki/Stream-Aggregates)
++ [Feature Extractors](https://github.com/qminer/qminer/wiki/Feature-Extractors)
++ [Configuration](https://github.com/qminer/qminer/wiki/Configuration)
 
 Links:
 + [QMiner Homepage](http://qminer.ijs.si/)**
-+ [Architecture](wiki/Architecture)
++ [Architecture](https://github.com/qminer/qminer/wiki/Architecture)
 + [C++ Code Documentation](http://agava.ijs.si/~blazf/qminer/)
 + [GLib Code Documentation](http://agava.ijs.si/~blazf/glib/)
-+ [Store Serialization Format](wiki/Store-Serialization-Format)
++ [Store Serialization Format](https://github.com/qminer/qminer/wiki/Store-Serialization-Format)
 
