@@ -10,7 +10,7 @@ Documentation:
 + [Configuration](https://github.com/qminer/qminer/wiki/Configuration)
 
 Links:
-+ [QMiner Homepage](http://qminer.ijs.si/)**
++ [QMiner Homepage](http://qminer.ijs.si/)
 + [Architecture](https://github.com/qminer/qminer/wiki/Architecture)
 + [C++ Code Documentation](http://agava.ijs.si/~blazf/qminer/)
 + [GLib Code Documentation](http://agava.ijs.si/~blazf/glib/)
