@@ -25,10 +25,10 @@ for example (taken from Node.js documentation):
 ```JavaScript
 var PI = Math.PI;
 exports.area = function (r) {
-return PI build build_hootsuite deprecated doc docjs doxyblock.py Doxyfile Doxyfile-tmp genJSdoc.sh gui lib log-doxygen.txt Makefile Makefile.config nbproject qm.a qminer.sln qminer.vcxproj qminer.vcxproj.filters README.md readme.txt src test r build build_hootsuite deprecated doc docjs doxyblock.py Doxyfile Doxyfile-tmp genJSdoc.sh gui lib log-doxygen.txt Makefile Makefile.config nbproject qm.a qminer.sln qminer.vcxproj qminer.vcxproj.filters README.md readme.txt src test r;
+return PI * r * r;
 };
 exports.circumference = function (r) {
-return 2 build build_hootsuite deprecated doc docjs doxyblock.py Doxyfile Doxyfile-tmp genJSdoc.sh gui lib log-doxygen.txt Makefile Makefile.config nbproject qm.a qminer.sln qminer.vcxproj qminer.vcxproj.filters README.md readme.txt src test PI build build_hootsuite deprecated doc docjs doxyblock.py Doxyfile Doxyfile-tmp genJSdoc.sh gui lib log-doxygen.txt Makefile Makefile.config nbproject qm.a qminer.sln qminer.vcxproj qminer.vcxproj.filters README.md readme.txt src test r;
+return 2 * PI * r;
 };
 ```
 
@@ -218,7 +218,7 @@ several functions from linear algebra.
 - `mat = la.newSpMat(rowIdxV, colIdxV, valV)` -- creates an sparse matrix based on two int vectors `rowIdxV` (row indices) and `colIdxV` (column indices) and float vector of values `valV`
 - `mat = la.newSpMat(a, r)` -- creates an sparse matrix with `r` rows (optional parameter), where `a` is a javascript array of arrays that correspond to sparse matrix columns and each column is a javascript array of arrays corresponding to nonzero elements. Each element is an array of size 2, where the first number is an int (row index) and the second value is a number (value). Example: `mat = linalg.newSpMat([[[0, 1.1], [1, 2.2], [3, 3.3]], [[2, 1.2]]], { "rows": 4 });`
 - `mat = la.newSpMat({"rows":r, "cols":c}) --- creates a sparse matrix with `c` columns and `r` rows, which should be integers
-- `res = la.svd(mat, k, {"iter":iter, "tol":tol})` -- Computes a truncated svd decomposition mat ~ U S V^T. `mat` is a sparse or dense matrix, integer `k` is the number of singular vectors, optional parameter object contains integer number of iterations `iter` (default 2) and the tolerance number `tol` (default 1e-6). The outpus are stored as two dense matrices: `res.U`, `res.V` and a dense float vector `res.s`.
+- `res = la.svd(mat, k, {"iter":iter, "tol":tol})` -- Computes a truncated svd decomposition mat ~ U S V^T.  `mat` is a sparse or dense matrix, integer `k` is the number of singular vectors, optional parameter object contains integer number of iterations `iter` (default 2) and the tolerance number `tol` (default 1e-6). The outpus are stored as two dense matrices: `res.U`, `res.V` and a dense float vector `res.s`.
 - `la.printVec(vec)` -- print the vector in the console, `vec` can be int or float vector
 - `la.printArray(arr)` -- print the javascript array `arr` in the console
 - `la.printMat(matrix)` -- print the `matrix` (dense or sparse) in the console as a dense matrix
