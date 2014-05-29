@@ -9,7 +9,7 @@ which lives in the same process as core QMiner objects. This allows for fast man
 of QMiner objects, since data is moved from C++ to JavaScript and back only when needed.
 Currently, version 3.18 of V8 is used.
 
-JavaScript API requires [initialized work environment](Introduction).
+JavaScript API requires [initialized work environment](Quick-Start).
 
 ## Libraries
 
@@ -129,8 +129,8 @@ console.log(rec.Name + " (" + rec.Gender + ")");
 ### Record set
 
 Record set holds a subset of records from a store. Records are stored in a vector.
-It can also hold a vector of [aggregates](#aggregates), which were computed over the
-records from the set.
+It can also hold a vector of aggregates, which were computed over the records from
+the set.
 
 **Functions and properties:**
 
@@ -142,8 +142,8 @@ records from the set.
 - `crs = rs.clone()` -- creates new instance of record set
 - `jrs = rs.join(JoinName)` -- executes a join `JoinName` on the records in the set, result is another record set
 - `jrs = rs.join(JoinName, SampleSize)` -- executes a join `JoinName` on a sample of `SampleSize` records in the set, result is another record set
-- `aggr = rs.aggr()` -- returns an array of all the [aggregates](#aggregates) contained in the records set
-- `aggr = rs.aggr(Query)` -- creates a new [aggregate](#aggregates) based on the `Query` parameters
+- `aggr = rs.aggr()` -- returns an array of all the aggregates contained in the records set
+- `aggr = rs.aggr(Query)` -- creates a new aggregates based on the `Query` parameters
 - `rs.trunc(Recs)` -- truncate to first `Recs` record
 - `srs = rs.sample(Recs)` -- create new record set by randomly sampling `Recs` records
 - `rs.shuffle(Seed)` -- shuffle order using random seed `Seed`
