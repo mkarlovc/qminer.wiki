@@ -241,6 +241,122 @@ var intv = la.newIntVec(); //empty vector
 ```
 
 
+**Functions and properties:**
+
+- `x = vec.at(elN)` -- gets the value `x` at index `elN` of vector `vec` (0-based indexing)
+- `x = vec[elN]; vec[elN] = y` -- get value `x` at index `elN`, set value at index `elN` to `y` of vector `vec`(0-based indexing)
+- `vec.put(elN, y)` -- set value at index `elN` to `y` of vector `vec`(0-based indexing)
+- `vec.push(y)` -- append value `y` to vector `vec`
+- `vec.pushV(vec2)` -- append vector `vec2` to vector `vec`. Implemented for integer and float vectors.
+- `x = vec.sum()` -- sums the elements of `vec`
+- `idx = vec.getMaxIdx()` -- returns the integer index `idx` of the maximal element in `vec`
+- `vec2 = vec.sort(asc)` -- `vec2` is a sorted copy of `vec`. `asc=true` sorts in ascending order (equivalent `sort()`), `asc`=false sorts in descending order
+- `res = vec.sortPerm(asc)` -- returns a sorted copy of the vector in `res.vec` and the permutation `res.perm`. `asc=true` sorts in ascending order (equivalent `sortPerm()`), `asc`=false sorts in descending order
+- outer: outer product
+- inner: inner product
+- plus: add vectors
+- minus: subtract vectors
+- multiply: scalar multiply
+- normalize: INPLACE : normalizes the vector, returns undefined
+- length: gets vector length
+- print: print vector
+- diag: get diagonal matrix
+- spDiag: get sparse diagonal matrix
+- norm: get norm
+- sparse: Gets a sparse representation
+
+### Matrix (dense matrix)
+
+Matrix is a double 2D array implemented in glib/base/ds.h. 
+Using the global `la` object, dense matrices are generated in several ways:
+
+```JavaScript
+var fltv = la.newVec(); //empty matrix
+// refer to la.newMat function for alternative ways to generate dense matrices
+```
+
+
+**Functions and properties:**
+
+- at: get element
+- put: set element, returns undefined
+- multiply: matrix * scalar, matrix * vector, matrix * matrix
+- multiplyT: matrix' * scalar, matrix' * vector, matrix' * matrix
+- plus: matrix + matrix
+- minus: matrix - matrix
+- transpose: returns the transpose of a matrix
+- solve: solves a linear system A x = y. Input: y, Output: x
+- rowNorms: get row norms
+- colNorms: get col norms
+- normalizeCols: INPLACE : changes the matrix by normalizing columns, return undefined
+- sparse: get sparse column matrix
+- frob: get frobenious norm
+- rows: get number of rows
+- cols: get number of columns
+- printStr: get print matrix string
+- print: print matrix
+- rowMaxIdx: get the index of the maximum element in a given row
+- colMaxIdx: get the index of the maximum element in a given col
+- getCol: get a copy of a given column
+- setCol: set a column given a vector
+- getRow: get a copy of a given row
+- setRow: set a row given a vector
+
+### SpVector (sparse vector)
+
+Sparse vector is an array of (int,double) pairs that represent column indices and values (TIntFltKdV is implemented in glib/base/ds.h.)
+Using the global `la` object, sparse vectors can be generated in the following ways:
+
+```JavaScript
+var spVec = la.newSpVec(); //empty vector
+// refer to la.newSpVec for alternative ways to generate sparse vectors
+```
+
+
+**Functions and properties:**
+
+- at: get element
+- put: set element, returns undefined
+- sum: sum elements
+- inner:inner product
+- multiply:scalar multiply
+- normalize:INPLACE : normalizes the vector, returns undefined
+- nnz:gets the number of nonzero elements
+- dim:gets the number of nonzero elements
+- print:print
+- norm:norm
+- full:full
+
+### SpMatrix (sparse column matrix)
+
+SpMatrix is a sparse matrix represented as a dense vector of sparse vectors which correspond to matrix columns (TVec<TIntFltKdV>, implemented in glib/base/ds.h.)
+Using the global `la` object, sparse matrices are generated in several ways:
+
+```JavaScript
+var spMat = la.newSpMat(); //empty matrix
+// refer to la.newSpMat function for alternative ways to generate sparse matrices
+```
+
+
+**Functions and properties:**
+
+- at:get element
+- put:set element, returns undefined
+- []:index
+- push:add a sparse column vector to the matrix
+- multiply:matrix * scalar, matrix * vector, matrix * matrix
+- multiplyT:matrix' * scalar, matrix' * vector, matrix' * matrix
+- plus:matrix + matrix
+- minus:matrix - matrix
+- transpose:returns the transpose of a matrix
+- colNorms:get column norms
+- normalizeCols:INPLACE : changes the matrix by normalizing columns, return undefined
+- full:get dense matrix
+- frob:get frobenious norm
+- rows:get number of rows
+- cols:get number of columns
+- print:print
+
 ## Analytics.js
 
 Analytics algorithms for working with records stored in
