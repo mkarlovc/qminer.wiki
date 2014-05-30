@@ -1,6 +1,8 @@
 Documentation:
 + [Home](https://github.com/qminer/qminer/wiki/Home)
 + [Quick Start](https://github.com/qminer/qminer/wiki/Quick-Start)
+  + [Linux Installation](https://github.com/qminer/qminer/wiki/Installation-in-Linux)
+  + [Windows Installation](https://github.com/qminer/qminer/wiki/Installation-in-Windows)
 + [Example](https://github.com/qminer/qminer/wiki/Example)
 + [JavaScript API](https://github.com/qminer/qminer/wiki/JavaScript)
 + [Store Definition](https://github.com/qminer/qminer/wiki/Store-definition)
