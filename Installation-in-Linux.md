@@ -55,8 +55,8 @@ Run tests to make sure build process succeeded:
 ## Running
 
 QMiner requires the following environment variable
-- `QMINER_HOME` that points to $QMINER_DIR/build
-- `PATH` to include $QMINER_HOME
+- `QMINER_HOME` that points to `$QMINER_DIR/build`
+- `PATH` to include `$QMINER_HOME`
 
 Example, assumes we are currently at the cloned repository:
 ```bash
