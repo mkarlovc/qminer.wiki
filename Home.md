@@ -8,6 +8,8 @@ Documentation
 ------------------
 
 + [Quick Start](wiki/Quick-Start)
+  + [Linux Installation](wiki/Installation-in-Linux)
+  + [Windows Installation](wiki/Installation-in-Windows)
 + [Example](wiki/Example)
 + [JavaScript API](wiki/JavaScript)
 + [Store definition](wiki/Store-definition)
