@@ -8,7 +8,7 @@ Follow the following procedure to clone, build and test QMiner build:
 3. Build GLib and QMiner
 4. Run tests
 
-```
+```bash
 git clone git@github.com:qminer/qminer.git
 cd qminer
 make lib
