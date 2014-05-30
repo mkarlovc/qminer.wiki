@@ -10,10 +10,15 @@ Follow the following procedure to clone, build and test QMiner build:
 
 ```
 git clone git@github.com:qminer/qminer.git
+cd qminer
 make lib
 make
 ./test/javascript/test.sh
 ```
+
+For more detailed installation check the following instructions:
+- [Linux installation](Installation-in-Linux)
+- [Windows installation](Installation-in-Windows)
 
 The result is located in the project build directory (`./build`), which contains the following files and directories:
  - *qm* - QMiner executable
