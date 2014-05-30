@@ -20,5 +20,8 @@ libuv-build.bat
 ## Running
 Edit USER environmental variables for your account, create a variable QMINER_HOME and set it to the path of your qminer/build folder. Create or edit PATH in user variables and add the path to qminer/build folder. (restart Visual Studio!)
 
-go to qminer/test/javascript
-run: test.bat
+Go to qminer root folder.
+```bash
+cd test/javascript
+test.bat
+```
