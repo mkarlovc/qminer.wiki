@@ -18,7 +18,7 @@ libuv-build.bat
 - open qminer.sln in the qminer root folder (don't update VC++ compiler and libraries!) and build it
 
 ## Running
-Edit USER environmental variables for your account, create a variable QMINER_HOME and set it to the path of your qminer/build folder. Create or edit PATH in user variables and add the path to qminer/build folder. (restart Visual Studio!)
+Edit USER environmental variables for your account, create a variable QMINER_HOME and set it to the path of your qminer/build folder. Create or edit PATH in user variables and add the path to qminer/build folder. Restart Visual Studio.
 
 Go to qminer root folder.
 ```bash
