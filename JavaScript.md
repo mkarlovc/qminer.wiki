@@ -237,6 +237,7 @@ several functions from linear algebra.
 - `vec = la.copyIntArrayToVec(arr)` -- copies a JS array of integers `arr` into an integer vector `vec`
 - `vec = la.copyFltArrayToVec(arr)` -- copies a JS array of numbers `arr` into a float vector `vec`
 - `la.saveMat(X, fout)` -- writes a matrix `X` to output file stream `fout`
+- `la.conjgrad(A,b,x)` -- solves the system A*x = b, where `A` is a matrix (sparse or dense) and `b` and `x` are dense vectors
 
 ### Vector
 
@@ -256,23 +257,23 @@ var intv = la.newIntVec(); //empty vector
 - `x = vec[elN]; vec[elN] = y` -- get value `x` at index `elN`, set value at index `elN` to `y` of vector `vec`(0-based indexing)
 - `vec.put(elN, y)` -- set value at index `elN` to `y` of vector `vec`(0-based indexing)
 - `vec.push(y)` -- append value `y` to vector `vec`
-- `vec.pushV(vec2)` -- append vector `vec2` to vector `vec`. Implemented for integer and float vectors.
+- `vec.pushV(vec2)` -- append vector `vec2` to vector `vec`. Implemented for integer and float vectors. Implemented for dense float vectors.
 - `x = vec.sum()` -- sums the elements of `vec`
 - `idx = vec.getMaxIdx()` -- returns the integer index `idx` of the maximal element in `vec`
 - `vec2 = vec.sort(asc)` -- `vec2` is a sorted copy of `vec`. `asc=true` sorts in ascending order (equivalent `sort()`), `asc`=false sorts in descending order
-- `res = vec.sortPerm(asc)` -- returns a sorted copy of the vector in `res.vec` and the permutation `res.perm`. `asc=true` sorts in ascending order (equivalent `sortPerm()`), `asc`=false sorts in descending order
-- outer: outer product
-- inner: inner product
-- plus: add vectors
-- minus: subtract vectors
-- multiply: scalar multiply
-- normalize: INPLACE : normalizes the vector, returns undefined
-- length: gets vector length
-- print: print vector
-- diag: get diagonal matrix
-- spDiag: get sparse diagonal matrix
-- norm: get norm
-- sparse: Gets a sparse representation
+- `res = vec.sortPerm(asc)` -- returns a sorted copy of the vector in `res.vec` and the permutation `res.perm`. `asc=true` sorts in ascending order (equivalent `sortPerm()`), `asc`=false sorts in descending order. Implemented for dense float vectors.
+- `mat = vec1.outer(vec2)` -- the dense matrix `mat` is a rank-1 matrix obtained by multiplying `vec1 * vec2^T`. Implemented for dense float vectors. 
+- `x = vec1.inner(vec2)` -- `x` is the standard dot product between vectors `vec1` and `vec2`. Implemented for dense float vectors.
+- `vec3 = vec1.plus(vec2)` --`vec3` is the sum of vectors `vec1` and `vec2`. Implemented for dense float vectors.
+- `vec3 = vec1.minus(vec2)` --`vec3` is the difference of vectors `vec1` and `vec2`. Implemented for dense float vectors.
+- `vec2 = vec1.multiply(a)` --`vec2` is a vector obtained by multiplying vector `vec1` with a scalar (number) `a`. Implemented for dense float vectors.
+- `vec.normalize();` -- normalizes the vector `vec` (inplace operation). Implemented for dense float vectors.
+- `len = vec.length` -- integer `len` is the length of vector `vec`
+- `vec.print()` -- print vector in console
+- `D = vec.diag()` -- `D` is a diagonal dense matrix whose diagonal equals `vec`. Implemented for dense float vectors.
+- `D = vec.spDiag()` -- `D` is a diagonal sparse matrix whose diagonal equals `vec`. Implemented for dense float vectors.
+- `x = vec.norm()` -- `x` is the Euclidean norm of `vec`. Implemented for dense float vectors.
+- `vec2 = vec.sparse()` -- `vec2` is a sparse vector representation of dense vector `vec`. Implemented for dense float vectors.
 
 ### Matrix (dense matrix)
 
@@ -365,6 +366,9 @@ var spMat = la.newSpMat(); //empty matrix
 - rows:get number of rows
 - cols:get number of columns
 - print:print
+- `la.spMat` -- the prototype object for sparse column matrices
+- `spMat.toString()` -- displays rows, columns and number of non-zero elements of a sparse column matrix `spMat`
+- `var n = spMat.nnz();` -- `n` is the number of non-zero elements of sparse column matrix `spMat`
 
 ## Analytics.js (use require)
 
@@ -606,7 +610,7 @@ New one can be created using `tm = require('time')`.
 **Functions and properties:**
 
 - `tm.string` -- string representation of time (e.g. 2014-05-29T10:09:12)
-- `tm.string` -- string representation of date (e.g. 2014-05-29)
+- `tm.dateString` -- string representation of date (e.g. 2014-05-29)
 - `tm.timestamp` -- unix timestamp representation of time (seconds since 1970)
 - `tm.year`
 - `tm.month`
