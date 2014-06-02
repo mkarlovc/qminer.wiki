@@ -21,7 +21,7 @@ Example how to use linear algebra functionality. The example covers building vec
 
 ## Twitter.js
 
-Example how to use perform text mining (feature spaces, active learning, classification) and record set filtering. It also applies a record set aggregate that builds communication graphs based on collections of Twitter messages (Twitter specific qminer aggregate)
+Example how to perform text mining (feature spaces, active learning, classification) and record set filtering. It also applies an aggregate that builds communication graphs based on collections of Twitter messages (Twitter specific qminer aggregate)
 
  - [Documentation](http://htmlpreview.github.io/?https://raw.github.com/qminer/qminer/master/docjs/twitter.html)
  - [Code](https://github.com/qminer/qminer/tree/master/examples/twitter)
