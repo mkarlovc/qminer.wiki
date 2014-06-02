@@ -19,3 +19,10 @@ Example how to use linear algebra functionality.
  - [Documentation](http://htmlpreview.github.io/?https://raw.github.com/qminer/qminer/master/docjs/linalg.html)
  - [Code](https://github.com/qminer/qminer/tree/master/examples/linalg)
 
+## Twitter.js
+
+Example how to use active learning on tweets.
+
+ - [Documentation](http://htmlpreview.github.io/?https://raw.github.com/qminer/qminer/master/docjs/twitter.html)
+ - [Code](https://github.com/qminer/qminer/tree/master/examples/twitter)
+
