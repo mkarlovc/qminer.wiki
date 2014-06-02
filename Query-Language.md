@@ -151,9 +151,9 @@ At the moment the following aggregates are supported (joins are optional in all 
   // histogram
   { type: "histogram", field: <field_name>, join: <join_name>, buckets: <number_of_buckets> },
   // piechart
-  { type: "piechart", field: <field_name>, join: <join_name> },
+  { type: "count", field: <field_name>, join: <join_name> },
   // piechart (aggregates by intersecting with the given key)
-  { type: "piechart", key: <key_name>, join: <join_name> },
+  { type: "count", key: <key_name>, join: <join_name> },
   // keywords
   { type: "keywords", field: <field_name>, join: <join_name>, sample: <sample_size_for_aggregate> },
   // timeline
