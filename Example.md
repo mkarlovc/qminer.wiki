@@ -11,3 +11,11 @@ Example showing resampling, enrichment and prediction on time series data.
 
  - [Documentation](http://htmlpreview.github.io/?https://raw.github.com/qminer/qminer/master/docjs/timeseries.html)
  - [Code](https://github.com/qminer/qminer/tree/master/examples/timeseries)
+
+## Linalg.js
+
+Example how to use linear algebra functionality.
+
+ - [Documentation](http://htmlpreview.github.io/?https://raw.github.com/qminer/qminer/master/docjs/linalg.html)
+ - [Code](https://github.com/qminer/qminer/tree/master/examples/linalg)
+
