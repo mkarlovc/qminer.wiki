@@ -41,7 +41,7 @@ sudo update-alternatives --config gcc
 
 Clone and build QMiner:
 ```bash
-git clone git@github.com:qminer/qminer.git
+git clone https://github.com/qminer/qminer.git
 cd qminer
 make lib
 make
