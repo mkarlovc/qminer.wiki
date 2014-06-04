@@ -49,8 +49,7 @@ make
 
 Run tests to make sure build process succeeded:
 ```bash
-cd test/javascript
-./test.sh
+./test/javascript/test.sh
 ```
 
 ## Running
