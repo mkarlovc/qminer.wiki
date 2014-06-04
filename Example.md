@@ -26,3 +26,9 @@ Example showing how to perform text mining (feature spaces, active learning, cla
  - [Documentation](http://htmlpreview.github.io/?https://raw.github.com/qminer/qminer/master/docjs/twitter.html)
  - [Code](https://github.com/qminer/qminer/tree/master/examples/twitter)
 
+## HoeffdingTree.js
+
+Example showing how to use hoeffding tree classifier.
+
+ - [Documentation](http://htmlpreview.github.io/?https://raw.github.com/qminer/qminer/master/docjs/ht.html)
+ - [Code](https://github.com/qminer/qminer/tree/master/examples/hoeffdingtree)
