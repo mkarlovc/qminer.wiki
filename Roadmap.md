@@ -1,5 +1,5 @@
-Features
-D3 visualizations
+## Features
+### D3 visualizations
 
 Deployment issues
 Linux: get rid of gcc 4.6 dependency (build it with the latest gcc)
