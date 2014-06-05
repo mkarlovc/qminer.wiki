@@ -29,6 +29,8 @@ QMiner is build on top of GLib library (src/glib). QMiner also requires the foll
 + [Store Serialization Format](wiki/Store-Serialization-Format)
 
 Issues and roadmap
+------------------
+
 + [Roadmap](wiki/Roadmap)
 
 Acknowledgement
