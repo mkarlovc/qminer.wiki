@@ -35,6 +35,7 @@ By default, each QMiner project is assumed to have the following structure
  - src/ - directory containing JavaScript code of core files
  - src/lib/ - directory with project specific JavaScript libraries ('require')
  - sandbox/ - host for directories available to JavaScript libraries
+ - www/ - if present, this directory is automatically mapped to http://localhost/www/
  - *qm.conf* - configuration file (QMiner creates one for you if nothing is there)
 
 
