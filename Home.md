@@ -2,8 +2,6 @@ QMiner is an analytics platform for large-scale real-time streams containing str
 
 **[The main project homepage](http://qminer.ijs.si/)**
 
-QMiner is developed in collaboration between [AILab](http://ailab.ijs.si/) at [Jozef Stefan Institute](http://www.ijs.si/) and [Quintelligence](http://quintelligence.com).
-
 Documentation
 ------------------
 
