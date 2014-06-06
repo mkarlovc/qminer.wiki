@@ -17,6 +17,7 @@ Documentation
 + [Stream Aggregates](wiki/Stream-Aggregates)
 + [Feature Extractors](wiki/Feature-Extractors)
 + [Configuration](wiki/Configuration)
++ [Restore and Failover](https://github.com/qminer/qminer/wiki/Restore-and-Failover)
 
 Codebase
 --------
