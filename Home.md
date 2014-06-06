@@ -33,8 +33,3 @@ Issues and roadmap
 ------------------
 
 + [Roadmap](wiki/Roadmap)
-
-Acknowledgement
----------------
-
-Parts of the library were developed under [XLike FP7 project](http://www.xlike.org/).
