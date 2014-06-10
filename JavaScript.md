@@ -259,6 +259,7 @@ var intv = la.newIntVec(); //empty vector
 - `x = vec[elN]; vec[elN] = y` -- get value `x` at index `elN`, set value at index `elN` to `y` of vector `vec`(0-based indexing)
 - `vec.put(elN, y)` -- set value at index `elN` to `y` of vector `vec`(0-based indexing)
 - `vec.push(y)` -- append value `y` to vector `vec`
+- `vec.unshift(y)` -- insert value `y` to the begining of vector `vec`. Returns the length of the modified array.
 - `vec.pushV(vec2)` -- append vector `vec2` to vector `vec`. Implemented for dense integer and dense float vectors.
 - `x = vec.sum()` -- sums the elements of `vec`
 - `idx = vec.getMaxIdx()` -- returns the integer index `idx` of the maximal element in `vec`
@@ -416,8 +417,11 @@ To start using it must be loaded using `var analytics = require('analytics.js');
     if target field string or string vector, the result is a SVM classification model,
     and if target field is a float, the result is a SVM regression model; resulting 
     model has the following functions:
+  - `model.target` -- array of categories for which we have models
   - `result = model.predict(record)` -- creates feature vector from `record`, sends it
     through the model and returns the result as an array of scores.
+  - `result = model.predictTop(record)` -- creates feature vector from `record`, 
+    sends it through the model and returns the top ranked label.
   - `model.save(fout)` -- saves the model to `fout` output stream
 - `analytics.loadBatchModel(fin)` -- loads batch model frm input stream `fin`
 - `model = new analytics.activeLearner(ftrSpace, textField, recSet, nPos, nNeg, query)`
