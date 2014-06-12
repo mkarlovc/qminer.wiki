@@ -741,7 +741,9 @@ New one can be created using `tm = require('time')`.
 - `tm.toJSON()` -- returns json representation of time    
 - `date = tm.parse(`2014-05-29T10:09:12`) -- parses string and returns it
     as Date-Time object
+
 ## Other libraries
+
 
 ## twitter.js (use require)
 
