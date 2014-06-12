@@ -2,7 +2,16 @@
 - User interface:
   - Reusable D3 visualizations for common scenarios (time series, histograms, bar charts, maps, etc.)
   - Administrative interface for monitoring stores, resources, etc.
+- TStore API
+  - Iterator going backwards
+  - Sampling that does not start with record set GetAllRecSet() (works fast on big stores)
 - JavaScript APIs:
+  - Add methods to store:
+    - `store.first` -- returns record with lowest ID
+    - `store.first(n)` -- returns `n` records with lowest IDs
+    - `store.last` -- returns record with highest ID
+    - `store.last(n)` -- returns `n` records with highest IDs
+    - `store.map(callback)` -- same as recordSet.map, implemented using store iterator
   - Upgrade stream aggregate base and stream aggregates to full JavaScript objects
   - Add ability to create new stream aggregates in JavaScript
 - Analytic layer
