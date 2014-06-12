@@ -745,11 +745,13 @@ New one can be created using `tm = require('time')`.
 ## Other libraries
 
 
-## twitter.js (use require)
+### twitter.js (use require)
 
-Utilities and store definition for working with Twitter data.
-
+Utilities and store definition for working with Twitter data. 
 The library must be loaded using `var twitter = require('twitter.js');`.
+
+**Functions and properties:**
+
 - `var twitterDef = new twitter.TwitterStore()` -- returns a Twitter store definition JSON object `twitterDef`. The JSON array contains four store definitions: Tweets, Users, HashTags and Pages
 - `var Parser = new twitter.Parser()` -- creates an object that converts between raw Twitter JSON objects and qminer store compatible JSON objects. Exposes:
   - `obj = twitter.Parser.rawJsonToStoreJson(raw)` -- transforms a raw JSON object (result of twitter crawler) `raw` to `twitter.TwitterStore()` compatible json object `obj`
