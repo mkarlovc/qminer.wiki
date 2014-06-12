@@ -1,10 +1,13 @@
 ### Feature extractor
- - type -- which implementation to use [random, numeric, categorical, multinomial, text, join, pair]
+ - type -- which implementation to use [constant, random, numeric, categorical, multinomial, text, join, pair]
  - source: -- from where are input records 
     * string - store name
     * object
        - store - start store name
        - join - join name, join object or join array parsed by TJoinSeq -- not obligatory
+
+### Constant
+ - const -- constant num, default 0
 
 ### Random
  - seed -- random seed, default 0

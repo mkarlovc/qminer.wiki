@@ -10,6 +10,7 @@ Documentation:
 + [Stream Aggregates](https://github.com/qminer/qminer/wiki/Stream-Aggregates)
 + [Feature Extractors](https://github.com/qminer/qminer/wiki/Feature-Extractors)
 + [Configuration](https://github.com/qminer/qminer/wiki/Configuration)
++ [Restore and Failover](https://github.com/qminer/qminer/wiki/Restore-and-Failover)
 
 Links:
 + [QMiner Homepage](http://qminer.ijs.si/)
