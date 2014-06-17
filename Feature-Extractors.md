@@ -1,5 +1,5 @@
 ### Feature extractor
- - type -- which implementation to use [constant, random, numeric, categorical, multinomial, text, join, pair]
+ - type -- which implementation to use [constant, random, numeric, categorical, multinomial, text, join, pair, jsfunc]
  - source: -- from where are input records 
     * string - store name
     * object
@@ -59,6 +59,11 @@
  - first -- JSon defining first feature extractor
  - second -- JSon defining second feature extractor
 
+### Javascript function callback (type : "jsfunc")
+The callback function should take a record as input and return a number
+ - name -- feature name (string)
+ - fun-- javascript function callback
+
 ## Example
 ```JavaScript
 ftrSpace = qm.analytics.newFeatureSpace([ 
@@ -66,6 +71,7 @@ ftrSpace = qm.analytics.newFeatureSpace([
   { type: 'text', source: { store: 'Movies' }, field: 'Plot' },
   { type: 'join', source: { store: 'Movies' }, join: 'Actor' },
   { type: 'join', source: { store: 'Movies' }, join: 'Director' },
-  { type: 'numeric', source: { store: 'Movies' }, field: 'Rating', normalize: true }
+  { type: 'numeric', source: { store: 'Movies' }, field: 'Rating', normalize: true },
+  { type: 'jsfunc', source: { store: 'Movies' }, name : 'titleCharCount', fun : function(rec) {return rec.Title.length;}}
 ]);
 ```
