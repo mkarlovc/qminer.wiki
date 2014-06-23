@@ -732,7 +732,7 @@ are automatically prefixed by current date and time.
 - `http.postStr(url)`
 - `http.postStr(url, mimeType, data, success_callback)`
 - `http.postStr(url, mimeType, data, success_callback, error_callback)`
-- `http.onRequest(path, verb, function (request, response) { ... })`
+- `http.onRequest(path, verb, function (request, response) { /*...*/ })`
 - `onGet(path, function (request, response) { ... })`
 - `onPost(path, function (request, response) { ... })`
 - `onPut(path, function (request, response) { ... })`
