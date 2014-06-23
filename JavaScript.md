@@ -733,11 +733,11 @@ are automatically prefixed by current date and time.
 - `http.postStr(url, mimeType, data, success_callback)`
 - `http.postStr(url, mimeType, data, success_callback, error_callback)`
 - `http.onRequest(path, verb, function (request, response) { /*...*/ })`
-- `onGet(path, function (request, response) { ... })`
-- `onPost(path, function (request, response) { ... })`
-- `onPut(path, function (request, response) { ... })`
-- `onDelete(path, function (request, response) { ... })`
-- `onPatch(path, function (request, response) { ... })`
+- `onGet(path, function (request, response) { /*...*/ })`
+- `onPost(path, function (request, response) { /*...*/ })`
+- `onPut(path, function (request, response) { /*...*/ })`
+- `onDelete(path, function (request, response) { /*...*/ })`
+- `onPatch(path, function (request, response) { /*...*/ })`
 - `jsonp(request, response, data)` -- packaging reply as jsonp when callback parameter is provided in URL
 
 ### HTTP Response
