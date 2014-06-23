@@ -495,7 +495,7 @@ To start using it must be loaded using `var analytics = require('analytics.js');
   specifying the problem dimensions `dim` (integer) and optionally `use_bias` (boolean, default=false). The
   model is used to solve classification tasks, where classifications are made by a function class(x) = sign(w'x + b). The following functions are exposed:
   - `model.update(x,y)` -- updates the internal parameters `w` and `b` based on the training feature vector `x` (dense or sparse vector) and target class `y` (0 or 1)! 
-  - `class = model.predict(x)` -- returns the prediction (0 or 1)
+  - `c = model.predict(x)` -- returns the prediction (0 or 1)
   - `param = model.getModel()` -- returns an object `param` where `param.w` (vector) and `param.b` (bias) are the separating hyperplane normal and bias. 
 
 ### Feature Space
