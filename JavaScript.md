@@ -281,7 +281,7 @@ var intv = la.newIntVec(); //empty vector
 - `vec3 = vec1.plus(vec2)` --`vec3` is the sum of vectors `vec1` and `vec2`. Implemented for dense float vectors.
 - `vec3 = vec1.minus(vec2)` --`vec3` is the difference of vectors `vec1` and `vec2`. Implemented for dense float vectors.
 - `vec2 = vec1.multiply(a)` --`vec2` is a vector obtained by multiplying vector `vec1` with a scalar (number) `a`. Implemented for dense float vectors.
-- `vec.normalize();` -- normalizes the vector `vec` (inplace operation). Implemented for dense float vectors.
+- `vec.normalize()` -- normalizes the vector `vec` (inplace operation). Implemented for dense float vectors.
 - `len = vec.length` -- integer `len` is the length of vector `vec`
 - `vec.print()` -- print vector in console
 - `D = vec.diag()` -- `D` is a diagonal dense matrix whose diagonal equals `vec`. Implemented for dense float vectors.
@@ -386,7 +386,7 @@ var spMat = la.newSpMat(); //empty matrix
 - `spMat.load(fin)` -- load `spMat` (sparse matrix) from input steam `fin`
 - `la.spMat` -- the prototype object for sparse column matrices. Implemented in spMat.js, every sparse matrix inherits from it.
 - `spMat.toString()` -- displays rows, columns and number of non-zero elements of a sparse column matrix `spMat`
-- `var n = spMat.nnz()` -- `n` is the number of non-zero elements of sparse column matrix `spMat`
+- `n = spMat.nnz()` -- `n` is the number of non-zero elements of sparse column matrix `spMat`
 
 ## Analytics.js (use require)
 
