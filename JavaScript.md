@@ -688,7 +688,7 @@ are automatically prefixed by current date and time.
 - `fs.move(fromFileName, toFileName)`
 - `fs.del(fileName)`
 - `fs.rename(fromFileName, toFileName)`
-- `info = fs.fileInfo(fileName,)`
+- `info = fs.fileInfo(fileName)`
 - `fs.mkdir(dirName)`
 - `fs.rmdir(dirName)`
 - `list = fs.listFile(dirName, fileExtension)`
