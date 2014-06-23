@@ -99,7 +99,7 @@ var record = store[1234];
 - `field = store.field(fieldName)` -- get details of field named `fieldName`
 - `key = store.key(keyName)` -- get [index key](#index-key) named `keyName`
 - `store.addTrigger(trigger)` -- add `trigger` to the store triggers
-- `store.addStreamAggr(TypeName, Parameters);` -- add new [Stream Aggregate](Stream-Aggregates) 
+- `store.addStreamAggr(TypeName, Parameters)` -- add new [Stream Aggregate](Stream-Aggregates) 
     of type `TypeName` to the store; stream aggregate is passed `Parameters` JSon
 - `sa = store.getStreamAggr(Name)` -- returns current value of stream aggregate `Name`
 - `arr = store.getStreamAggrNames()` -- returns the names of all stream aggregators as an array of strings `arr`
@@ -386,7 +386,7 @@ var spMat = la.newSpMat(); //empty matrix
 - `spMat.load(fin)` -- load `spMat` (sparse matrix) from input steam `fin`
 - `la.spMat` -- the prototype object for sparse column matrices. Implemented in spMat.js, every sparse matrix inherits from it.
 - `spMat.toString()` -- displays rows, columns and number of non-zero elements of a sparse column matrix `spMat`
-- `var n = spMat.nnz();` -- `n` is the number of non-zero elements of sparse column matrix `spMat`
+- `var n = spMat.nnz()` -- `n` is the number of non-zero elements of sparse column matrix `spMat`
 
 ## Analytics.js (use require)
 
