@@ -38,10 +38,11 @@ has priority in case the library with the same name exists in both places. Some 
 are implemented in C++, for example `analytics` and `time`.
 
 The QMiner system comes with the following libraries:
-- `analytics.js` -- main API for analytics techniques
-- `utilities.js` -- useful JavaScript utilities, e.g., checking variable type
-- `time` -- wrapper around user-friendly date-time object
-- `assert.js` -- support for writing unit tests
+- **analytics.js** -- main API for analytics techniques
+- **utilities.js** -- useful JavaScript utilities, e.g., checking variable type
+- **time** -- wrapper around user-friendly date-time object
+- **assert.js** -- support for writing unit tests
+- **twitter.js** -- support for processing tweets
 
 ## Core QMiner objects
 
