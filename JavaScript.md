@@ -775,7 +775,7 @@ New one can be created using `tm = require('time')`.
 - `tm.sub(val, unit)` -- subtracts `val` from the time; `unit` defines the 
     unit, same as in `add`
 - `tm.toJSON()` -- returns json representation of time    
-- `date = tm.parse(`2014-05-29T10:09:12`) -- parses string and returns it
+- `date = tm.parse('2014-05-29T10:09:12')` -- parses string and returns it
     as Date-Time object
 
 ## Other libraries
