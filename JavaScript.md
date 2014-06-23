@@ -417,7 +417,8 @@ To start using it must be loaded using `var analytics = require('analytics.js');
 - `model = analytics.newNN(parameters)` -- create new neural network
     model; constructing `parameters` are a JSON object with properties: `parameters.layout` (javascript array of integers, where every integer represents number of neurons in a layer
     ), `parameters.learnRate` (number learn rate, default is 0.1), `parameters.momentum` (number momentum, default is 0.1),
-    `parameters.tFuncHidden` (a string representing transfer function in hidden layers) and `parameters.tFuncOut` (a string representing transfer function in the output layer). The following strings correspond to transfer functions `"tanHyper","sigmoid","fastTanh","fastSigmoid","linear"`.
+    `parameters.tFuncHidden` (a string representing transfer function in hidden layers) and `parameters.tFuncOut` (a string representing transfer function in the output layer). 
+    The following strings correspond to transfer functions: `"tanHyper"`,`"sigmoid"`,`"fastTanh"`,`"fastSigmoid"`,`"linear"`.
 - `model = analytics.newRecLinReg(parameters)` -- create new recursive linear regression
     model; training `parameters` are `dim` (dimensionality of feature space, e.g.
     `ftrSpace.dim`), `forgetFact` (forgetting factor, default is 1.0) and `regFact` 
