@@ -35,7 +35,7 @@ Example showing how to use hoeffding tree classifier.
 
 ## NeuralNetwork.js
 
-Example showing how to use neural networks for modeling XOR
+Example showing how to use neural networks for modeling XOR and `sin`.
 
  - [Documentation](http://htmlpreview.github.io/?https://raw.github.com/qminer/qminer/master/docjs/nnet.html)
  - [Code](https://github.com/qminer/qminer/tree/master/examples/nnet)
