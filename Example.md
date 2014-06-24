@@ -32,3 +32,10 @@ Example showing how to use hoeffding tree classifier.
 
  - [Documentation](http://htmlpreview.github.io/?https://raw.github.com/qminer/qminer/master/docjs/ht.html)
  - [Code](https://github.com/qminer/qminer/tree/master/examples/hoeffdingtree)
+
+## NeuralNetwork.js
+
+Example showing how to use neural networks for modeling XOR
+
+ - [Documentation](http://htmlpreview.github.io/?https://raw.github.com/qminer/qminer/master/docjs/nnet.html)
+ - [Code](https://github.com/qminer/qminer/tree/master/examples/nnet)
