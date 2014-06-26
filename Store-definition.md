@@ -99,3 +99,12 @@ Definition format:
 	                  // add it as an additional field to the store)
 	  }
 	}
+
+Tokenizers for text keys:
+
+  - tokenizer
+    - type [ simple, html, unicode ]
+    - simple, html, unicode :
+      - stopwords (default: none)
+      - stemmer (default: none)
+      - uppercase (default: true)
