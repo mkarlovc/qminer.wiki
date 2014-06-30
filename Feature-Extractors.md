@@ -60,7 +60,7 @@
  - second -- JSon defining second feature extractor
 
 ### Javascript function callback (type : "jsfunc")
-The callback function should take a record as input and return a number
+The callback function should take a record as input and return a number or a dense vector (a result of la.newVec for example)
  - name -- feature name (string)
  - fun -- javascript function callback
  - dim -- dimension of the feature extractor (default = 1)
@@ -73,6 +73,7 @@ ftrSpace = qm.analytics.newFeatureSpace([
   { type: 'join', source: { store: 'Movies' }, join: 'Actor' },
   { type: 'join', source: { store: 'Movies' }, join: 'Director' },
   { type: 'numeric', source: { store: 'Movies' }, field: 'Rating', normalize: true },
-  { type: 'jsfunc', source: { store: 'Movies' }, name : 'titleCharCount', dim : 1, fun : function(rec) {return rec.Title.length;}}
+  { type: 'jsfunc', source: { store: 'Movies' }, name : 'titleCharCount', dim : 1, fun : function(rec) {return rec.Title.length;}},
+  { type: 'jsfunc', source: { store: 'Movies' }, name : 'titleAndPlotCharCount', dim : 2, fun : function(rec) {return la.newVec([rec.Title.length, rec.Plot.length]);}},
 ]);
 ```
