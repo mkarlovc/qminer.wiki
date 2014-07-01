@@ -416,8 +416,8 @@ var spMat = la.newSpMat(); //empty matrix
 - `spMat.save(fout)` -- print `spMat` (sparse matrix) to output stream `fout`
 - `spMat.load(fin)` -- load `spMat` (sparse matrix) from input steam `fin`
 - `la.spMat` -- the prototype object for sparse column matrices. Implemented in spMat.js, every sparse matrix inherits from it.
-- `spMat.toString()` -- displays rows, columns and number of non-zero elements of a sparse column matrix `spMat`
-- `n = spMat.nnz()` -- `n` is the number of non-zero elements of sparse column matrix `spMat`
+- `str = spMat.toString()` -- returns a string displaying rows, columns and number of non-zero elements of a sparse column matrix `spMat`
+- `num = spMat.nnz()` -- `num` is the number of non-zero elements of sparse column matrix `spMat`
 
 ## Analytics.js (use require)
 
