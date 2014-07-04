@@ -700,8 +700,8 @@ are automatically prefixed by current date and time.
 - `console.log(message)` -- writes `message` to standard output, using
     prefix `[console]` to indicate the text came from console object;
     `message` must be of type string
-- `console.log(prefix, message)` -- writes `message` to standard output, 
-    using provided prefix `[prefix]`; both `message` and `prefix` must
+- `console.log(prefixStr, message)` -- writes `message` to standard output, 
+    using provided prefix `[prefixStr]`; both `message` and `prefixStr` must
     be of type string
 - `line = console.getln()` -- reads a line from command line and returns
     it as string
@@ -720,40 +720,40 @@ are automatically prefixed by current date and time.
 
 **Functions and properties:**
     
-- `fin = fs.openRead(fileName)`
-- `fout = fs.openWrite(fileName)`
-- `fout = fs.openAppend(fileName)`
-- `fs.exists(fileName)`
-- `fs.copy(fromFileName, toFileName)`
-- `fs.move(fromFileName, toFileName)`
-- `fs.del(fileName)`
-- `fs.rename(fromFileName, toFileName)`
-- `info = fs.fileInfo(fileName)`
-- `fs.mkdir(dirName)`
-- `fs.rmdir(dirName)`
-- `list = fs.listFile(dirName, fileExtension)`
-- `list = fs.listFile(dirName, fileExtension, recursive)`
+- `fin = fs.openRead(fileName)` -- open file in read mode and return file input stream `fin`
+- `fout = fs.openWrite(fileName)` -- open file in write mode and return file output stream `fout`
+- `fout = fs.openAppend(fileName)` -- open file in append mode and return file output stream `fout`
+- `bool = fs.exists(fileName)` -- does file exist?
+- `fs.copy(fromFileName, toFileName)` -- copy file
+- `fs.move(fromFileName, toFileName)` -- move file
+- `fs.del(fileName)` -- delete file
+- `fs.rename(fromFileName, toFileName)` -- rename file
+- `infoJson = fs.fileInfo(fileName)` -- returns file info as a json object {createTime:str, lastAccessTime:str, lastWriteTime:str, size:num}.
+- `fs.mkdir(dirName)` -- make folder
+- `fs.rmdir(dirName)` -- delete folder
+- `strArr = fs.listFile(dirName, fileExtension)` -- returns list of files in directory given file extension
+- `strArr = fs.listFile(dirName, fileExtension, recursive)` -- returns list of files in directory given extension. `recursive` is a boolean
 
 ### Input File Stream
 
 
 **Functions and properties:**
     
-- `char = fin.peekCh()`
-- `char = fin.getCh()`
-- `line = fin.readLine()`
-- `fin.eof`
-- `fin.length`
+- `char = fin.peekCh()` -- peeks a character
+- `char = fin.getCh()` -- reads a character
+- `line = fin.readLine()` -- reads a line
+- `bool = fin.eof` -- end of stream?
+- `len = fin.length` -- returns the length of input stream
 
 ### Output File Stream
 
 
 **Functions and properties:**
     
-- `fout.write(data)`
-- `fout.writeLine(data)`
-- `fout.flush()`
-- `fout.close()`
+- `fout.write(data)` -- writes to output stream. `data` can be a number, a json object or a string.
+- `fout.writeLine(data)` -- writes data to output stream and adds newline
+- `fout.flush()` -- flushes output stream
+- `fout.close()` -- closes output stream
 
 ### HTTP
 
