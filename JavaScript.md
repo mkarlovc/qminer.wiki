@@ -473,7 +473,7 @@ To start using it must be loaded using `var analytics = require('analytics.js');
     if target field string or string vector, the result is a SVM classification model,
     and if target field is a float, the result is a SVM regression model; resulting 
     model has the following functions:
-  - `batchModel.target` -- array of categories for which we have models
+  - `strArr = batchModel.target` -- array of categories for which we have models
   - `scoreArr = batchModel.predict(rec)` -- creates feature vector from record `rec`, sends it
     through the model and returns the result as a dictionary where labels are keys and socres (numbers) are values.
   - `labelStr = batchModel.predictTop(rec)` -- creates feature vector from record `rec`, 
@@ -660,7 +660,7 @@ The HoeffdingTree algorithm comes with many parameters:
 - `process.sleep(millis)` -- Halts execution for the given amount of milliseconds `millis`.
 - `a = process.args` -- array of command-line arguments 
     used to start current QMiner instance
-- `process.sysStat` -- statistics about system and qminer process (E.g. memory consumption).
+- `objJSON = process.sysStat` -- statistics about system and qminer process (E.g. memory consumption).
 - `str = process.scriptNm` -- Returns the name of the script.
 - `str = process.scriptFNm` -- Returns absolute script file path.
 - `globalVarNames = process.getGlobals()` -- Returns an array of all global variable names
