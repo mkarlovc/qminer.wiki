@@ -7,7 +7,7 @@
        - join - join name, join object or join array parsed by TJoinSeq -- not obligatory
 
 ### Constant
- - const -- constant num, default 0
+ - const -- constant num, default 1.0
 
 ### Random
  - seed -- random seed, default 0
