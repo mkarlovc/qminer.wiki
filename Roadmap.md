@@ -14,6 +14,7 @@
     - `store.map(callback)` -- same as recordSet.map, implemented using store iterator
   - Upgrade stream aggregate base and stream aggregates to full JavaScript objects
   - Add ability to create new stream aggregates in JavaScript
+  - Add select to record set (see notes below for details)
 - Analytic layer
   - Integrate SNAP as source of graph features
   - Replace current SVM implementatiuon with stochastic gradient descent which scales better
@@ -26,8 +27,55 @@
   - Support for calling [enrycher](http://enrycher.ijs.si/)
   - Support for simple pulling of data from Twitter, [Newsfeed](http://newsfeed.ijs.si), etc.
   - Integrate Text Garden crawler as data input
+- SNAP integration
+  - Basic Index:
+    - Maintain a graph [directed/nondirected]:
+      - Node = <store, record>
+      - Edge = vector<record>, 
+    - Operations:
+      - Save/Load
+      - Add(node1, node2, edge record)
+      - Delete(node1, node2, edge record)
+      - Find(node1) => {neighbor nodes}
+      - Find(node1, nod2) => edge records
+      - Indicators(node) => features of the node
+      - Indicators() => features of the graph
+    - Aggregates:
+      - Batch aggregate (computed in batch on a given record set)
+      - Stream aggregates (graph for a given time window)
+      - Combination of several aggregates (differences)
+
 
 ## Deployment issues
 - Linux: get rid of gcc 4.6 dependency (build it with the latest gcc)
 - Windows: visual studio 2013: PRLOQO problems (SVM), v8, libuv
 - Node.js: depend on Node.js only
+- Editor for QMiner apps:
+  - Cloud9: https://c9.io/
+  - Their editor: http://en.wikipedia.org/wiki/Ace_(editor) / http://ace.ajax.org/
+
+
+## RecordSet.select(...)
+
+Get array of users above age 18: `SELECT * FROM Users WHERE Age > 18`
+```
+qm.search({
+        $from: Users
+        Age: {$gt: 18}
+})
+```
+
+Get cities and ages of users above age 18: `SELECT City FROM Users WHERE Age > 18`
+```
+qm.search({
+        $from: Users
+        Age: {$gt: 18}
+}).select([City, Age]);
+```
+
+Get cities from users above age 18: `SELECT DISTINCT City FROM Users WHERE Age > 18`
+```qm.search({
+        $from: Users
+        Age: {$gt: 18}
+}).selectDistinct([City])
+```
