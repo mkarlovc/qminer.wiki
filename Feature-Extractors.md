@@ -7,7 +7,7 @@
        - join - join name, join object or join array parsed by TJoinSeq -- not obligatory
 
 ### Constant
- - const -- constant num, default 0
+ - const -- constant num, default 1.0
 
 ### Random
  - seed -- random seed, default 0
@@ -35,7 +35,7 @@
  - hashDimension -- (optional) hashing code to set fixed dimensionality, all values are hashed (TStr::GetPrimHashCd()) and divided modulo hashDimension to get corresponding dimension. 
  - field -- name of the field from which to take the value
  - stopwords -- default is english
-   * string -- pre-defined stopword list [en, si, es, de]
+   * string -- pre-defined stopword list [none, en, si, es, de]
    * array -- array of stopwords
    * object
       - language -- pre-defined stopword list language 

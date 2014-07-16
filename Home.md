@@ -29,3 +29,4 @@ QMiner is build on top of GLib library (src/glib). QMiner also requires the foll
 
 + [Issues](https://github.com/qminer/qminer/issues)
 + [Roadmap](wiki/Roadmap)
++ [History](wiki/History)
