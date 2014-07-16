@@ -58,6 +58,8 @@ QMiner (`qm`) is the core object in the API and is available in any script.
 - `rs = qm.search(query)` -- execute `query` (Json) specified in [QMiner Query Language](Query Language) 
   and returns a record set `rs` with results
 - `qm.gc()` -- start garbage collection to remove records outside time windows
+- `qm.addStreamAggr(paramJSON)` -- add new Stream Aggregate of type typeName to the store; stream aggregate is passed paramJSON JSon
+paramJSON must contain field `type` which defies the type of the aggregate
 - `num = qm.load.jsonFileLimit(store, fileName, limit)` -- load file `fileName` 
   line by line, parsing each line as JSON and adding it as record to `store`.
   When `limit != -1` only first first `limit` lines are loaded. Returns `num`:
@@ -248,6 +250,8 @@ several functions from linear algebra.
 - `mat = la.genRandomMatrix(rows, cols)` -- `mat` is a dense matrix whose elements are independent samples from a standard normal random variable, with `rows` rows and `cols` columns (integers)
 - `mat = la.eye(dim)` -- `mat` is a `dim`-by-`dim` identity matrix
 - `spMat = la.speye(dim)` -- `spMat` is a `dim`-by-`dim` sparse identity matrix
+- `spMat = la.sparse(rows, cols)` -- `spMat` is a `rows`-by-`cols` sparse zero matrix
+- `mat = la.zeros(rows, cols)` -- `mat` is a `rows`-by-`cols` sparse zero matrix
 - `vec = la.ones(k)` -- `vec` is a `k`-dimensional vector whose entries are set to `1.0`.
 - `intVec = la.rangeVec(num, num2)` -- `intVec` is an integer vector: `[num, num + 1, ..., num2].
 - `la.square(vec)` -- squares all elements of a vector `vec` (inplace).
