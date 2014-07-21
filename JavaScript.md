@@ -10,6 +10,7 @@ of QMiner objects, since data is moved from C++ to JavaScript and back only when
 Currently, version 3.18 of V8 is used.
 
 JavaScript API requires [initialized work environment](Quick-Start).
+
 	**Intellisense**: When using Visual Studio 2013 one can enable intellisense for the JavaScript API globally by navigating: 
 	Tools / Options / Text Editor / JavaScript / IntelliSense / References, and selecting "Implicit(Web)" reference group and adding qminer.intellisense.js and qminer.js (located in QMINER_HOME/src/qminer/)
     
