@@ -76,7 +76,8 @@ qm.search({
 ```
 
 Get cities from users above age 18: `SELECT DISTINCT City FROM Users WHERE Age > 18`
-```qm.search({
+```
+qm.search({
         $from: Users
         Age: {$gt: 18}
 }).selectDistinct([City])
