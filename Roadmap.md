@@ -5,6 +5,7 @@
 - TStore API
   - Iterator going backwards
   - Sampling that does not start with record set GetAllRecSet() (works fast on big stores)
+  - Extend primary field to cover other types besides strings: int, uint64, float, time
 - JavaScript APIs:
   - Add methods to store:
     - `store.first` -- returns record with lowest ID
@@ -23,6 +24,7 @@
   - Integrate index locality sensitive hashing index for sparse vectors
   - Integrate B-tree index for linearly ordered types (e.g. integers, dates)
   - Indexing using SNAP network structures
+  - Joins which go over primary fields, and do not require any new structure
 - Integration with other services
   - Support for calling [enrycher](http://enrycher.ijs.si/)
   - Support for simple pulling of data from Twitter, [Newsfeed](http://newsfeed.ijs.si), etc.
