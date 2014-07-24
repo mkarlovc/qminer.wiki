@@ -59,3 +59,18 @@ Description of parameters for declaring new stream aggregates
       - current - ...TODO...
       - linear - ...TODO...
    - timestamp: provide timestamp field from start store
+
+## Example
+```JavaScript
+qm.addStreamAggr({
+    type: 'stmerger', name: 'merged',
+    outStore: 'mergedStore', createStore: false,
+    timestamp: 'DateTime',
+    mergingMapV: [
+      { source: 'trafficStore', inField: 'NumOfCars', outField: 'NumOfCars', interpolation: 'linear', timestamp: 'DateTime' },
+      { source:  { store: 'trafficStore', join: 'measuredBy' }, inField: 'SpeedLimit', outField: 'SpeedLimit', interpolation: 'linear', timestamp: 'DateTime'},
+      { source: 'weatherStore', inField: 'temperature', outField: 'Temperature', interpolation: 'previous', timestamp: 'time' },
+      { source:  { store: 'eventLog', join: 'EventInfo' }, inField: 'Priority', outField: 'EventPriority', interpolation: 'linear', timestamp: 'time'}
+    ]
+});
+```
