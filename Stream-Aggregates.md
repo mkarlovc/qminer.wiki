@@ -44,7 +44,7 @@ Description of parameters for declaring new stream aggregates
 ### Merger [stmerger]
  - outStore - where to store resampled records
  - createStore - true when outStore should be first created, default is false
- - onlyPast - ...TODO...
+ - onlyPast - This optional parameter specifies weather the merger should write records to the output store only after it has seen at least one future record. When using multiple interpolators that extrapolate future values and multiple time series have the same time stamp t_0, the mergers default behavior is to only output one interpolator correctly, the others will retain their past values. When this flag is set to 'true', the merger will wait until at least one point with a timestamp greater then t_0 arrives before writing to the output store thus providing the correct result at t_0.
  - timestamp - datetime field name in output store
  - mergingMapV - array of fields from different stores to be merged to output store
    - source - from which store are input fields (string or object)
