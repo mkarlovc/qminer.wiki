@@ -63,7 +63,7 @@ qm.addStreamAggr({
     type: 'stmerger', name: 'merged',
     outStore: 'mergedStore', createStore: false,
     timestamp: 'DateTime',
-    mergingMapV: [
+    fields: [
       { source: 'trafficStore', inField: 'NumOfCars', outField: 'NumOfCars', interpolation: 'linear', timestamp: 'DateTime' },
       { source:  { store: 'trafficStore', join: 'measuredBy' }, inField: 'SpeedLimit', outField: 'SpeedLimit', interpolation: 'linear', timestamp: 'DateTime'},
       { source: 'weatherStore', inField: 'temperature', outField: 'Temperature', interpolation: 'previous', timestamp: 'time' },
