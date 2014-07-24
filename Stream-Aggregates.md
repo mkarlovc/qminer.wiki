@@ -40,3 +40,22 @@ Description of parameters for declaring new stream aggregates
  - createStore - true when outStore should be first created, default is false
  - start - time when the interpolation starts
  - interval - number of milliseconds between resampled records
+
+### Merger [stmerger]
+ - outStore - where to store resampled records
+ - createStore - true when outStore should be first created, default is false
+ - onlyPast - ...TODO...
+ - timestamp - datetime field name in output store
+ - mergingMapV - array of fields from different stores to be merged to output store
+   - source - from which store are input fields (string or object)
+      - string - store name
+      - object
+        - store - start store name
+        - join - join field name
+   - inField - field name in source store
+   - outField - field name in output store
+   - interpolation - type of interpolator to use [previous, current, linear]
+      - previous - ...TODO...
+      - current - ...TODO...
+      - linear - ...TODO...
+   - timestamp: provide timestamp field from start store
