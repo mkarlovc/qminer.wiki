@@ -46,7 +46,7 @@ The merger component takes as input multiple time series sampled at different ti
 
 Note: The merger does not produce any output until all the time series are defined (e.g. has received at least one input from each series).
 
-For example when merging time series sampled at S0 = (t_00, t_01, t_02, ...) and S1 = (t_10, t_11, t_12, ...) the merger will output a joined time series sampled at S01 = (t_00, t_10, t_01, t_02, ...).
+For example when merging time series sampled at S0 = (t_00, t_01, t_02, ...) and S1 = (t_10, t_11, t_12, ...) where t_00 < t_10 < t_01 < t_02 < t_11 < ..., the merger will output a joined time series sampled at S01 = (t_10, t_01, t_02, t_11, ...).
 
 The interpolation method for each time series can be set using the 'interpolation' parameter.
 
