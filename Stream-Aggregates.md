@@ -67,7 +67,7 @@ qm.addStreamAggr({
       { source: 'trafficStore', inField: 'NumOfCars', outField: 'NumOfCars', interpolation: 'linear', timestamp: 'DateTime' },
       { source:  { store: 'trafficStore', join: 'measuredBy' }, inField: 'SpeedLimit', outField: 'SpeedLimit', interpolation: 'linear', timestamp: 'DateTime'},
       { source: 'weatherStore', inField: 'temperature', outField: 'Temperature', interpolation: 'previous', timestamp: 'time' },
-      { source:  { store: 'eventLog', join: 'EventInfo' }, inField: 'Priority', outField: 'EventPriority', interpolation: 'linear', timestamp: 'time'}
+      { source:  { store: 'eventLog', join: 'EventInfo' }, inField: 'Priority', outField: 'EventPriority', interpolation: 'current', timestamp: 'time'}
     ]
 });
 ```
