@@ -42,6 +42,14 @@ Description of parameters for declaring new stream aggregates
  - interval - number of milliseconds between resampled records
 
 ### Merger [stmerger]
+The merger component takes as input multiple time series sampled at different times and produces s single time series sampled at all the input times.
+
+Note: The merger does not produce any output until all the time series are defined (e.g. has received at least one input from each series).
+
+For example when merging time series sampled at S0 = (t_00, t_01, t_02, ...) and S1 = (t_10, t_11, t_12, ...) the merger will output a joined time series sampled at S01 = (t_00, t_10, t_01, t_02, ...).
+
+The interpolation method for each time series can be set using the 'interpolation' parameter.
+
  - outStore - where to store resampled records
  - createStore - true when outStore should be first created, default is false
  - onlyPast - This optional parameter specifies weather the merger should write records to the output store only after it has seen at least one future record. When using multiple interpolators that extrapolate future values and multiple time series have the same time stamp t_0, the mergers default behavior is to only output one interpolator correctly, the others will retain their past values. When this flag is set to 'true', the merger will wait until at least one point with a timestamp greater then t_0 arrives before writing to the output store thus providing the correct result at t_0.
