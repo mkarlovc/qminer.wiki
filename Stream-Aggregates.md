@@ -54,10 +54,7 @@ Description of parameters for declaring new stream aggregates
         - join - join field name
    - inField - field name in source store
    - outField - field name in output store
-   - interpolation - type of interpolator to use [previous, current, linear]
-      - previous - ...TODO...
-      - current - ...TODO...
-      - linear - ...TODO...
+   - interpolation - type of interpolator to use. For more details check the section about interpolators
    - timestamp: provide timestamp field from start store
 
 ## Example
