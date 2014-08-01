@@ -1,3 +1,5 @@
+Recently implemented stuff is crossed out.
+
 ## Features
 - User interface:
   - Reusable D3 visualizations for common scenarios (time series, histograms, bar charts, maps, etc.)
@@ -5,7 +7,7 @@
 - TStore API
   - Iterator going backwards
   - Sampling that does not start with record set GetAllRecSet() (works fast on big stores)
-  - Extend primary field to cover other types besides strings: int, uint64, float, time
+  - ~~Extend primary field to cover other types besides strings: int, uint64, float, time~~
 - JavaScript APIs:
   - Add methods to store:
     - `store.first` -- returns record with lowest ID
@@ -14,12 +16,14 @@
     - `store.last(n)` -- returns `n` records with highest IDs
     - `store.map(callback)` -- same as recordSet.map, implemented using store iterator
   - Upgrade stream aggregate base and stream aggregates to full JavaScript objects
-  - Add ability to create new stream aggregates in JavaScript
+  - ~~Add ability to create new stream aggregates in JavaScript~~
   - Add select to record set (see notes below for details)
 - Analytic layer
   - Integrate SNAP as source of graph features
   - Replace current SVM implementatiuon with stochastic gradient descent which scales better
   - Classification and clustering using inverted index to speed-up and scale
+  - Import stopwords from Solr
+  - Integrate some NLP library for basic preprocessing (POS tagging, chunking, NER) 
 - Data layer:
   - Integrate index locality sensitive hashing index for sparse vectors
   - Integrate B-tree index for linearly ordered types (e.g. integers, dates)
