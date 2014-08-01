@@ -7,7 +7,7 @@ Recently implemented stuff is crossed out.
 - TStore API
   - Iterator going backwards
   - Sampling that does not start with record set GetAllRecSet() (works fast on big stores)
-  - Extend primary field to cover other types besides strings: int, uint64, float, time
+  - ~~Extend primary field to cover other types besides strings: int, uint64, float, time~~
 - JavaScript APIs:
   - Add methods to store:
     - `store.first` -- returns record with lowest ID
