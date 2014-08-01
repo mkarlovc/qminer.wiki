@@ -1,3 +1,5 @@
+Recently implemented stuff is crossed out.
+
 ## Features
 - User interface:
   - Reusable D3 visualizations for common scenarios (time series, histograms, bar charts, maps, etc.)
