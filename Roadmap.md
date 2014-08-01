@@ -14,7 +14,7 @@
     - `store.last(n)` -- returns `n` records with highest IDs
     - `store.map(callback)` -- same as recordSet.map, implemented using store iterator
   - Upgrade stream aggregate base and stream aggregates to full JavaScript objects
-  - Add ability to create new stream aggregates in JavaScript
+  - ~~Add ability to create new stream aggregates in JavaScript~~
   - Add select to record set (see notes below for details)
 - Analytic layer
   - Integrate SNAP as source of graph features
