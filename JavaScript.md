@@ -168,7 +168,7 @@ for (var i = 0; i < rs.length; i++) {
   
 - `store = iter.store` -- get the store
 - `rec = iter.rec` -- get current record
-- 'is_more = iter.next()` -- moves to the next record or returns false if no record left; must be called at least once before `iter.rec` is available
+- `bool = iter.next()` -- moves to the next record or returns false if no record left; must be called at least once before `iter.rec` is available
 
 ### Record set
 
