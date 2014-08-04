@@ -130,6 +130,8 @@ var record = store[1234];
 - `store.addTrigger(trigger)` -- add `trigger` to the store triggers. Trigger is a JS object with three properties `onAdd`, `onUpdate`, `onDelete` whose values are callbacks
 - `sa = store.getStreamAggr(saName)` -- returns a stream aggregate `sa` whose name is `saName`
 - `strArr = store.getStreamAggrNames()` -- returns the names of all stream aggregators listening on the store as an array of strings `strArr`
+- `qm.storeProto` -- the prototype object for qminer store. Implemented in store.js, every store inherits from it.
+- `sa = store.addStreamAggr(param)` -- creates a new stream aggregate `sa` and registers it to the store
 
 **Examples**:
 
