@@ -2,9 +2,9 @@ Recently implemented stuff is crossed out.
 
 ## Features
 - Tests
-  - Add function to `process` which can modify exit code without exiting QMiner
-  - Update `assert.js` to use exit code to indicate failure of tests
-  - Clean `test.sh` to just use qm directly, ignoring grep and other current hacks 
+  - ~~Add function to `process` which can modify exit code without exiting QMiner~~
+  - ~~Update `assert.js` to use exit code to indicate failure of tests~~
+  - ~~Clean `test.sh` to just use qm directly, ignoring grep and other current hacks~~
 - User interface:
   - Reusable D3 visualizations for common scenarios (time series, histograms, bar charts, maps, etc.)
   - Administrative interface for monitoring stores, resources, etc.
