@@ -1,6 +1,10 @@
 Recently implemented stuff is crossed out.
 
 ## Features
+- Tests
+  - ~~Add function to `process` which can modify exit code without exiting QMiner~~
+  - ~~Update `assert.js` to use exit code to indicate failure of tests~~
+  - ~~Clean `test.sh` to just use qm directly, ignoring grep and other current hacks~~
 - User interface:
   - Reusable D3 visualizations for common scenarios (time series, histograms, bar charts, maps, etc.)
   - Administrative interface for monitoring stores, resources, etc.
@@ -19,6 +23,7 @@ Recently implemented stuff is crossed out.
   - ~~Add ability to create new stream aggregates in JavaScript~~
   - Add select to record set (see notes below for details)
 - Analytic layer
+  - Expose tokenizer as object in JavaScript
   - Integrate SNAP as source of graph features
   - ~~Replace current SVM implementation with stochastic gradient descent which scales better~~
   - Classification and clustering using inverted index to speed-up and scale
