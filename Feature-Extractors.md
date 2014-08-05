@@ -34,19 +34,24 @@
  - weight -- type of weighting used for scoring terms. Options: none (1 if term occurs, 0 otherwise), tf (term frequency in the document), idf (inverse document frequency in the document), tfidf (default, product of tf and idf score)
  - hashDimension -- (optional) hashing code to set fixed dimensionality, all values are hashed (TStr::GetPrimHashCd()) and divided modulo hashDimension to get corresponding dimension. 
  - field -- name of the field from which to take the value
- - stopwords -- default is english
-   * string -- pre-defined stopword list [none, en, si, es, de]
-   * array -- array of stopwords
-   * object
-      - language -- pre-defined stopword list language 
-      - words -- array of stopwords
- - stemmer -- default is no stemmer
-   * bool -- true to use porter stemmer
-   * object
-      - type -- which stemmer to use [porter, none]
-      - realWord -- true to use real word surrfice forms and not stemms
- - mode -- how are multi-record cases merde
-   * string [ concatenate, centroid]
+ - tokenizer
+    - type [ simple, html, unicode ]
+    - simple, html, unicode :
+      - stopwords -- default is english
+        * string -- pre-defined stopword list [none, en, si, es, de]
+        * array -- array of stopwords
+        * object
+          - language -- pre-defined stopword list language 
+          - words -- array of stopwords
+          - stopwords (default: none)
+      - stemmer -- default is no stemmer
+        * bool -- true to use porter stemmer
+        * object
+          - type -- which stemmer to use [porter, none]
+          - realWord -- true to use real word surrfice forms and not stemms
+      - uppercase (default: true)
+ - mode -- how are multi-record cases combined into single vector
+   * string [ concatenate, centroid, tokenized]
  - stream -- details on forgetting old IDFs when running on stream
    * field -- (optional) field name which is providing timestamp, if missing system time is used
    * factor -- forgetting factor, by which old IDFs are multiplied after each iteration
