@@ -39,3 +39,10 @@ Example showing how to use neural networks for modeling XOR and `sin`.
 
  - [Documentation](http://htmlpreview.github.io/?https://raw.github.com/qminer/qminer/master/docjs/nnet.html)
  - [Code](https://github.com/qminer/qminer/tree/master/examples/nnet)
+
+## Kalman.js
+
+Example showing how to use kalman filter.
+
+ - [Documentation](http://htmlpreview.github.io/?https://raw.github.com/qminer/qminer/master/docjs/kalman.html)
+ - [Code](https://github.com/qminer/qminer/tree/master/examples/kalman)
