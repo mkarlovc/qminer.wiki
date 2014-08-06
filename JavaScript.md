@@ -1,4 +1,4 @@
-[File system](#file-system)
+[File system](#File system)
 
 QMiner functionality is accessible through a JavaScript API. The JavaScript environment
 is similar to Node.js, but omits any functionality not necessary for QMiner's core tasks.
