@@ -1,3 +1,7 @@
+## Prerequisites
+
+QMiner requires git and subversion (to checkout V8). The following instructions assume OS X Mavericks.
+
 ## Build
 
 Clone and build QMiner:
