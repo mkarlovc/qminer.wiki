@@ -1,25 +1,69 @@
-Introduction
-------------
+The schema of QMiner stores must defined when the store is created. Store schema is passed to QMiner in a form of a JSon object.
 
-Generic store is initialized using a predefined schema written in Json format.
+### Store Name
 
-Definition
-----------
+Each store is uniquely defined by its ID (number) and name (string). The ID is typically assigned automatically and if that case does not need to be mentioned in the store definition. Store name can be composed by from English letters, numbers, `_` or `$` characters. It can only begin with a character.
 
-Field typs:
+Example:
+	{
+		"name": "Movies"
+	}
 
-	FieldTypeMap.AddDat("int") = oftInt;
-	FieldTypeMap.AddDat("int_v") = oftIntV;
-	FieldTypeMap.AddDat("uint64") = oftUInt64;
-	FieldTypeMap.AddDat("string") = oftStr;
-	FieldTypeMap.AddDat("string_v") = oftStrV;
-	FieldTypeMap.AddDat("bool") = oftBool;
-	FieldTypeMap.AddDat("float") = oftFlt;
-	FieldTypeMap.AddDat("float_pair") = oftFltPr;
-	FieldTypeMap.AddDat("float_v") = oftFltV;
-	FieldTypeMap.AddDat("datetime") = oftTm;
-	FieldTypeMap.AddDat("num_sp_v") = oftNumSpV;
-	FieldTypeMap.AddDat("bow_sp_v") = oftBowSpV;
+### Fields
+
+Store can have one or more fields. A field is defined by name and type. The names must be unique within the store and must adher to the same rules as store names. Types define what values the field can hold. 
+
+Example:
+	{
+		"name": "Title",
+		"type": "string" 
+	}
+
+QMiner support the following field types:
+
+- `int` -- integer
+- `int_v` -- vector of integers
+- `uint64` -- 64bit unsigned integer (format used for record IDs)
+- `string` -- string
+- `string_v` -- vector of strings
+- `bool` -- boolean
+- `float` -- double precision floating point number
+- `float_pair` -- a pair of floats, useful for storing geo coordinates
+- `float_v` -- vector of floats
+- `datetime` -- date and time format, stored in a form of milliseconds since 1600
+- `num_sp_v` -- sparse vector (same format as used by QMiner JavaScript linear algebra library)
+
+There are several other parameters for fields:
+
+- `primary` -- Field which can be used to identify record. There can be only one primary field in a store. There can be at most one record for each value of the primary field. Currently following fields can be marked as primary: `int`, `uin64`, `string`, `float`, `datetime`. Primary fields of type `string` are also used for record names. Default is `false`.
+- `null` --  When set to `true`, `null` is a possible value for a field. Default is `false`.
+- `store` -- Defines where to store the field. The default option is `memory`, which stores the values in RAM. Option `cache` stores the values on disk, with a layer of FIFO cache in RAM, storing the most recently used values. Default is `memory`.
+- `default` -- Default value for field when not given for a new record. Default is no-default-value.
+
+The following parameters are available only for string fields:
+
+- `codebook` -- Useful when many records have only few different values of this field. If set to `true`, then a separate table of all values is kept, and records only point to this table (replacing variable stirng field in record serialization with fixed-length integer). Useful to decrease memory footprint, and faster to update. Default is `false`.
+- `shortstring` -- Useful for string shorter then 127 characters. Default is `false`.
+
+Example:
+	fields: [
+		{ name: "ID", primary: true, type: "string", shortstring: true },
+		{ name: "Source", type: "string", codebook: true },
+		{ name: "URL", type: "string", store: "cache" },
+		{ name: "DateTime", type: "datetime" },
+		{ name: "Title", type: "string", store: "cache" },
+		{ name: "Body", type: "string", store: "cache" },
+		{ name: "Tokens", type: "string_v", store: "cache", null: true },
+		{ name: "Vector", type: "num_sp_v", store: "cache", null: true },
+	]
+	
+### Joins
+
+### Keys
+
+### Time window
+
+
 
 Time window units:
 
