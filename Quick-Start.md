@@ -67,11 +67,11 @@ Stop QMiner engine:
 JavaScript
 ----------
 
-On start QMiner loads and executes all the scripts located in ./src/ folder and initializes the server. If the scripts assume any startup parameters, they can be passed to QMiner when starting using command-line parameters. For example: `qm start -cid=12345`. The parameters are available to all scripts using `qm.args` property.
+On start QMiner loads and executes all the scripts located in `./src/` folder and initializes the server. If the scripts assume any startup parameters, they can be passed to QMiner when starting using command-line parameters. For example: `qm start -cid=12345`. The parameters are available to all scripts using `qm.args` property.
 
-The scripts can register custom web services using `http.onRequest('name', 'GET', function (req, res) { ... });`. Web services live in the namespace of individual scripts. In the above example, assuming the script was located in script.js, the web service would be located at http://localhost:8080/script/name. Request parameters and body are included in `req` object.
+The scripts can register custom web services using `http.onRequest('name', 'GET', function (req, res) { ... });`. Web services live in the namespace of individual scripts. In the above example, assuming the script was located in script.js, the web service would be located at `http://localhost:8080/script/name`. Request parameters and body are included in `req` object.
 
-Once the engine starts, it creates a server listening on the specified port, default being 8080. It serves administration interface, located at /admin/, which can be used to define stores and create and edit scripts (under development).
+Once the engine starts, it creates a server listening on the specified port, default being 8080. It serves administration interface, located at `/admin/`, which can be used to define stores and create and edit scripts (under development).
 
 For more details check the following resources:
 + [JavaScript API](JavaScript)
