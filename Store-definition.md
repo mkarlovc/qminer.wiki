@@ -1,4 +1,4 @@
-The schema of QMiner stores must defined when the store is created. Store schema is passed to QMiner in a form of a JSon object.
+The schema of QMiner stores must be defined when the store is created. Store schema is passed to QMiner in a form of a JSon object.
 
 ### Store Name
 
@@ -44,7 +44,7 @@ There are several other parameters for fields:
 
 The following parameters are available only for string fields:
 
-- `codebook` -- Useful when many records have only few different values of this field. If set to `true`, then a separate table of all values is kept, and records only point to this table (replacing variable stirng field in record serialization with fixed-length integer). Useful to decrease memory footprint, and faster to update. Default is `false`.
+- `codebook` -- Useful when many records have only few different values of this field. If set to `true`, then a separate table of all values is kept, and records only point to this table (replacing variable string field in record serialisation with fixed-length integer). Useful to decrease memory footprint, and faster to update. Default is `false`.
 - `shortstring` -- Useful for string shorter then 127 characters. Default is `false`.
 
 Example:
