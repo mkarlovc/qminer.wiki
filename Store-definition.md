@@ -1,5 +1,12 @@
 The schema of QMiner stores must be defined when the store is created. Store schema is passed to QMiner in a form of a JSon object.
 
+### Examples
+
+- [Storing movies, actors and directors](https://github.com/qminer/qminer/blob/master/examples/movies/movies.def)
+- [Storing time series data](https://github.com/qminer/qminer/blob/master/examples/timeseries/timeSeries.def)
+- [Storing data from Twitter sprinkle feed](https://github.com/qminer/qminer/blob/master/examples/twitter/twitter.def)
+
+
 ### Store Name
 
 Each store is uniquely defined by its ID (number) and name (string). The ID is typically assigned automatically and if that case does not need to be mentioned in the store definition. Store name can be composed by from English letters, numbers, `_` or `$` characters. It can only begin with a character.
@@ -132,10 +139,3 @@ Example:
 		unit : "hour",
 		field : "DateTime"
 	}
-
-
-### Examples
-
-- [Storing movies, actors and directors](https://github.com/qminer/qminer/blob/master/examples/movies/movies.def)
-- [Storing time series data](https://github.com/qminer/qminer/blob/master/examples/timeseries/timeSeries.def)
-- [Storing data from Twitter sprinkle feed](https://github.com/qminer/qminer/blob/master/examples/twitter/twitter.def)
