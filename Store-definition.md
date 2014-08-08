@@ -109,7 +109,7 @@ Keys of type `value` or `text` can have the following optional parameters:
 
 Keys of type `text` can have the following optional parameters:
 
-- `tokenize` -- defines the tokenizer that is used for tokenizing the values stored in indexed fields. Tokenizer uses same parameters as in [bag-of-words feature extractor](Feature-Extractors#BagOfWords). Default is english stopword list and no stemmer.
+- `tokenize` -- defines the tokenizer that is used for tokenizing the values stored in indexed fields. Tokenizer uses same parameters as in [bag-of-words feature extractor](Feature-Extractors#bagofwords). Default is english stopword list and no stemmer.
 
 Example: 
  
