@@ -5,6 +5,7 @@ The schema of QMiner stores must defined when the store is created. Store schema
 Each store is uniquely defined by its ID (number) and name (string). The ID is typically assigned automatically and if that case does not need to be mentioned in the store definition. Store name can be composed by from English letters, numbers, `_` or `$` characters. It can only begin with a character.
 
 Example:
+
 	{
 		"name": "Movies"
 	}
@@ -14,6 +15,7 @@ Example:
 Store can have one or more fields. A field is defined by name and type. The names must be unique within the store and must adher to the same rules as store names. Types define what values the field can hold. 
 
 Example:
+
 	{
 		"name": "Title",
 		"type": "string" 
@@ -46,6 +48,7 @@ The following parameters are available only for string fields:
 - `shortstring` -- Useful for string shorter then 127 characters. Default is `false`.
 
 Example:
+
 	fields: [
 		{ name: "ID", primary: true, type: "string", shortstring: true },
 		{ name: "Source", type: "string", codebook: true },
