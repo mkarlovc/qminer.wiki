@@ -926,6 +926,7 @@ are automatically prefixed by current date and time.
 - `line = fin.readLine()` -- reads a line
 - `bool = fin.eof` -- end of stream?
 - `len = fin.length` -- returns the length of input stream
+- `str = fin.readAll()` -- reads the whole file
 
 ### Output File Stream
 
