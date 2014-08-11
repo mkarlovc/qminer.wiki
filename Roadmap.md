@@ -61,6 +61,7 @@ Recently implemented stuff is crossed out.
 - Linux: get rid of gcc 4.6 dependency (build it with the latest gcc)
 - Windows: visual studio 2013: ~~PRLOQO problems (SVM)~~, v8, libuv
 - Node.js: depend on Node.js only
+- Node.js: compatibility with node.js modules (resolve the require and module compatibility issue)
 - Editor for QMiner apps:
   - Cloud9: https://c9.io/
   - Their editor: http://en.wikipedia.org/wiki/Ace_(editor) / http://ace.ajax.org/
