@@ -30,6 +30,7 @@ Recently implemented stuff is crossed out.
   - Import stopwords from Solr
   - Integrate some NLP library for basic preprocessing (POS tagging, chunking, NER) 
 - Data layer:
+  - Make several TGixs, one for <int,uint64>, one for <uchar,uint64>, and potentially other combinations
   - Integrate index locality sensitive hashing index for sparse vectors
   - Integrate B-tree index for linearly ordered types (e.g. integers, dates)
   - Indexing using SNAP network structures
