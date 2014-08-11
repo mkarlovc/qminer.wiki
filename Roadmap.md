@@ -30,6 +30,7 @@ Recently implemented stuff is crossed out.
   - Import stopwords from Solr
   - Integrate some NLP library for basic preprocessing (POS tagging, chunking, NER) 
 - Data layer:
+  - Make several TGixs, one for <int,uint64>, one for <uchar,uint64>, and potentially other combinations
   - Integrate index locality sensitive hashing index for sparse vectors
   - Integrate B-tree index for linearly ordered types (e.g. integers, dates)
   - Indexing using SNAP network structures
@@ -61,6 +62,7 @@ Recently implemented stuff is crossed out.
 - Linux: get rid of gcc 4.6 dependency (build it with the latest gcc)
 - Windows: visual studio 2013: ~~PRLOQO problems (SVM)~~, v8, libuv
 - Node.js: depend on Node.js only
+- Node.js: compatibility with node.js modules (resolve the require and module compatibility issue)
 - Editor for QMiner apps:
   - Cloud9: https://c9.io/
   - Their editor: http://en.wikipedia.org/wiki/Ace_(editor) / http://ace.ajax.org/
