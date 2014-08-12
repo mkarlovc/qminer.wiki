@@ -67,7 +67,7 @@ The interpolation method for each time series can be set using the 'interpolatio
 
 ## Example
 ```JavaScript
-qm.addStreamAggr({
+qm.newStreamAggr({
     type: 'stmerger', name: 'merged',
     outStore: 'mergedStore', createStore: false,
     timestamp: 'DateTime',
