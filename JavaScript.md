@@ -144,9 +144,9 @@ Stream aggregates are objects used for processing data streams - their main func
 - `num = sa.getFltLen()` -- returns a number (internal vector length) if sa implements the interface IFltVec.
 - `num = sa.getFltAt(idx)` -- returns a number (element at index) if sa implements the interface IFltVec.
 - `vec = sa.getFltV()` -- returns a dense vector if sa implements the interface IFltVec.
-- `num = sa.getFltLen()` -- returns a number (timestamp vector length) if sa implements the interface ITmVec.
-- `num = sa.getFltAt(idx)` -- returns a number (windows timestamp at index) if sa implements the interface ITmVec.
-- `vec = sa.getFltV()` -- returns a dense vector of windows timestamps if sa implements the interface ITmVec.
+- `num = sa.getTmLen()` -- returns a number (timestamp vector length) if sa implements the interface ITmVec.
+- `num = sa.getTmAt(idx)` -- returns a number (windows timestamp at index) if sa implements the interface ITmVec.
+- `vec = sa.getTmV()` -- returns a dense vector of windows timestamps if sa implements the interface ITmVec.
 - `num = sa.getInFlt()` -- returns a number (input value arriving in the buffer) if sa implements the interface IFltTmIO.
 - `num = sa.getInTm()` -- returns a number (windows timestamp arriving in the buffer) if sa implements the interface IFltTmIO.
 - `vec = sa.getOutFltV()` -- returns a dense vector (values leaving the buffer) if sa implements the interface IFltTmIO.
