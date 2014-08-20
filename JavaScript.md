@@ -1057,7 +1057,7 @@ New one can be created using `tm = require('time.js')`.
 - `tm2 = tm.fromWindowsTimestamp(num)` -- constructs date time from a windows timestamp (milliseconds since 1601).
 - `tm2 = tm.fromUnixTimestamp(num)` -- constructs date time from a UNIX timestamp (seconds since 1970).
 - `tm2 = tm.clone()` -- clones `tm` to `tm2`
-- `num = tm.windowstimestamp` -- returns windows system time in milliseconds from 1/1/1601
+- `num = tm.windowsTimestamp` -- returns windows system time in milliseconds from 1/1/1601
 
 ## Other libraries
 
