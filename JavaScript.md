@@ -564,16 +564,14 @@ To start using it must be loaded using `var analytics = require('analytics.js');
 - `fsp = analytics.loadFeatureSpace(fin)` -- load serialized feature 
     space from `fin` stream
 - `svmModel = analytics.trainSvmClassify(mat, vec, svmParameters)` -- trains binary
-    classification model using columns from `mat` as training data and vector
-    `vec` as target variable (must be of values either 1 or -1); optional
-    training `svmParameters` are a JSon with parameter `c` (SVM cost parameter,
-    default = 1.0) and `j` (factor to multiply SVM cost parameter for positive 
-    examples with (default is 1.0)); result is a linear model
+    classification model using stochastic subgradient descent, where the columns from `mat` represent training feature vectors and vector
+    `vec` represents the training targets (must be of values either 1 or -1); optional
+    training parameters with their default values are a JSON object: `svmParameters = {c: 1.0, j: 1.0, batchSize: 10000, maxIterations: 10000, maxTime: 600, minDiff: 1e-6, verbose: false}`. 
+    The parameter `c` is the SVM cost parameter, `j` (factor to multiply SVM cost parameter for positive examples with (default is 1.0)), `batchSize` controls the sample size for stochastic subgradient calculations, `maxIterations` limits the number of subgradient steps, `maxTime` limits the runtime in seconds, `minDiff` is a tolerance that is used as a stopping condition, `verbose` controls verbosity of the algorithm; result is a linear model
 - `svmModel = analytics.trainSvmRegression(mat, vec, svmRegParameters)` -- trains 
-    regression model using columns from `mat` as training data and vector `vec` as 
-    target variable; optional training `svmRegParameters` are a JSon with parameter `c` 
-    (SVM cost parameter, default = 1.0) and `eps` (ignore threshold defining
-    epsilon size tunnel around the model, default is 1.0)); result is a linear model
+    regression model using stochastic subgradient descent, where the columns from `mat` represent training feature vectors and vector `vec` represents the training targets;
+    optional training parameters with their default values are a JSON object: `svmRegParameters = {c : 1.0, eps : 1.0, batchSize : 10000, maxIterations : 10000, maxTime : 600, minDiff : 1e-6, varbose : false}`.
+    The parameter `c` is the SVM cost parameter, `eps` controls the epsilon-insensitive L1 loss, `batchSize` controls the sample size for stochastic subgradient calculations, `maxIterations` limits the number of subgradient steps, `maxTime` limits the runtime in seconds, `minDiff` is a tolerance that is used as a stopping condition, `verbose` controls verbosity of the algorithm; result is a linear model.
 - `svmModel = analytics.loadSvmModel(fin)` -- load serialized linear model 
     from `fin` stream
 - `nnModel = analytics.newNN(nnParameters)` -- create new neural network
