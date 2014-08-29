@@ -890,6 +890,7 @@ Undirected graph...
 - `idx = graph.addNode()` -- add a node to graph and return its ID `idx`
 - `idx = graph.addNode(idx)` -- add a node with ID `idx`, returns node ID
 - `edgeIdx = graph.addEdge(nodeIdx1, nodeIdx2)` -- add an edge 
+- `graph = graph.print()` -- prints a graph
 
 ## System and I/O
 
