@@ -32,7 +32,6 @@ Description of parameters for declaring new stream aggregates
  - inAggr - input aggregate implementig time series interface (E.g. tick)
 
 ### Resampler [resampler]
- - store - name of the input store (implicit when called on a store in JavaScript API)
  - outStore - where to store resampled records
  - timestamp - field from input store providing time
  - fields - array of fields to be interpolated
