@@ -5,8 +5,9 @@ QMiner is an analytics platform for large-scale real-time streams containing str
 ## Documentation
 
 + [Quick Start](wiki/Quick-Start)
-  + [Linux Installation](wiki/Installation-in-Linux)
-  + [Windows Installation](wiki/Installation-in-Windows)
+  + [Linux Installation](wiki/Installation-on-Linux)
+  + [Windows Installation](wiki/Installation-on-Windows)
+  + [Mac OS X installation](wiki/Installation-on-Mac-OSX)
 + [Example](wiki/Example)
 + [JavaScript API](wiki/JavaScript)
 + [Store definition](wiki/Store-definition)
@@ -29,3 +30,4 @@ QMiner is build on top of GLib library (src/glib). QMiner also requires the foll
 
 + [Issues](https://github.com/qminer/qminer/issues)
 + [Roadmap](wiki/Roadmap)
++ [History](wiki/History)

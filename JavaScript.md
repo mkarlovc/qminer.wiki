@@ -951,6 +951,9 @@ Edge
 - `num = map.get(str)` -- return next numeric data based on string key
 - `map = map.put(str, num)` -- add/update key-value pair. Returns self
 - `bool = map.hasKey(str)` -- returns true if the map has a given key `str`
+- `num = map.length` -- returns the number of keys
+- `str = map.key(idx)` -- returns the `idx`-th key
+- `num = map.dat(idx)` -- returns the `idx`-th dat
 
 ## System and I/O
 
