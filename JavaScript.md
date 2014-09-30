@@ -36,6 +36,11 @@ JavaScript API requires [initialized work environment](Quick-Start).
  - [Neural network model](#neural-network-model)
  - [Recursive Linear Regression model](#recursive-linear-regression-model)
  - [Hoeffding Tree model](#hoeffding-tree-model)
+- [snap.js (use require)](#snap-graph-library)
+ - [Undirected Graph](#undirected-graph)
+ - [Directed Graph](#directed-graph)
+ - [Node](#node)
+ - [Edge](#edge)
 - [System and I/O](#system-and-io)
  - [Process](#process)
  - [utilities.js (use require)](#utilitiesjs-use-require)
@@ -973,6 +978,10 @@ Edge
 - `id = edge.getSrcNodeId()` -- return id of source node
 - `id = edge.getDstNodeId()` -- return id of destination node
 - `edge = edge.getNext()` -- return next edge
+
+### Hash Map
+
+Several implementations of hash-map can be constructed by using the utilities class.
 
 **Functions and properties:**
 
