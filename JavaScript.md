@@ -894,14 +894,42 @@ several functions from snap library.
 **Functions and properties:**
 
 - `graph = snap.newUGraph()` -- generate an empty undirected graph
+- `graph = snap.newDGraph()` -- generate an empty directed graph
 - `number = snap.DegreeCentrality(node)` -- returns degree centrality of a node
-- `spvector = snap.CommunityDetection(UGraph, alg)` -- returns communities of graph (alg = "gn", "imap" or "cnm")
-- `jsonstring = snap.CommunityEvolution(path)` -- return communities alg = "gn", "imap" or "cnm"
-- `jsonstring = snap.CorePeriphery(UGraph, alg)` -- return communities alg = "lip"
+- `spvector = snap.CommunityDetection(UGraph, alg)` -- returns communities of graph (alg = `gn`, `imap` or `cnm`)
+- `jsonstring = snap.CommunityEvolution(path)` -- return communities alg = `gn`, `imap` or `cnm`
+- `jsonstring = snap.CorePeriphery(UGraph, alg)` -- return communities alg = `lip`
 
 ### Undirected Graph
 
-Undirected graph...
+Undirected graph
+
+**Functions and properties:**
+
+- `idx = graph.addNode()` -- add a node to graph and return its ID `idx`
+- `idx = graph.addNode(idx)` -- add a node with ID `idx`, returns node ID
+- `edgeIdx = graph.addEdge(nodeIdx1, nodeIdx2)` -- add an edge 
+- `idx = graph.delNode(idx)` -- delete a node with ID `idx`
+- `idx = graph.delEdge(idx1, idx2)` -- delete an edge
+- `isNode = graph.isNode(idx)` -- check if a node with ID `idx` exists in the graph
+- `isEdge = graph.isEdge(idx1, idx2)` -- check if an edge connecting nodes with IDs `idx1` and `idx2` exists in the graph
+- `nodesCount = graph.nodeCount()` -- gets number of nodes in the graph
+- `edgesCount = graph.edgeCount()` -- gets number of edges in the graph
+- `node = graph.getNode(idx)` -- gets node with ID `idx`
+- `node = graph.getFirstNode()` -- gets first node
+- `node = graph.getLastNode()` -- gets last node
+- `edge = graph.getFirstEdge()` -- gets first edge
+- `edge = graph.getLastEdge()` -- gets last edge
+- `graph = graph.dump(fNm)` -- dumps a graph to file named `fNm`
+
+### Directed Graph
+
+Directed graph
+
+**Functions and properties:**
+
+- `idx = graph.addNode()` -- add a node to graph and return its ID `idx`
+- `idx = graph.addNode(idx)` -- add a node with ID `idx`, returns node ID
 
 **Functions and properties:**
 
