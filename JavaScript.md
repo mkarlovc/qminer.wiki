@@ -917,11 +917,6 @@ TNEGraph : directed multi - graph(multiple directed edges between a pair of node
 
 - `idx = graph.addNode()` -- add a node to graph and return its ID `idx`
 - `idx = graph.addNode(idx)` -- add a node with ID `idx`, returns node ID
-
-**Functions and properties:**
-
-- `idx = graph.addNode()` -- add a node to graph and return its ID `idx`
-- `idx = graph.addNode(idx)` -- add a node with ID `idx`, returns node ID
 - `edgeIdx = graph.addEdge(nodeIdx1, nodeIdx2)` -- add an edge 
 - `idx = graph.delNode(idx)` -- delete a node with ID `idx`
 - `idx = graph.delEdge(idx1, idx2)` -- delete an edge
@@ -930,10 +925,10 @@ TNEGraph : directed multi - graph(multiple directed edges between a pair of node
 - `nodes = graph.nodes` -- gets number of nodes in the graph
 - `edges = graph.edges` -- gets number of edges in the graph
 - `node = graph.node(idx)` -- gets node with ID `idx`
-- `node = graph.getFirstNode()` -- gets first node
-- `node = graph.getLastNode()` -- gets last node
-- `edge = graph.getFirstEdge()` -- gets first edge
-- `edge = graph.getLastEdge()` -- gets last edge
+- `node = graph.firstNode` -- gets first node
+- `node = graph.lastNode` -- gets last node
+- `edge = graph.firstEdge` -- gets first edge
+- `edge = graph.lastEdge` -- gets last edge
 - `graph = graph.dump(fNm)` -- dumps a graph to file named `fNm`
 
 ### Node
@@ -942,13 +937,13 @@ Node
 
 **Functions and properties:**
 
-- `id = node.getId()` -- return id of the node
-- `deg = node.getDeg()` -- return degree of the node
-- `indeg = node.getDeg()` -- return in-degree of the node
-- `outdeg = node.getDeg()` -- return out-degree of the node
-- `nid = node.getNbrNId(N)` -- return id of Nth neighbour
-- `node = node.getNext()` -- return next node
-- `node = graph.getPrev()` -- return previous node
+- `id = node.id` -- return id of the node
+- `deg = node.deg` -- return degree of the node
+- `indeg = node.inDeg` -- return in-degree of the node
+- `outdeg = node.outDeg` -- return out-degree of the node
+- `nid = node.nbrNId(N)` -- return id of Nth neighbour
+- `node = node.next` -- return next node
+- `node = graph.prev` -- return previous node
 
 ### Edge
 
@@ -956,10 +951,10 @@ Edge
 
 **Functions and properties:**
 
-- `id = edge.getId()` -- return id of the edge
-- `id = edge.getSrcNodeId()` -- return id of source node
-- `id = edge.getDstNodeId()` -- return id of destination node
-- `edge = edge.getNext()` -- return next edge
+- `id = edge.id` -- return id of the edge
+- `id = edge.srcId` -- return id of source node
+- `id = edge.dstId` -- return id of destination node
+- `edge = edge.next` -- return next edge
 
 ## System and I/O
 
