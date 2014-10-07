@@ -12,14 +12,15 @@ Recently implemented stuff is crossed out.
   - ~~Iterator going backwards~~
   - Sampling that does not start with record set GetAllRecSet() (works fast on big stores)
   - ~~Extend primary field to cover other types besides strings: int, uint64, float, time~~
+  - Drop store, clear store
 - JavaScript APIs:
   - Add methods to store:
     - ~~`store.first` -- returns record with lowest ID~~
-    - `store.first(n)` -- returns `n` records with lowest IDs
+    - ~~`store.head(n)` -- returns `n` records with lowest IDs~~
     - ~~`store.last` -- returns record with highest ID~~
-    - `store.last(n)` -- returns `n` records with highest IDs
-    - `store.map(callback)` -- same as recordSet.map, implemented using store iterator
-  - Upgrade stream aggregate base and stream aggregates to full JavaScript objects
+    - ~~`store.tail(n)` -- returns `n` records with highest IDs~~
+    - ~~`store.map(callback)` -- same as recordSet.map, implemented using store iterator~~
+  - ~~Upgrade stream aggregate base and stream aggregates to full JavaScript objects~~
   - ~~Add ability to create new stream aggregates in JavaScript~~
   - Add select to record set (see notes below for details)
 - Analytic layer
