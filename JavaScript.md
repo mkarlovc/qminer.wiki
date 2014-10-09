@@ -36,9 +36,14 @@ JavaScript API requires [initialized work environment](Quick-Start).
  - [Neural network model](#neural-network-model)
  - [Recursive Linear Regression model](#recursive-linear-regression-model)
  - [Hoeffding Tree model](#hoeffding-tree-model)
+- [snap.js (use require)](#snap-graph-library)
+ - [Graph](#graph)
+ - [Node](#node)
+ - [Edge](#edge)
 - [System and I/O](#system-and-io)
  - [Process](#process)
  - [utilities.js (use require)](#utilitiesjs-use-require)
+ - [utilities.map (use require)](#hash-map)
  - [assert.js (use require)](#assertjs-use-require)
  - [Console](#console)
  - [File system](#file-system)
@@ -125,6 +130,8 @@ QMiner (`qm`) is the core object in the API and is available in any script.
 - `dir(obj, printVals, depth, width, prefix, showProto)` -- recursively prints all keys of object `obj` as well as the keys of `obj.__proto__` (if `showProto` is true, default is false). 
   Parameter `printVals` (boolean, default false) prints values if `true` and type if `false`. Depth of recursion is controlled by `depth` (integer, default 1), width is controlled by `width` (integer, default 50). Every line starts with string `prefix`.
 - `printj(obj)` -- prints json (converts obj to json using toJSON if necessary)
+- `exejs(fnm)` -- executes a javascript in file `fnm` in the global context
+- `exejslocal(fnm)` -- executes a javascript in file `fnm` in the local context
 
 ### Stream Aggregate
 
@@ -192,6 +199,8 @@ var record = store[1234];
 - `sa = store.getStreamAggr(saName)` -- returns a stream aggregate `sa` whose name is `saName`
 - `strArr = store.getStreamAggrNames()` -- returns the names of all stream aggregators listening on the store as an array of strings `strArr`
 - `objJSON = store.toJSON()` -- returns the store as a JSON
+- `store.clear()` -- deletes all records
+- `len = store.clear(num)` -- deletes the first `num` records and returns new length `len`
 - `qm.storeProto` -- the prototype object for qminer store. Implemented in store.js, every store inherits from it.
 - `sa = store.addStreamAggr(param)` -- creates a new stream aggregate `sa` and registers it to the store
 - `str = store.toString()` -- returns a string `str` - a description of `store`
@@ -221,11 +230,9 @@ qm.store("People").addTrigger({
 });
 
 // iterating over records
-var rs = qm.store("People");
-for (var i = 0; i < rs.length; i++) {
-  var rec = rs[i];
+qm.store("People").each(function (rec) {
   console.log(rec.Name + " (" + rec.Gender + ")");
-}
+});
 ```    
 
 ### Store iterator
@@ -513,6 +520,7 @@ var spVec = la.newSpVec(); //empty vector
 - `num = spVec.sum()` -- `num` is the sum of elements of `spVec`
 - `num = spVec.inner(vec)` -- `num` is the inner product between `spVec` and dense vector `vec`.
 - `num = spVec.inner(spVec)` -- `num` is the inner product between `spVec` and sparse vector `spVec`.
+- `spVec = spVec.plus(spVec2)` -- adds `spVec2` to `spVec`, result is stored in `spVec. Return self.
 - `spVec2 = spVec.multiply(a)` -- `spVec2` is sparse vector, a product between `num` (number) and vector `spVec`
 - `spVec = spVec.normalize()` -- normalizes the vector spVec (inplace operation). Returns self.
 - `num = spVec.nnz` -- gets the number of nonzero elements `num` of vector `spVec`
@@ -764,6 +772,7 @@ declarations as parameters.
     record set `rs` and returns them as columns in a sparse matrix `spMat`.
 - `mat = fsp.ftrColMat(rs)` -- extracts feature vectors from 
     record set `rs` and returns them as columns in a matrix `mat`.
+- `out_vec = fsp.filter(in_vec, ftrExtractor)` -- filter the vector to keep only elements from the feature extractor ID `ftrExtractor`
 
 ### Support Vector Machine model
 
@@ -894,14 +903,18 @@ several functions from snap library.
 **Functions and properties:**
 
 - `graph = snap.newUGraph()` -- generate an empty undirected graph
-- `number = snap.DegreeCentrality(node)` -- returns degree centrality of a node
-- `spvector = snap.CommunityDetection(UGraph, alg)` -- returns communities of graph (alg = "gn", "imap" or "cnm")
-- `jsonstring = snap.CommunityEvolution(path)` -- return communities alg = "gn", "imap" or "cnm"
-- `jsonstring = snap.CorePeriphery(UGraph, alg)` -- return communities alg = "lip"
+- `graph = snap.newDGraph()` -- generate an empty directed graph
+- `graph = snap.newDMGraph()` -- generate an empty directed multi-graph
+- `number = snap.degreeCentrality(node)` -- returns degree centrality of a node
+- `spVec = snap.communityDetection(UGraph, alg)` -- returns communities of graph (alg = `gn`, `imap` or `cnm`)
+- `objJSON = snap.communityEvolution(path)` -- return communities alg = `gn`, `imap` or `cnm`
+- `spVec = snap.corePeriphery(UGraph, alg)` -- return communities alg = `lip`
 
-### Undirected Graph
+### Graph
 
-Undirected graph...
+TUNGraph: undirected graph(single edge between an unordered pair of nodes)
+TNGraph : directed graph(single directed edge between an ordered pair of nodes)
+TNEGraph : directed multi - graph(multiple directed edges between a pair of nodes)
 
 **Functions and properties:**
 
@@ -912,14 +925,18 @@ Undirected graph...
 - `idx = graph.delEdge(idx1, idx2)` -- delete an edge
 - `isNode = graph.isNode(idx)` -- check if a node with ID `idx` exists in the graph
 - `isEdge = graph.isEdge(idx1, idx2)` -- check if an edge connecting nodes with IDs `idx1` and `idx2` exists in the graph
-- `nodesCount = graph.nodeCount()` -- gets number of nodes in the graph
-- `edgesCount = graph.edgeCount()` -- gets number of edges in the graph
-- `node = graph.getNode(idx)` -- gets node with ID `idx`
-- `node = graph.getFirstNode()` -- gets first node
-- `node = graph.getLastNode()` -- gets last node
-- `edge = graph.getFirstEdge()` -- gets first edge
-- `edge = graph.getLastEdge()` -- gets last edge
+- `nodes = graph.nodes` -- gets number of nodes in the graph
+- `edges = graph.edges` -- gets number of edges in the graph
+- `node = graph.node(idx)` -- gets node with ID `idx`
+- `node = graph.firstNode` -- gets first node
+- `node = graph.lastNode` -- gets last node
+- `edge = graph.firstEdge` -- gets first edge
 - `graph = graph.dump(fNm)` -- dumps a graph to file named `fNm`
+- `graph = graph.eachNode(callback)` -- iterates through the nodes and executes the callback function `callback` on each node. Returns self. Examples:
+ - `graph.eachNode(function (node) { console.log(node.id); })`
+- `graph = graph.eachEdge(callback)` -- iterates through the edges and executes the callback function `callback` on each edge. Returns self. Examples:
+ - `graph.eachEdge(function (edge) { console.log(edge.srcId+" "+edge.dstId); })`
+- `spMat = graph.adjMat()` -- returns the graph adjacency matrix, where columns are sparse vectors corresponding to node outgoing edge ids and their multiplicities
 
 ### Node
 
@@ -927,13 +944,13 @@ Node
 
 **Functions and properties:**
 
-- `id = node.getId()` -- return id of the node
-- `deg = node.getDeg()` -- return degree of the node
-- `indeg = node.getDeg()` -- return in-degree of the node
-- `outdeg = node.getDeg()` -- return out-degree of the node
-- `nid = node.getNbrNId(N)` -- return id of Nth neighbour
-- `node = node.getNext()` -- return next node
-- `node = graph.getPrev()` -- return previous node
+- `id = node.id` -- return id of the node
+- `deg = node.deg` -- return degree of the node
+- `indeg = node.inDeg` -- return in-degree of the node
+- `outdeg = node.outDeg` -- return out-degree of the node
+- `nid = node.nbrId(N)` -- return id of Nth neighbour
+- `node = node.next()` -- return next node
+- `node = node.prev()` -- return previous node
 
 ### Edge
 
@@ -941,19 +958,10 @@ Edge
 
 **Functions and properties:**
 
-- `id = edge.getId()` -- return id of the edge
-- `id = edge.getSrcNodeId()` -- return id of source node
-- `id = edge.getDstNodeId()` -- return id of destination node
-- `edge = edge.getNext()` -- return next edge
-
-**Functions and properties:**
-
-- `num = map.get(str)` -- return next numeric data based on string key
-- `map = map.put(str, num)` -- add/update key-value pair. Returns self
-- `bool = map.hasKey(str)` -- returns true if the map has a given key `str`
-- `num = map.length` -- returns the number of keys
-- `str = map.key(idx)` -- returns the `idx`-th key
-- `num = map.dat(idx)` -- returns the `idx`-th dat
+- `id = edge.id` -- return id of the edge
+- `id = edge.srcId` -- return id of source node
+- `id = edge.dstId` -- return id of destination node
+- `edge = edge.next()` -- return next edge
 
 ## System and I/O
 
@@ -979,14 +987,22 @@ Edge
     used to start current QMiner instance
 - `bool = process.isArg(argStr)` -- returns true when `argStr` among the 
     command-line arguments used to start current QMiner instance
-- `sysStatJson = process.sysStat` -- statistics about system and qminer process (E.g. memory consumption). Currently only works on LINUX.
+- `str = process.getArg(argStr)` -- returns the value of command-line 
+- `num = process.getArgFloat(argStr)` -- returns the value of command-line 
+- `num = process.getArgInt(argStr)` -- returns the value of command-line 
+- `sysStatJson = process.sysStat` -- statistics about system and qminer
 
 ### utilities.js (use require)
 
 
 **Functions and properties:**
 
-- `map = utilities.newStrIntH()` -- Stops the current process.
+- `map = utilities.newStrIntH()` -- New string-int hashmap
+- `map = utilities.newStrFltH()` -- New string-double hashmap
+- `map = utilities.newStrStrH()` -- New string-string hashmap
+- `map = utilities.newIntIntH()` -- New int-int hashmap
+- `map = utilities.newIntFltH()` -- New int-double hashmap
+- `map = utilities.newIntStrH()` -- New int-string hashmap
 - `utilities = require('utilities.js')` -- imports utilities library to variable `utilities`
 - `bool = utilities.isObject(arg)` -- is parameter an object?
 - `bool = utilities.isArray(arg)` -- is parameter an array?
@@ -1011,6 +1027,19 @@ Edge
 - `sw.toc(str)` -- displays time from tic and message `str`
 - `bool = utilities.arraysIdentical(arr, arr2)` -- `bool` is true if array `arr` is identical to array `arr2`
 - `string = utilities.numberWithCommas(number)` -- format number 1234 to 1,234
+
+### Hash Map
+
+Several implementations of hash-map can be constructed. Use require('utilities.js').
+
+**Functions and properties:**
+
+- `dat = map.get(key)` -- return data given on key
+- `map = map.put(key, dat)` -- add/update key-value pair. Returns self
+- `bool = map.hasKey(key)` -- returns true if the map has a given key `key`
+- `num = map.length` -- returns the number of keys
+- `key = map.key(idx)` -- returns the `idx`-th key
+- `dat = map.dat(idx)` -- returns the `idx`-th dat
 
 ### assert.js (use require)
 
@@ -1145,9 +1174,12 @@ New one can be created using `tm = require('time.js')`.
 - `num = tm.millisecond` -- millisecond (number)
 - `tm2 = tm.now` -- returns new time object representing current local time
 - `tm2 = tm.nowUTC` -- returns new time object represented current UTC time
-- `tm = tm.add(val, unit)` -- adds `val` to the time and returns self; `unit` defines the unit 
-    of `val`, options are `second` (default), `minute`, `hour`, and `day`.
-- `tm = tm.sub(val, unit)` -- subtracts `val` from the time and returns self; `unit` defintes the unit of `val`. options are `second` (default), `minute`, `hour`, and `day`.
+- `tm = tm.add(val)` -- adds `val` seconds to the time and returns self
+- `tm = tm.add(val, unit)` -- adds `val` to the time and returns self; `unit` defines the unit of `val`, options are `millisecond`, `second`, `minute`, `hour`, and `day`.
+- `tm = tm.sub(val)` -- subtracts `val` secodns from the time and returns self
+- `tm = tm.sub(val, unit)` -- subtracts `val` from the time and returns self; `unit` defines the unit of `val`. options are `millisecond`, `second`, `minute`, `hour`, and `day`.
+- `diff_json = tm.diff(tm2)` -- computes the difference in seconds between `tm` and `tm2`, returns a json containing difference broken down to days, hours, minutes, secodns and milliseconds (e.g. `{days:1, hours:23, minutes:34, seconds:45, milliseconds:567}`)
+- `diff_num = tm.diff(tm2, unit)` -- computes the difference in seconds between `tm` and `tm2`; `unit` defines the unit of `diff_num`. options are `millisecond`, `second`, `minute`, `hour`, and `day`.
 - `tmJSON = tm.toJSON()` -- returns json representation of time    
 - `tm2 = tm.parse(str)` -- parses string `str` in weblog format (example: `2014-05-29T10:09:12`)  and returns a date time object. Weblog format uses `T` to separate date and time, uses `-` for date units separation and `:` for time units separation (`YYYY-MM-DDThh-mm-ss`).
     as Date-Time object
@@ -1190,6 +1222,7 @@ The library must be loaded using `var vis = require('visualization.js');`.
 - `objJson = vis.highchartsTSConverter(objJson)` -- array of multimeasurements to array of univariate time series. Input time stamps are strings. Output time stamps are milliseconds from 1970.
 - `objJson = vis.highchartsConverter(fieldsJson, objJson)` -- arecord set JSON to array of univariate time series. Input time stamps are strings. Output time stamps are milliseconds from 1970.
 - `vis.drawHighChartsTimeSeries(data, fnm, overrideParam)` -- generates a html file `fnm` (file name) with a visualization of  `data` (highcharts JSON), based on plot parameters `overrideParam` (JSON) 
+- `vis.drawGoogleAnnotatedTimeLine(data, fnm, overrideParam)` -- generates a html file `fnm` (file name) with a visualization of  `data` (google time line JSON), based on plot parameters `overrideParam` (JSON) 
 - `vis.drawCommunityEvolution(data, fnm, overrideParam)` -- generates a html file `fnm` (file name) with a visualization of  `data` (communityEvolution JSON), based on plot parameters `overrideParam` (JSON) 
 - `vis.drawCommunityEvolution(data, fnm, overrideParam)` -- generates a html file `fnm` (file name) with a visualization of  `data` (communityEvolution JSON), based on plot parameters `overrideParam` (JSON) 
 - `vis.drawCommunityEvolution(data, fnm, overrideParam)` -- generates a html file `fnm` (file name) with a visualization of  `data` (communityEvolution JSON), based on plot parameters `overrideParam` (JSON) 
