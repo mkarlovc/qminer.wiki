@@ -24,6 +24,7 @@ Recently implemented stuff is crossed out.
   - ~~Add ability to create new stream aggregates in JavaScript~~
   - Add select to record set (see notes below for details)
 - Analytic layer
+  - Options for different variations of TFIDF formula
   - Expose tokenizer as object in JavaScript
   - ~~Integrate SNAP as source of graph features~~
   - ~~Replace current SVM implementation with stochastic gradient descent which scales better~~
