@@ -202,6 +202,9 @@ var record = store[1234];
 - `store.clear()` -- deletes all records
 - `len = store.clear(num)` -- deletes the first `num` records and returns new length `len`
 - `vec = store.getCol(fieldName)` -- gets the `fieldName` column
+- `val = store.getCellFlt(recId, fieldId)` -- equivalent to store[recId][fieldName], where fieldName is the string that corresponds to the internal field id, which can be determined by store.fields
+- `val = store.getCellInt(recId, fieldId)` -- equivalent to store[recId][fieldName], where fieldName is the string that corresponds to the internal field id, which can be determined by store.fields
+- `val = store.getCellStr(recId, fieldId)` -- equivalent to store[recId][fieldName], where fieldName is the string that corresponds to the internal field id, which can be determined by store.fields
 - `qm.storeProto` -- the prototype object for qminer store. Implemented in store.js, every store inherits from it.
 - `sa = store.addStreamAggr(param)` -- creates a new stream aggregate `sa` and registers it to the store
 - `str = store.toString()` -- returns a string `str` - a description of `store`
