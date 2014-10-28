@@ -202,9 +202,10 @@ var record = store[1234];
 - `store.clear()` -- deletes all records
 - `len = store.clear(num)` -- deletes the first `num` records and returns new length `len`
 - `vec = store.getCol(fieldName)` -- gets the `fieldName` column
-- `val = store.getCellFlt(recId, fieldId)` -- equivalent to store[recId][fieldName], where fieldName is the string that corresponds to the internal field id, which can be determined by store.fields
-- `val = store.getCellInt(recId, fieldId)` -- equivalent to store[recId][fieldName], where fieldName is the string that corresponds to the internal field id, which can be determined by store.fields
-- `val = store.getCellStr(recId, fieldId)` -- equivalent to store[recId][fieldName], where fieldName is the string that corresponds to the internal field id, which can be determined by store.fields
+- `val = store.getField(recId, fieldId)` -- equivalent to store[recId][fieldName], where field id is the internal integer id corresponding to fieldName (exposed in determined by store.fields)
+- `val = store.getCellFlt(recId, fieldId)` -- equivalent to store[recId][fieldName], where field id is the internal integer id corresponding to fieldName (exposed in determined by store.fields)
+- `val = store.getCellInt(recId, fieldId)` -- equivalent to store[recId][fieldName], where field id is the internal integer id corresponding to fieldName (exposed in determined by store.fields)
+- `val = store.getCellStr(recId, fieldId)` -- equivalent to store[recId][fieldName], where field id is the internal integer id corresponding to fieldName (exposed in determined by store.fields)
 - `qm.storeProto` -- the prototype object for qminer store. Implemented in store.js, every store inherits from it.
 - `sa = store.addStreamAggr(param)` -- creates a new stream aggregate `sa` and registers it to the store
 - `str = store.toString()` -- returns a string `str` - a description of `store`
@@ -695,11 +696,11 @@ To start using it must be loaded using `var analytics = require('analytics.js');
   - `vec2 = ridgeRegressionModel.compute(spMat, vec)` -- computes the model parameters `vec2`, given 
    a row training example sparse matrix `spMat` and target vector `vec` (dense vector). The vector `vec2` solves min_vec2 |spMat' vec2 - vec|^2 + kappa |vec2|^2.
   - `num = model.predict(vec)` -- predicts the target `num` (number), given feature vector `vec` based on the internal model parameters.
-- `mat2 = analytics.computeKmeans(mat, k, iter)`-- solves the k-means algorithm based on a training
+- `mat2 = analytics.kmeans(mat, k, iter)`-- solves the k-means algorithm based on a training
   matrix `mat`  where colums represent examples, `k` (integer) the number of centroids and
   `iter` (integer), the number of iterations. The solution `mat2` is a dense matrix, where each column
    is a cluster centroid.
-- `mat2 = analytics.computeKmeans(spMat, k, iter)`-- solves the k-means algorithm based on a training
+- `mat2 = analytics.kmeans(spMat, k, iter)`-- solves the k-means algorithm based on a training
   matrix `spMat`  where colums represent examples, `k` (integer) the number of centroids and
   `iter` (integer), the number of iterations. The solution `mat2` is a dense matrix, where each column
    is a cluster centroid.
