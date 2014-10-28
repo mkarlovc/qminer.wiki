@@ -365,6 +365,7 @@ several functions from linear algebra.
 - `qrRes = la.qr(mat, tol)` -- Computes a qr decomposition: mat = Q R.  `mat` is a dense matrix, optional parameter `tol` (the tolerance number, default 1e-6). The outpus are stored as two dense matrices: `qrRes.Q`, `qrRes.R`.
 - `la.printVec(vecec)` -- print the vector `vec` in the console
 - `la.printVec(intVec)` -- print the int vector `intVec` in the console
+- `la.getSpFeatVecCols(spVec, fsp)` -- Return array of feature names based on feature space `fsp` where the elements of a sparse feature vector `spVec` are non-zero.
 - `la.printSpFeatVec(spVec, fsp, asc)` -- Print a sparse feature vector `spVec` along with feature names based on feature space `fsp`. If third parameter is ommited, the elements are sorted by dimension number. If boolean parameter `asc` is used, then the rows are sorted by (non-zero) vector values. Use `asc=true` for sorting in ascending order and `asc=false` for sorting in descending order.
 - `la.printFeatVec(vec, fsp, limit, asc)` -- Print a feature vector `vec` along with feature names based on feature space `fsp`. The parameter `limit` (integer) is optional and limits the number of rows printed (prints all values by default). If the fourth parameter is ommited, the elements are sorted by dimension number. If boolean parameter `asc` is used, then the rows are sorted by (non-zero) vector values. Use `asc=true` for sorting in ascending order and `asc=false` for sorting in descending order.
 - `la.printArray(arr)` -- print the javascript array `arr` in the console
@@ -696,14 +697,14 @@ To start using it must be loaded using `var analytics = require('analytics.js');
   - `vec2 = ridgeRegressionModel.compute(spMat, vec)` -- computes the model parameters `vec2`, given 
    a row training example sparse matrix `spMat` and target vector `vec` (dense vector). The vector `vec2` solves min_vec2 |spMat' vec2 - vec|^2 + kappa |vec2|^2.
   - `num = model.predict(vec)` -- predicts the target `num` (number), given feature vector `vec` based on the internal model parameters.
-- `mat2 = analytics.kmeans(mat, k, iter)`-- solves the k-means algorithm based on a training
+- `kmeansResult = analytics.kmeans(mat, k, iter)`-- solves the k-means algorithm based on a training
   matrix `mat`  where colums represent examples, `k` (integer) the number of centroids and
-  `iter` (integer), the number of iterations. The solution `mat2` is a dense matrix, where each column
-   is a cluster centroid.
-- `mat2 = analytics.kmeans(spMat, k, iter)`-- solves the k-means algorithm based on a training
-  matrix `spMat`  where colums represent examples, `k` (integer) the number of centroids and
-  `iter` (integer), the number of iterations. The solution `mat2` is a dense matrix, where each column
-   is a cluster centroid.
+  `iter` (integer), the number of iterations. The result contains objects `kmeansResult.C` and `kmeansResult.idxv` - a dense centroid matrix, where each column
+   is a cluster centroid and an index array of cluster indices for each data point.
+- `kmeansResult = analytics.kmeans(spMat, k, iter)`-- solves the k-means algorithm based on a training
+  sparse matrix `spMat`  where colums represent examples, `k` (integer) the number of centroids and
+  `iter` (integer), the number of iterations. The result contains objects `kmeansResult.C` and `kmeansResult.idxv` - a dense centroid matrix, where each column
+   is a cluster centroid and an index array of cluster indices for each data point.
 - `lloydModel = analytics.newLloyd(dim, k)` -- online clustering based on the Lloyd alogrithm. The model intialization
  requires `dim` (integer) the dimensionality of the inputs and `k` (integer), number of centroids. The model exposes the following functions:
   - `lloydModel.init()` -- initializes the model with random centroids
