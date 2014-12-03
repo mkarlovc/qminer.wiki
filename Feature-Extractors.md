@@ -1,5 +1,5 @@
 ### Feature extractor
- - type -- which implementation to use [constant, random, numeric, categorical, multinomial, text, join, pair, jsfunc]
+ - type -- which implementation to use [constant, random, numeric, categorical, multinomial, text, join, pair, jsfunc, dateWindow]
  - source: -- from where are input records 
     * string - store name
     * object
@@ -63,6 +63,12 @@
 ### Pair
  - first -- JSon defining first feature extractor
  - second -- JSon defining second feature extractor
+
+### Date window
+ - unit -- how granular is the time window [day (default), week, month, year, 12hours, 6hours, 4hours, 2hours, hour, 30minutes, 15minutes, 10minutes, minute, second]
+ - window -- size of the window (default is 1)
+ - normalize -- default is false
+ - start, end -- define the window period, if not provided inferred from data during update phase
 
 ### Javascript function callback (type : "jsfunc")
 The callback function should take a record as input and return a number or a dense vector (a result of la.newVec for example)
