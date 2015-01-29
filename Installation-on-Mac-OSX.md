@@ -57,4 +57,4 @@ Install dependencies (check this)
 	npm install -g mocha
 	npm install bindings
 	cd test/nodejs
-	./mac_test.sh	
+	mocha *.js
