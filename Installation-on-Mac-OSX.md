@@ -1,32 +1,59 @@
+Copied from LINUX: check and update if there is a problem
+
 ## Prerequisites
 
-QMiner requires git and subversion (to checkout V8). The following instructions assume OS X Mavericks.
+### Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work on python 3.
 
-## Build
+	sudo apt-get install python2.7
 
-Clone and build QMiner:
-```bash
-git clone https://github.com/qminer/qminer.git
-cd qminer
-make lib
-make
-```
+### Git is required if you want to build node.js from source
 
-Run tests to make sure build process succeeded:
-```bash
-cd test/javascript
-./mac_test.sh
-```
+	sudo apt-get install git
 
-## Running
+### node.js v0.11.14	
 
-QMiner requires the following environment variable
-- `QMINER_HOME` that points to `$QMINER_DIR/build`
-- `PATH` to include `$QMINER_HOME`
+	git clone --branch 'v0.11.14' https://github.com/joyent/node.git
+	cd node
+	./configure
+	sudo make install
 
-Example, assumes we are currently at the cloned repository:
-```bash
-CURRENT_PATH=`pwd`
-export QMINER_HOME=$CURRENT_PATH/build/
-export PATH=$CURRENT_PATH/build/:$PATH
-```
+### npm (Node Package Manager)
+
+	sudo apt-get update
+	sudo apt-get install npm
+	sudo npm update
+	sudo apt-get install uuid-dev
+
+## qminer module
+
+	sudo npm install qminer
+
+## testing
+
+Tests require mocha
+
+	sudo npm install -g mocha
+
+In module root folder of the qminer module (includes index.js, package.json,...)
+
+	./test/nodejs/test.sh
+
+
+Alternative way without npm:
+
+	git clone https://github.com/qminer/qminer
+
+To generate XCode project files, say:
+
+	npm install node-gyp -g
+	node-gyp configure --target=v0.11.14 -- -f xcode
+
+Build module (append --debug for debug build)
+
+	node-gyp build --target=v0.11.14
+	
+Install dependencies (check this)
+
+	npm install -g mocha
+	npm install bindings
+	./test/nodejs/test.sh	

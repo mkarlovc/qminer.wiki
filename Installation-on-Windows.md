@@ -1,27 +1,27 @@
-## Prerequisites
+## Prerequisites:
 
-QMiner requires git, subversion (to checkout V8), Visual Studio 2013, Visual Studio 2010:
-- set up github
-- check if svn is installed (svn.exe should run from command line, this is a feature that has to be checked when installing torotise svn)
+ - Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work on python 3.
+ - Node v0-11-14: [http://blog.nodejs.org/2014/09/24/node-v0-11-14-unstable/]. On Windows install it using the msi file. This will also install npm.
+ - Visual studio 2013
+ - Node.JS source code: Download the code from [https://github.com/joyent/node/archive/v0.11.14.zip] and extract the contents of `node-0.11,14` to `NODE_ROOT`. Commands below build a release and a debug version of node.
 
-## Build
+## Build module
 
-- Clone qminer from: https://github.com/qminer/qminer
-- Go to the qminer root folder
-```bash
-cd src/third_party
-v8-checkout.bat 
-v8-build.bat 
-libuv-build.bat
-```
+	npm update
+	npm install qminer --nodedir=`NODE_ROOT`
+	
+Example: if node source files are contained in "C:\node source", where the contents should look like [https://github.com/joyent/node], then execute:
 
-- open qminer.sln in the qminer root folder (don't update VC++ compiler and libraries!) and build it
+	npm install qminer --nodedir="C:\node source"
 
-## Running
-Edit USER environmental variables for your account, create a variable QMINER_HOME and set it to the path of your qminer/build folder. Create or edit PATH in user variables and add the path to qminer/build folder. Restart Visual Studio.
 
-Go to qminer root folder.
-```bash
-cd test/javascript
-test.bat
-```
+## Testing
+
+Install mocha
+
+	npm install -g mocha
+
+Run tests in qminer folder (root of the module that contains index.js, package.json, etc.)
+
+	test\nodejs\test.bat
+

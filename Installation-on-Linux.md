@@ -1,66 +1,37 @@
 ## Prerequisites
 
-QMiner requires git, subversion (to checkout V8), G++ tool-chain and UUID library:
-```bash
-sudo apt-get update
-sudo apt-get install git
-sudo apt-get install subversion
-sudo apt-get install build-essential
-sudo apt-get install uuid-dev
-```
+### Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work on python 3.
 
-Make sure you use g++ 4.7 (required by V8 3.18):
-```bash
-g++ --version
-```
+	sudo apt-get install python2.7
 
-If your version is lower install GCC 4.7:
-```bash
-sudo apt-get install gcc-4.7 g++-4.7
-```
+### Git is required if you want to build node.js from source
 
-If you get an error installing GCC 4.7 use the following procedure:
-```bash
-sudo add-apt-repository ppa:ubuntu-toolchain-r/test
-sudo apt-get update
-sudo apt-get install g++-4.7
-```
+	sudo apt-get install git
 
-If your version is 4.8 then run:
-```bash
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.7 60 --slave /usr/bin/g++ g++ /usr/bin/g++-4.7
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.7 40 --slave /usr/bin/g++ g++ /usr/bin/g++-4.7
-```
+### node.js v0.11.14	
 
-Run the following command and select version 4.7:
-```bash
-sudo update-alternatives --config gcc
-```
+	git clone --branch 'v0.11.14' https://github.com/joyent/node.git
+	cd node
+	./configure
+	sudo make install
 
-## Build
+### npm (Node Package Manager)
 
-Clone and build QMiner:
-```bash
-git clone https://github.com/qminer/qminer.git
-cd qminer
-make lib
-make
-```
+	sudo apt-get update
+	sudo apt-get install npm
+	sudo npm update
+	sudo apt-get install uuid-dev
 
-Run tests to make sure build process succeeded:
-```bash
-./test/javascript/test.sh
-```
+## qminer module
 
-## Running
+	sudo npm install qminer
 
-QMiner requires the following environment variable
-- `QMINER_HOME` that points to `$QMINER_DIR/build`
-- `PATH` to include `$QMINER_HOME`
+## testing
 
-Example, assumes we are currently at the cloned repository:
-```bash
-CURRENT_PATH=`pwd`
-export QMINER_HOME=$CURRENT_PATH/build/
-export PATH=$CURRENT_PATH/build/:$PATH
-```
+Tests require mocha
+
+	sudo npm install -g mocha
+
+In module root folder of the qminer module (includes index.js, package.json,...)
+
+	./test/nodejs/test.sh
