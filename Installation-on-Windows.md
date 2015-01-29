@@ -21,7 +21,7 @@ Install mocha
 
 	npm install -g mocha
 
-Run tests in qminer folder (root of the module that contains index.js, package.json, etc.)
-
-	test\nodejs\test.bat
+Run the following commands in qminer folder (root of the module that contains index.js, package.json, etc.)
+	cd test\nodejs
+	test.bat
 
