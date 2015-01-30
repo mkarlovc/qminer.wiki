@@ -1,5 +1,3 @@
-Copied from LINUX: check and update if there is a problem
-
 ### Prerequisites
 
 Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work on python 3.
@@ -58,3 +56,9 @@ Install dependencies (check this)
 	npm install bindings
 	cd test/nodejs
 	mocha *.js
+
+### XCode project
+
+To generate XCode project files, say:
+
+	 node-gyp configure -- -f xcode
