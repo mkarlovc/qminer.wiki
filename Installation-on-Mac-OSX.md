@@ -22,11 +22,9 @@ npm (Node Package Manager)
 	sudo npm update
 	sudo apt-get install uuid-dev
 
-### qminer module
+### QMiner `npm` module
 
 	sudo npm install qminer
-
-### testing
 
 Tests require mocha
 
@@ -34,10 +32,10 @@ Tests require mocha
 
 In module root folder of the qminer module (includes index.js, package.json,...)
 
-	./test/nodejs/test.sh
+	./test/nodejs/mac_test.sh
 
 
-Alternative way without npm:
+### Alternative way without `npm`
 
 	git clone https://github.com/qminer/qminer
 
@@ -54,11 +52,4 @@ Install dependencies (check this)
 
 	npm install -g mocha
 	npm install bindings
-	cd test/nodejs
-	mocha *.js
-
-### XCode project
-
-To generate XCode project files, say:
-
-	 node-gyp configure -- -f xcode
+	./test/nodejs/mac_test.sh
