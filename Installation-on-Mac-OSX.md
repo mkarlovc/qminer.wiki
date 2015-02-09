@@ -8,9 +8,9 @@ Git is required if you want to build node.js from source
 
 	sudo apt-get install git
 
-node.js v0.11.14	
+node.js v0.12.0	
 
-	git clone --branch 'v0.11.14' https://github.com/joyent/node.git
+	git clone --branch 'v0.12.0' https://github.com/joyent/node.git
 	cd node
 	./configure
 	sudo make install
@@ -42,11 +42,11 @@ In module root folder of the qminer module (includes index.js, package.json,...)
 To generate XCode project files, say:
 
 	npm install node-gyp -g
-	node-gyp configure --target=v0.11.14 -- -f xcode
+	node-gyp configure --target=v0.12.0 -- -f xcode
 
 Build module (append --debug for debug build)
 
-	node-gyp build --target=v0.11.14
+	node-gyp build --target=v0.12.0
 	
 Install dependencies (check this)
 
