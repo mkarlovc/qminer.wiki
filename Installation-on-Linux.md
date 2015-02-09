@@ -8,9 +8,9 @@ Git is required if you want to build node.js from source
 
 	sudo apt-get install git
 
-node.js v0.11.14	
+node.js v0.12.0	
 
-	git clone --branch 'v0.11.14' https://github.com/joyent/node.git
+	git clone --branch 'v0.12.0' https://github.com/joyent/node.git
 	cd node
 	./configure
 	sudo make install
