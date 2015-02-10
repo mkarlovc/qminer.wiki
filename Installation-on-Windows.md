@@ -3,10 +3,10 @@
  - Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work on python 3.
  - Node v0-12-0: [http://blog.nodejs.org/2015/02/06/node-v0-12-0-stable/]. On Windows install it using the msi file. This will also install npm.
  - Visual studio 2013
- - Node.JS source code: Download the code from [https://github.com/joyent/node/archive/v0.12.0.zip] and extract the contents of `node-0.12.0` to `NODE_ROOT`. Commands below build a release and a debug version of node.
+ - Node.JS source code: Download from [https://github.com/joyent/node/archive/v0.12.0.zip] and extract the archive. Let's refer to the source code folder as `NODE_ROOT` (example "C:\code\node-0.12.0"). Commands below build a release and a debug version of node.
 
 ## Build node.js
-Got to the folder refered to as `NODE_ROOT` and run
+Got to the folder referred to as `NODE_ROOT` and run
 
 	vcbuild release x64 nosign
 	vcbuild debug x64 nosign
@@ -14,11 +14,11 @@ Got to the folder refered to as `NODE_ROOT` and run
 ## Build module
 
 	npm update
-	npm install qminer --nodedir=`NODE_ROOT`
+	npm install qminer --nodedir=NODE_ROOT
 	
-Example: if node source files are contained in "C:\node source", where the contents should look like [https://github.com/joyent/node], then execute:
+Example: if node source files are contained in "C:\code\node-0.12.0", where the contents should look like [https://github.com/joyent/node], then execute:
 
-	npm install qminer --nodedir="C:\node source"
+	npm install qminer --nodedir="C:\code\node-0.12.0"
 
 
 ## Testing
