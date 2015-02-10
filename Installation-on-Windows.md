@@ -7,8 +7,9 @@
 
 ## Build node.js
 Got to the folder refered to as `NODE_ROOT` and run
-        vcbuild release x64 nosign
-        vcbuild debug x64 nosign
+
+	vcbuild release x64 nosign
+	vcbuild debug x64 nosign
 
 ## Build module
 
