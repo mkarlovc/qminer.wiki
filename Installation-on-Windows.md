@@ -5,6 +5,11 @@
  - Visual studio 2013
  - Node.JS source code: Download the code from [https://github.com/joyent/node/archive/v0.12.0.zip] and extract the contents of `node-0.12.0` to `NODE_ROOT`. Commands below build a release and a debug version of node.
 
+## Build node.js
+Got to the folder refered to as `NODE_ROOT` and run
+        vcbuild release x64 nosign
+        vcbuild debug x64 nosign
+
 ## Build module
 
 	npm update
