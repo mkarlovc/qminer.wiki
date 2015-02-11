@@ -14,15 +14,15 @@ Check if your prerequisites are met. Open a command line and execute the followi
 
 	python --version
 
-The output should be something like: `Python 2.7.3`
+The output should be something like: `Python 2.7.3`. If it fails, try reinstalling python and restarting.
 
 	node --version
 	
-The output should be: `v0.12.0`
+The output should be: `v0.12.0`. If it fails, try reinstalling node and restarting.
 	
 	npm --version
 	
-The output should be similar to: `2.5.1`
+The output should be similar to: `2.5.1`. If it fails, try reinstalling node and restarting.	
 
 ### Build and test
 
@@ -65,15 +65,15 @@ Check if your prerequisites are met. Open a command line and execute the followi
 
 	python --version
 
-The output should be something like: `Python 2.7.3`
+The output should be something like: `Python 2.7.3`. If it fails, try reinstalling python and restarting.
 
 	node --version
 	
-The output should be: `v0.12.0`
+The output should be: `v0.12.0`. If it fails, try reinstalling node and restarting.
 	
 	npm --version
 	
-The output should be similar to: `2.5.1`
+The output should be similar to: `2.5.1`. If it fails, try reinstalling node and restarting.	
 
 ### Build and test
 
