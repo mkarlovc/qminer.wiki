@@ -57,7 +57,7 @@ The output should be similar to: `2.5.1`
 ### Build and test
 
 Let's say our working directory is "C:\code". 
-Download [https://github.com/joyent/node/archive/v0.12.0.zip]
+ - Download [https://github.com/joyent/node/archive/v0.12.0.zip]
 and extract the archive to "C:\code". This will create the folder: "C:\code\node-0.12.0"
 	
 Build node:
@@ -67,7 +67,7 @@ Build node:
 	vcbuild debug x64 nosign
 
 Install git and execute the following using git bash (alternatively, use Tortoise Git to clone). 
-Git clone https://github.com/qminer/qminer.git in "C:\code". This will create a folder "C:\code\qminer".
+ - Git clone https://github.com/qminer/qminer.git in "C:\code". This will create a folder "C:\code\qminer".
 
 	cd "C:\code\qminer"
 	npm install node-gyp -g
