@@ -5,14 +5,14 @@
  - Visual studio 2013
  - Node.JS source code: Download from [https://github.com/joyent/node/archive/v0.12.0.zip] and extract the archive. Let's refer to the source code folder as `NODE_ROOT` (example "C:\code\node-0.12.0"). Commands below build a release and a debug version of node.
 
-## Build node.js
+## Using npm (non developers)
+
+###  Build node.js
+
 Got to the folder referred to as `NODE_ROOT` and run
 
 	vcbuild release x64 nosign
 	vcbuild debug x64 nosign
-
-
-## Using npm (non developers)	
 
 ### Build module
 
@@ -36,21 +36,31 @@ The installation created a folder: `node_modules\qminer`. Run the following comm
 	mocha *.js
 
 ## Using node-gyp (developers)
-Install git and execute the following using git bash (alternatively, use Tortoise Git to clone)
-    
+
+Let's say our working directory is "C:\code". 
+Download [https://github.com/joyent/node/archive/v0.12.0.zip] and extract the archive to "C:\code". This will create the folder: "C:\code\node-0.12.0"
+	
+Build node: got to the folder referred to as `NODE_ROOT` and run
+
+	cd "C:\code\node-0.12.0"
+	vcbuild release x64 nosign
+	vcbuild debug x64 nosign
+
+Install git and execute the following using git bash (alternatively, use Tortoise Git to clone). This will create a folder "C:\code\qminer".
+    cd "C:\code"
 	git clone https://github.com/qminer/qminer.git
 	cd qminer
 	npm install node-gyp -g
 	npm install bindings
 	npm install sget
 
-Execute the following, but replace %NODE_ROOT% with path to node source. (Example: `node-gyp configure build --nodedir="C:\code\node-0.12.0" --debug`)
+Execute the following
 
-	node-gyp configure build --nodedir=%NODE_ROOT%
-	node-gyp configure build --nodedir=%NODE_ROOT% --debug
+	node-gyp configure build --nodedir="C:\code\node-0.12.0"
+	node-gyp configure build --nodedir="C:\code\node-0.12.0" --debug
 
 Test
 
 	npm install mocha -g
-	cd test\nodejs
+	cd "C:\code\qminer\test\nodejs"
 	mocha *.js
