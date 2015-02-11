@@ -11,7 +11,10 @@ Got to the folder referred to as `NODE_ROOT` and run
 	vcbuild release x64 nosign
 	vcbuild debug x64 nosign
 
-## Build module
+
+## Using npm (non developers)	
+
+### Build module
 
 	npm update
 	npm install qminer --nodedir=NODE_ROOT
@@ -21,7 +24,7 @@ Example: if node source files are contained in "C:\code\node-0.12.0", where the 
 	npm install qminer --nodedir="C:\code\node-0.12.0"
 
 
-## Testing
+### Testing
 
 Install mocha
 
@@ -32,3 +35,22 @@ The installation created a folder: `node_modules\qminer`. Run the following comm
 	cd node_modules\qminer\test\nodejs
 	mocha *.js
 
+## Using node-gyp (developers)
+Install git and execute the following using git bash (alternatively, use Tortoise Git to clone)
+    
+	git clone https://github.com/qminer/qminer.git
+	cd qminer
+	npm install node-gyp -g
+	npm install bindings
+	npm install sget
+
+Execute the following, but replace %NODE_ROOT% with path to node source. (Example: `node-gyp configure build --nodedir="C:\code\node-0.12.0" --debug`)
+
+	node-gyp configure build --nodedir=%NODE_ROOT%
+	node-gyp configure build --nodedir=%NODE_ROOT% --debug
+
+Test
+
+	npm install mocha -g
+	cd test\nodejs
+	mocha *.js
