@@ -1,7 +1,8 @@
 ## Prerequisites:
 
+ - Git
  - Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work on python 3.
- - Node v0-12-0: [http://blog.nodejs.org/2015/02/06/node-v0-12-0-stable/]. On Windows install it using the msi file. This will also install npm.
+ - Node v0-12-0: [http://blog.nodejs.org/2015/02/06/node-v0-12-0-stable/]. On Windows install it using the msi file. This will also install npm. Restart the system.
  - Visual studio 2013
  - Node.JS source code: Download from [https://github.com/joyent/node/archive/v0.12.0.zip] and extract the archive. Let's refer to the source code folder as `NODE_ROOT` (example "C:\code\node-0.12.0"). Commands below build a release and a debug version of node.
 
@@ -37,6 +38,20 @@ The installation created a folder: `node_modules\qminer`. Run the following comm
 
 ## Using node-gyp (developers)
 
+Check if your prerequisites are met. Open a command line and execute the following commands:
+
+	python --version
+
+The output should be something like: `Python 2.7.3`
+
+	node --version
+	
+The output should be: `v0.12.0`
+	
+	npm --version
+	
+The output should be similar to: `2.5.1`
+
 Let's say our working directory is "C:\code". 
 Download [https://github.com/joyent/node/archive/v0.12.0.zip]
 and extract the archive to "C:\code". This will create the folder: "C:\code\node-0.12.0"
@@ -47,10 +62,9 @@ Build node:
 	vcbuild release x64 nosign
 	vcbuild debug x64 nosign
 
-Install git and execute the following using git bash (alternatively, use Tortoise Git to clone). This will create a folder "C:\code\qminer".
+Install git and execute the following using git bash (alternatively, use Tortoise Git to clone). 
+Git clone https://github.com/qminer/qminer.git in "C:\code". This will create a folder "C:\code\qminer".
 
-    cd "C:\code"
-	git clone https://github.com/qminer/qminer.git
 	cd "C:\code\qminer"
 	npm install node-gyp -g
 	npm install bindings
