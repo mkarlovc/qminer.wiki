@@ -38,6 +38,8 @@ The installation created a folder: `node_modules\qminer`. Run the following comm
 
 ## Using node-gyp (developers)
 
+### Check prerequisites
+
 Check if your prerequisites are met. Open a command line and execute the following commands:
 
 	python --version
@@ -51,6 +53,8 @@ The output should be: `v0.12.0`
 	npm --version
 	
 The output should be similar to: `2.5.1`
+
+### Build and test
 
 Let's say our working directory is "C:\code". 
 Download [https://github.com/joyent/node/archive/v0.12.0.zip]
