@@ -51,7 +51,7 @@ Install git and execute the following using git bash (alternatively, use Tortois
 
     cd "C:\code"
 	git clone https://github.com/qminer/qminer.git
-	cd qminer
+	cd "C:\code\qminer"
 	npm install node-gyp -g
 	npm install bindings
 	npm install sget
