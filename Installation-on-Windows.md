@@ -38,7 +38,8 @@ The installation created a folder: `node_modules\qminer`. Run the following comm
 ## Using node-gyp (developers)
 
 Let's say our working directory is "C:\code". 
-Download [https://github.com/joyent/node/archive/v0.12.0.zip] and extract the archive to "C:\code". This will create the folder: "C:\code\node-0.12.0"
+Download [https://github.com/joyent/node/archive/v0.12.0.zip]
+and extract the archive to "C:\code". This will create the folder: "C:\code\node-0.12.0"
 	
 Build node: got to the folder referred to as `NODE_ROOT` and run
 
@@ -47,6 +48,7 @@ Build node: got to the folder referred to as `NODE_ROOT` and run
 	vcbuild debug x64 nosign
 
 Install git and execute the following using git bash (alternatively, use Tortoise Git to clone). This will create a folder "C:\code\qminer".
+
     cd "C:\code"
 	git clone https://github.com/qminer/qminer.git
 	cd qminer
