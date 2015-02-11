@@ -41,7 +41,7 @@ Let's say our working directory is "C:\code".
 Download [https://github.com/joyent/node/archive/v0.12.0.zip]
 and extract the archive to "C:\code". This will create the folder: "C:\code\node-0.12.0"
 	
-Build node: got to the folder referred to as `NODE_ROOT` and run
+Build node:
 
 	cd "C:\code\node-0.12.0"
 	vcbuild release x64 nosign
