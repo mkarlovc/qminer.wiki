@@ -14,7 +14,7 @@ Check if your prerequisites are met. Open a command line and execute the followi
 
 	python --version
 
-The output should be something like: `Python 2.7.3`. If the version is higher, example 3.4.2, the installation will fail.
+The output should be something like: `Python 2.7.3`. If the version is higher, example 3.4.2, the installation will fail. If python is installed but not found, append the path to python.exe in the path variable (system environmental variables).
 
 	node --version
 	
@@ -54,6 +54,12 @@ Test
 	cd "C:\code\qminer\test\nodejs"
 	mocha *.js
 
+Troubleshooting
+
+If node-gyp configure build commands fails and the errors are related to python, you can specify the path to python, for example:
+
+	node-gyp configure build --nodedir="C:\code\node-0.12.0" --python="c:\Python27\python.exe"
+	node-gyp configure build --nodedir="C:\code\node-0.12.0" --python="c:\Python27\python.exe" --debug
 	
 	
 	
