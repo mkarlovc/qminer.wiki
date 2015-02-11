@@ -69,6 +69,8 @@ Build node:
 Install git and execute the following using git bash (alternatively, use Tortoise Git to clone). 
  - Git clone https://github.com/qminer/qminer.git in "C:\code". This will create a folder "C:\code\qminer".
 
+Execute:
+
 	cd "C:\code\qminer"
 	npm install node-gyp -g
 	npm install bindings
