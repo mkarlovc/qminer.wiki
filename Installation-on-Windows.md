@@ -75,9 +75,6 @@ Execute:
 	npm install node-gyp -g
 	npm install bindings
 	npm install sget
-
-Execute the following
-
 	node-gyp configure build --nodedir="C:\code\node-0.12.0"
 	node-gyp configure build --nodedir="C:\code\node-0.12.0" --debug
 
