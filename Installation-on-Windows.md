@@ -14,7 +14,7 @@ Check if your prerequisites are met. Open a command line and execute the followi
 
 	python --version
 
-The output should be something like: `Python 2.7.3`. If it fails, try reinstalling python and restarting.
+The output should be something like: `Python 2.7.3`. If the version is higher, example 3.4.2, the installation will fail.
 
 	node --version
 	
