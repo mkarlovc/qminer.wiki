@@ -54,7 +54,7 @@ Test
 	cd "C:\code\qminer\test\nodejs"
 	mocha *.js
 
-Troubleshooting
+### Troubleshooting
 
 If node-gyp configure build commands fails and the errors are related to python, you can specify the path to python, for example:
 
