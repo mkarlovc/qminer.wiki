@@ -6,36 +6,6 @@
  - Visual studio 2013
  - Node.JS source code: Download from [https://github.com/joyent/node/archive/v0.12.0.zip] and extract the archive. Let's refer to the source code folder as `NODE_ROOT` (example "C:\code\node-0.12.0"). Commands below build a release and a debug version of node.
 
-## Using npm (non developers)
-
-###  Build node.js
-
-Got to the folder referred to as `NODE_ROOT` and run
-
-	vcbuild release x64 nosign
-	vcbuild debug x64 nosign
-
-### Build module
-
-	npm update
-	npm install qminer --nodedir=NODE_ROOT
-	
-Example: if node source files are contained in "C:\code\node-0.12.0", where the contents should look like [https://github.com/joyent/node], then execute:
-
-	npm install qminer --nodedir="C:\code\node-0.12.0"
-
-
-### Testing
-
-Install mocha
-
-	npm install -g mocha
-
-The installation created a folder: `node_modules\qminer`. Run the following commands:
-
-	cd node_modules\qminer\test\nodejs
-	mocha *.js
-
 ## Using node-gyp (developers)
 
 ### Check prerequisites
@@ -82,4 +52,50 @@ Test
 
 	npm install mocha -g
 	cd "C:\code\qminer\test\nodejs"
+	mocha *.js
+
+	
+	
+	
+## Using npm (non developers)
+
+### Check prerequisites
+
+Check if your prerequisites are met. Open a command line and execute the following commands:
+
+	python --version
+
+The output should be something like: `Python 2.7.3`
+
+	node --version
+	
+The output should be: `v0.12.0`
+	
+	npm --version
+	
+The output should be similar to: `2.5.1`
+
+### Build and test
+
+Let's say our working directory is "C:\code". 
+ - Download [https://github.com/joyent/node/archive/v0.12.0.zip]
+and extract the archive to "C:\code". This will create the folder: "C:\code\node-0.12.0"
+
+Build node:
+
+	cd "C:\code\node-0.12.0"
+	vcbuild release x64 nosign
+	vcbuild debug x64 nosign
+
+
+Install qminer:
+
+	cd "C:\code"
+	npm update
+	npm install qminer --nodedir="C:\code\node-0.12.0"
+
+Test:
+
+	npm install -g mocha
+	cd "c:\code\node_modules\qminer\test\nodejs"
 	mocha *.js
