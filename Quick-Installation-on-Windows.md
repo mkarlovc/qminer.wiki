@@ -1,12 +1,12 @@
-# Developer
+## Developer
 
-## Prerequisites:
+### Prerequisites:
 
  - Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work on python 3.
  - Node v0-12-0: [http://blog.nodejs.org/2015/02/06/node-v0-12-0-stable/]. On Windows install it using the msi file. This will also install npm. Restart the system.
  - Visual studio 2013
 
-## Build
+### Build
 
 From git bash:
 
@@ -16,16 +16,14 @@ From git bash:
 
 For debug version execute `npm install --debug`
 
-## Test
+### Test
 
 	npm install mocha -g
 	cd test\nodejs
 	mocha *.js
 
 
-## Troubleshooting: 
-
-### Check prerequisites
+### Troubleshooting: check prerequisites 
 
 Check if your prerequisites are met. Open a command line and execute the following commands:
 
@@ -41,7 +39,7 @@ The output should be: `v0.12.0`. If it fails, try reinstalling node and restarti
 	
 The output should be similar to: `2.5.1`. If it fails, try reinstalling node and restarting.	
 
-### Python
+### Troubleshooting: Python
 
 If the installation fails and the errors are related to python, you can specify the path to python, for example:
 
@@ -50,21 +48,21 @@ If the installation fails and the errors are related to python, you can specify 
 
 
 
-# Non-developer
+## Non-developer
 
-## Prerequisites (to be simplified by including binaries):
+### Prerequisites (to be simplified by including binaries):
 
  - Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work on python 3.
  - Node v0-12-0: [http://blog.nodejs.org/2015/02/06/node-v0-12-0-stable/]. On Windows install it using the msi file. This will also install npm. Restart the system.
  - Visual studio 2013
 
-## Build
+### Build
 
 	npm install qminer
 
 For debug version execute `npm install qminer --debug`
 
-## Test
+### Test
 
 	npm install mocha -g
 	cd node_module\qminer\test\nodejs
