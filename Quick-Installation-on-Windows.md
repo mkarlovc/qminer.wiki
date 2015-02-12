@@ -1,12 +1,29 @@
+# Developer
+
 ## Prerequisites:
 
- - Git
  - Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work on python 3.
  - Node v0-12-0: [http://blog.nodejs.org/2015/02/06/node-v0-12-0-stable/]. On Windows install it using the msi file. This will also install npm. Restart the system.
  - Visual studio 2013
- - Node.JS source code: Download from [https://github.com/joyent/node/archive/v0.12.0.zip] and extract the archive. Let's refer to the source code folder as `NODE_ROOT` (example "C:\code\node-0.12.0"). Commands below build a release and a debug version of node.
 
-## Using node-gyp (developers)
+## Build
+
+From git bash:
+
+	git clone https://github.com/qminer/qminer.git
+	cd qminer
+	npm install
+
+For debug version execute `npm install --debug`
+
+## Test
+
+	npm install mocha -g
+	cd test\nodejs
+	mocha *.js
+
+
+## Troubleshooting: 
 
 ### Check prerequisites
 
@@ -24,84 +41,32 @@ The output should be: `v0.12.0`. If it fails, try reinstalling node and restarti
 	
 The output should be similar to: `2.5.1`. If it fails, try reinstalling node and restarting.	
 
-### Build and test
+### Python
 
-Let's say our working directory is "C:\code". 
- - Download [https://github.com/joyent/node/archive/v0.12.0.zip]
-and extract the archive to "C:\code". This will create the folder: "C:\code\node-0.12.0"
-	
-Build node:
+If the installation fails and the errors are related to python, you can specify the path to python, for example:
 
-	cd "C:\code\node-0.12.0"
-	vcbuild release x64 nosign
-	vcbuild debug x64 nosign
+	npm install --python="c:\Python27\python.exe"
+	npm install --python="c:\Python27\python.exe" --debug
 
-Install git and execute the following using git bash (alternatively, use Tortoise Git to clone). 
- - Git clone https://github.com/qminer/qminer.git in "C:\code". This will create a folder "C:\code\qminer".
 
-Execute:
 
-	cd "C:\code\qminer"
-	npm install node-gyp -g
-	npm install bindings
-	npm install sget
-	node-gyp configure build --nodedir="C:\code\node-0.12.0"
-	node-gyp configure build --nodedir="C:\code\node-0.12.0" --debug
+# Non-developer
 
-Test
+## Prerequisites (to be simplified by including binaries):
+
+ - Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work on python 3.
+ - Node v0-12-0: [http://blog.nodejs.org/2015/02/06/node-v0-12-0-stable/]. On Windows install it using the msi file. This will also install npm. Restart the system.
+ - Visual studio 2013
+
+## Build
+
+	npm install qminer
+
+For debug version execute `npm install qminer --debug`
+
+## Test
 
 	npm install mocha -g
-	cd "C:\code\qminer\test\nodejs"
+	cd node_module\qminer\test\nodejs
 	mocha *.js
 
-### Troubleshooting
-
-If node-gyp configure build commands fails and the errors are related to python, you can specify the path to python, for example:
-
-	node-gyp configure build --nodedir="C:\code\node-0.12.0" --python="c:\Python27\python.exe"
-	node-gyp configure build --nodedir="C:\code\node-0.12.0" --python="c:\Python27\python.exe" --debug
-	
-	
-	
-## Using npm (non developers)
-
-### Check prerequisites
-
-Check if your prerequisites are met. Open a command line and execute the following commands:
-
-	python --version
-
-The output should be something like: `Python 2.7.3`. If it fails, try reinstalling python and restarting.
-
-	node --version
-	
-The output should be: `v0.12.0`. If it fails, try reinstalling node and restarting.
-	
-	npm --version
-	
-The output should be similar to: `2.5.1`. If it fails, try reinstalling node and restarting.	
-
-### Build and test
-
-Let's say our working directory is "C:\code". 
- - Download [https://github.com/joyent/node/archive/v0.12.0.zip]
-and extract the archive to "C:\code". This will create the folder: "C:\code\node-0.12.0"
-
-Build node:
-
-	cd "C:\code\node-0.12.0"
-	vcbuild release x64 nosign
-	vcbuild debug x64 nosign
-
-
-Install qminer:
-
-	cd "C:\code"
-	npm update
-	npm install qminer --nodedir="C:\code\node-0.12.0"
-
-Test:
-
-	npm install -g mocha
-	cd "c:\code\node_modules\qminer\test\nodejs"
-	mocha *.js
