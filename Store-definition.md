@@ -14,7 +14,8 @@ Each store is uniquely defined by its ID (number) and name (string). The ID is t
 Example:
 
 	{
-		"name": "Movies"
+		"name": "Movies",
+		"fields": [{ "name": "nameOfField", type: "string" }]
 	}
 
 ### Fields
