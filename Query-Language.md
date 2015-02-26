@@ -1,4 +1,4 @@
-QMiner query language is inpired by [MongoDB](http://www.mongodb.org/display/DOCS/Advanced+Queries) and [Freebase](http://wiki.freebase.com/wiki/MQL) JSON-like query languages.
+QMiner query language is inspired by [MongoDB](http://www.mongodb.org/display/DOCS/Advanced+Queries) and [Freebase](http://wiki.freebase.com/wiki/MQL) JSON-like query languages.
 
 Why JSON?
 ---------
@@ -12,7 +12,7 @@ Simple AND queries look as follows:
 { $from: <store>, <field1>: <value1>, <field2>: <value2> }
 ```
 
-If there are more values for same field, they canbe given in an array, AND is assumed:
+If there are more values for same field, they can be given in an array, AND is assumed:
 ```javascript
 { $from: <store>, <field>: [<value1>, <value2>] }
 ```
@@ -123,7 +123,7 @@ Sorting according to the specified field (1 = ascending, -1 = descending), limit
 Aggregates
 ----------
 
-Aggregates can be computed over results sets. Aggregate is a structure sumurizing some aspect of the result set. For example, it can provide statistics about numerical field, keyword cloud from text field, etc.
+Aggregates can be computed over results sets. Aggregate is a structure summarizing some aspect of the result set. For example, it can provide statistics about numerical field, keyword cloud from text field, etc.
 
 Aggregates are specified in an array as follows:
 ```javascript
