@@ -20,7 +20,7 @@ Example:
 
 ### Fields
 
-Store can have one or more fields. A field is defined by name and type. The names must be unique within the store and must adher to the same rules as store names. Types define what values the field can hold. 
+Store can have one or more fields. A field is defined by name and type. The names must be unique within the store and must adhere to the same rules as store names. Types define what values the field can hold. 
 
 Example:
 
@@ -72,7 +72,7 @@ Example:
 
 Stores can have zero or more joins. Joins are defined by:
 
-- `name` -- must be unique within store and must adher to the same standards as store name.
+- `name` -- must be unique within store and must adhere to the same standards as store name.
 - `type` -- can be one of the following:
   - **Field** -- can point to zero or one record. Join is implemented as an additional hidden field of type uint64, which can hold the ID of the record it links to.
   - **Index** -- can point to any number of records. Join is implemented using inverted index, where for each record a list (vector) of linked records is kept.
@@ -98,11 +98,11 @@ Stores can have zero or more keys. Keys are defined by:
 - `type` -- type of index used for the key, options are:
   - `value` -- records are index using inverted index using full value of the field (no processing). This type supports fields of type `string`, `string_v` and `datetime`.
   - `text` -- records are index using the tokens from the field. Details for initializing tokenizer can be passed separately. This type supports fields of type `string`
-  - `location` -- records are as points on a sphere and allow for nearest neighbour queries. This type supprots fields of type `float_pair`
+  - `location` -- records are as points on a sphere and allow for nearest-neighbour queries. This type supports fields of type `float_pair`
   
 Keys can have the following optional parameters
 
-- `name` -- allowing to use differnet name for the key in search queries. This allows for multiple keys to be put against the same field. Default value is the name of the field.
+- `name` -- allowing to use different name for the key in search queries. This allows for multiple keys to be put against the same field. Default value is the name of the field.
   
 Keys of type `value` or `text` can have the following optional parameters:
 
@@ -123,7 +123,7 @@ Example:
 
 ### Time window
 
-Stores can have a window, which is used by garbage collector to delete records once they fall out of the time window. Window can be defined by number of recors or by time.
+Stores can have a window, which is used by garbage collector to delete records once they fall out of the time window. Window can be defined by number of records or by time.
 
 Window defined by parameter `window`, its value being the number of records to be kept.
 
