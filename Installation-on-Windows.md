@@ -24,10 +24,10 @@ The output should be: `v0.12.0`. If it fails, try reinstalling node and restarti
 	
 The output should be similar to: `2.5.1`. If it fails, try reinstalling node and restarting.	
 
-Check that your node installation is 64-bit:
-- open the node interpreter by typing "node" into the command prompt
-- type "process.arch" into the interpreter
-
+Check that your node installation is 64-bit: open the node interpreter by typing "node" into the command prompt and type
+	
+	process.arch
+	
 The output should be 'x64', if it is not then uninstall node and reinstall the 64-bit version.
 
 
