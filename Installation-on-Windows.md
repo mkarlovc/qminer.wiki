@@ -28,7 +28,7 @@ Check that your node installation is 64-bit: open the node interpreter by typing
 	
 	process.arch
 	
-The output should be 'x64', if it is not then uninstall node and reinstall the 64-bit version.
+The output should be 'x64'. If it is not, then uninstall node and reinstall the 64-bit version.
 
 
 ### Build and test
