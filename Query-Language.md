@@ -61,7 +61,7 @@ Records can be mapped using any defined joins. Result is a set of records from t
 }
 ```
 
-We can have more joins:
+We can have more joins, where AND operator is used to combine record sets:
 ```javascript
 { 
   $join: [
