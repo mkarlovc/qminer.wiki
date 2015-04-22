@@ -81,6 +81,7 @@ Stores can have zero or more joins. Joins are defined by:
 Join can also have the following parameters:
 
 - `inverse` -- name of the inverese join from the target store.
+- `small` -- boolean flag if values for this join record fit into 32-bit integer (default is **false**). If **true** then index uses smaller data structures internally, thus decreasing memory footprint.
 
 Example:
 
@@ -103,6 +104,7 @@ Stores can have zero or more keys. Keys are defined by:
 Keys can have the following optional parameters
 
 - `name` -- allowing to use different name for the key in search queries. This allows for multiple keys to be put against the same field. Default value is the name of the field.
+- `small` -- boolean flag if values for this key fit into 32-bit integer (default is **false**). If **true** then index uses smaller data structures internally, thus decreasing memory footprint.
   
 Keys of type `value` or `text` can have the following optional parameters:
 
