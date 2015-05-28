@@ -1,33 +1,59 @@
-QMiner is an analytics platform for large-scale real-time streams containing structured and unstructured data. It is designed to for scaling to millions of instances on high-end commodity hardware, providing efficient storage, retrieval and analytics mechanisms with real-time response.
+QMiner is an analytics platform for large-scale real-time streams containing structured and
+unstructured data. It is designed to for scaling to millions of instances on high-end commodity
+hardware, providing efficient storage, retrieval and analytics mechanisms with real-time response.
 
 **[The main project homepage](http://qminer.ijs.si/)**
 
-## Documentation
+**[Mailing list](https://groups.google.com/forum/#!forum/qminer)**
 
-+ [Quick Start](wiki/Quick-Start)
-  + [Linux Installation](wiki/Installation-on-Linux)
-  + [Windows Installation](wiki/Installation-on-Windows)
-  + [Mac OS X installation](wiki/Installation-on-Mac-OSX)
-+ [Example](wiki/Example)
-+ [JavaScript API](wiki/JavaScript)
-+ [Store definition](wiki/Store-definition)
-+ [Query Language](wiki/Query-Language)
-+ [Stream Aggregates](wiki/Stream-Aggregates)
-+ [Feature Extractors](wiki/Feature-Extractors)
-+ [Configuration](wiki/Configuration)
-+ [Restore and Failover](https://github.com/qminer/qminer/wiki/Restore-and-Failover)
 
-## Codebase
+### Install 
 
-QMiner is build on top of GLib library (src/glib). QMiner also requires the following external libararies, that are included in the repository: [libuv](https://github.com/joyent/libuv) and [V8 3.18](https://code.google.com/p/v8/).
+**Prerequisites:**
 
-+ [Architecture](wiki/Architecture)
-+ [Code Documentation](http://agava.ijs.si/~blazf/qminer/)
-+ [GLib Code Documentation](http://agava.ijs.si/~blazf/glib/)
-+ [Store Serialization Format](wiki/Store-Serialization-Format)
+ - Python v2.7.3 (recommended)
+   - It was also tested on python 2.6
+   - Does not work on python 3
+ - [Node v0-12-0](http://blog.nodejs.org/2015/02/06/node-v0-12-0-stable/)
+   - Windows: install it using the msi file
+ - [npm](https://www.npmjs.com/package/npm)
+   - Windows: npm is installed with Node when using the msi file.
+ - Windows: Visual Studio 2013
 
-## Issues and Roadmap
+---
 
-+ [Issues](https://github.com/qminer/qminer/issues)
-+ [Roadmap](wiki/Roadmap)
-+ [History](wiki/History)
+**Install:**
+
+	npm install qminer
+
+Test:
+
+	npm install mocha -g
+	cd node_modules/qminer/test/nodejs
+	mocha *.js
+
+---
+
+**Install for developers:**
+
+	git clone https://github.com/qminer/qminer.git
+	cd qminer
+	npm install
+
+For debug build use: `npm install --debug`
+
+Run tests for developers: 
+
+	npm install mocha -g
+	cd test/nodejs
+	mocha *.js
+
+---
+
+For more detailed installation check the following instructions:
+
+- [Linux installation](wiki/Installation-on-Linux)
+- [Windows quick install](wiki/Quick-Installation-on-Windows)
+- [Windows using node-gyp](wiki/Installation-on-Windows)
+- [Mac OS X installation](wiki/Installation-on-Mac-OSX)
+
