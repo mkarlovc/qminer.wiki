@@ -35,3 +35,9 @@ Tests require mocha
 In module root folder of the qminer module (includes index.js, package.json,...)
 
 	./test/nodejs/test.sh
+
+### Alternate Installation
+
+	cd $QMINER_HOME
+	./configure
+	node-gyp --nodedir=src/third_party/node --verbose configure build
