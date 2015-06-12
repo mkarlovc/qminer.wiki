@@ -38,7 +38,7 @@ In module root folder of the qminer module (includes index.js, package.json,...)
 
 ### Alternate Installation
 
-With this procedure there is no need to install Node.js in advance as Node.js is automatically downloaded into folder src/third_party
+With this procedure there is no need to install Node.js in advance as Node.js is automatically downloaded into folder src/third_party. First make sure you are using g++ 4.7. Then follow the following procedure
 
 	cd $QMINER_HOME
 	./configure
