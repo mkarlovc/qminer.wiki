@@ -38,6 +38,8 @@ In module root folder of the qminer module (includes index.js, package.json,...)
 
 ### Alternate Installation
 
+With this procedure there is no need to install Node.js in advance as Node.js is automatically downloaded into folder src/third_party
+
 	cd $QMINER_HOME
 	./configure
 	node-gyp --nodedir=src/third_party/node --verbose configure build
