@@ -1,79 +1,67 @@
 Recently implemented stuff is crossed out.
 
-## Features
-- Tests
-  - ~~Add function to `process` which can modify exit code without exiting QMiner~~
-  - ~~Update `assert.js` to use exit code to indicate failure of tests~~
-  - ~~Clean `test.sh` to just use qm directly, ignoring grep and other current hacks~~
-- User interface:
-  - ~~Reusable D3 visualizations for common scenarios (time series, histograms, bar charts, maps, etc.)~~
-  - Administrative interface for monitoring stores, resources, etc.
-- TStore API
-  - ~~Iterator going backwards~~
-  - Sampling that does not start with record set GetAllRecSet() (works fast on big stores)
-  - ~~Extend primary field to cover other types besides strings: int, uint64, float, time~~
-  - Drop store, ~~clear store~~
-- JavaScript APIs:
-  - Add methods to store:
-    - ~~`store.first` -- returns record with lowest ID~~
-    - ~~`store.head(n)` -- returns `n` records with lowest IDs~~
-    - ~~`store.last` -- returns record with highest ID~~
-    - ~~`store.tail(n)` -- returns `n` records with highest IDs~~
-    - ~~`store.map(callback)` -- same as recordSet.map, implemented using store iterator~~
-  - ~~Upgrade stream aggregate base and stream aggregates to full JavaScript objects~~
-  - ~~Add ability to create new stream aggregates in JavaScript~~
-  - Add select to record set (see notes below for details)
-- Analytic layer
-  - Options for different variations of TFIDF formula
-  - ~~Expose tokenizer as object in JavaScript~~
-  - ~~Integrate SNAP as source of graph features~~
-  - ~~Replace current SVM implementation with stochastic gradient descent which scales better~~
-  - Classification and clustering using inverted index to speed-up and scale
-  - ~~Import stopwords from Solr~~
-  - Integrate some NLP library for basic preprocessing (POS tagging, chunking, NER) 
-- Data layer:
-  - Make several TGixs, one for <int,uint64>, one for <uchar,uint64>, and potentially other combinations
-  - Integrate index locality sensitive hashing index for sparse vectors
-  - Integrate B-tree index for linearly ordered types (e.g. integers, dates)
-  - Indexing using SNAP network structures
-  - Joins which go over primary fields, and do not require any new structure
-- Integration with other services
-  - Support for calling [enrycher](http://enrycher.ijs.si/)
-  - Support for simple pulling of data from Twitter, [Newsfeed](http://newsfeed.ijs.si), etc.
-  - Integrate Text Garden crawler as data input
+## Short-term goals
 
-## Deployment issues
-- Linux: get rid of gcc 4.6 dependency (build it with the latest gcc)
-- Windows: visual studio 2013: ~~PRLOQO problems (SVM)~~, v8, libuv
-- Node.js: depend on Node.js only
-- Node.js: compatibility with node.js modules (resolve the require and module compatibility issue)
-- Editor for QMiner apps:
-  - Cloud9: https://c9.io/
-  - Their editor: http://en.wikipedia.org/wiki/Ace_(editor) / http://ace.ajax.org/
+**Deployment**:
+- Remove npm and C++ dependencies
+- Check issues on GitHub
+- ~~Check all cpp/h/js have correct license~~
+- New simpler website (hosted on github?)
+  - Logo (Katja?)
+  - Gather examples of good websites for software packages (e.g. knockout.js tutorial)
+  - Check bootstrap themes (http://themes.getbootstrap.com/products/marketing)
+  - Make Tonic notebooks from examples
+  - Make animated gifs from tonic notebooks
+- Access to package version in node (qm.version?)
+- ~~Check if analytics.js is mostly complete (covers most learning scenarios)~~
+- ~~Update documentation for analytics.js models to make clear they can load from file streams~~
+- Jan to add perceptron to analytics.js
+- BlazF to add "lloyd" online clustering to analytics.js
+- ~~Jan to fix active learning~~
+- ~~BlazK to add regression metrics to analytics.js~~
+- Remove LAPACKE dependency 
+- Move lock to base and keep it if base is open in write mode
+- Environment path (QMINER_HOME) now points to glib/bin, which is not ideal
+- Make sure that Node.JS and Json side uses unix timestamp * 1000 and C++ uses Windows time stamp (e.g., recordSet.getVector, store.getVector, stream aggregates)
+- Extend featureSpace->GetFullV ability to use only one extractor to all similar functions
+- Add option to value key index which lets us ignore character cases (EriK -> erik)
+- Change all code to use 4-space instead of tab, add tests to enforce this
+- Snap documentation
+- Refresh qminer Wiki
 
+**Analytics unit tests, examples and documentation**: 
+- ~~classification metrics~~
+- preprocessing,
+- ThresholdModel
+- active learning
+- ~~tokenizer~~
 
-## RecordSet.select(...)
+**Tests**:
+- Check skipped tests in /test/nodejs/
+- Travis should run C++ tests on commits
+- Cleanup tests with excessive outputs
+- Examples from /examples/ should be executed as tests, including servers
+  - BlazK has example of how to test servers
+- ~~Remove all lines starting with //! (except //!STARTJSDOC and //!ENDJSDOC)~~
+- Snap tests
+- Regression tests measuring performance (speed, anything else?)
 
-Get array of users above age 18: `SELECT * FROM Users WHERE Age > 18`
-```
-qm.search({
-        $from: Users
-        Age: {$gt: 18}
-})
-```
-
-Get cities and ages of users above age 18: `SELECT City FROM Users WHERE Age > 18`
-```
-qm.search({
-        $from: Users
-        Age: {$gt: 18}
-}).select([City, Age]);
-```
-
-Get cities from users above age 18: `SELECT DISTINCT City FROM Users WHERE Age > 18`
-```
-qm.search({
-        $from: Users
-        Age: {$gt: 18}
-}).selectDistinct([City])
-```
+**Examples**:
+- ~~Cleanup non-working examples~~
+- ~~Snap examples~~
+- Each example should have clear mission
+  - Text:
+    - BlazF fix movies.js
+    - ~~Erik clean spamfilter.js as discussed~~
+    - ~~Jan check twitter.js~~
+  - Time series:
+    - ~~Erik change IP in streamaggr to localhost and add package.json to handle depandencies~~
+    - ~~Jan check timeseries.js~~
+  - Graphs:
+    - ~~Mario will fix graph examples, reduce to only one example~~
+  - Analytics:
+    - ~~Jan check nnet.js~~
+  - Rest:
+    - ~~Hide Hoeffding until it gets some attention~~
+    - ~~Kenda check Kalman -- in october~~
+    - ~~Deprecate timeseriesPlot and updatingTimeseriesPlot~~
