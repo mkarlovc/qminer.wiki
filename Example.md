@@ -22,20 +22,8 @@ Example showing how to perform text mining (feature spaces, active learning, cla
 
  - [Code](https://github.com/qminer/qminer/tree/master/examples/twitter)
 
-## HoeffdingTree.js
-
-Example showing how to use hoeffding tree classifier.
-
- - [Code](https://github.com/qminer/qminer/tree/master/examples/hoeffdingtree)
-
 ## NeuralNetwork.js
 
 Example showing how to use neural networks for modeling XOR and `sin`.
 
  - [Code](https://github.com/qminer/qminer/tree/master/examples/nnet)
-
-## Kalman.js
-
-Example showing how to use kalman filter.
-
- - [Code](https://github.com/qminer/qminer/tree/master/examples/kalman)
