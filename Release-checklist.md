@@ -19,4 +19,10 @@ Publish osx-binaries:
 
 The osx-binaries branch should never be edited (except for .travis.yml if necessary) and one should never merge from osx-binaries to master. Only merge changes from master to osx-binaries so that the osx binaries are built by travis and published to amazon s3. Two files are always ignored (see .gitattributes): .travis.yml and appveyor.yml.
 
+qminer-try
 
+0. Do the following from a linux box after the binaries have been published
+1. `npm install --prefix ./ qminer && cd node_modules/qminer && sed 's/"name": "qminer",/"name": "qminer-try", "files": [ "index.js", "out", "src" ],/g' package.json > new-package.json && mv new-package.json package.json`
+2. `npm publish`
+
+The commands above publish a qminer renamed to `qminer-try`. The new package includes a linux binary which skips compilation and node-pre-gyp
