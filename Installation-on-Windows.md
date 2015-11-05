@@ -6,7 +6,50 @@
  - Visual studio 2013
  - Node.JS source code: Download from [https://github.com/joyent/node/archive/v0.12.0.zip] and extract the archive. Let's refer to the source code folder as `NODE_ROOT` (example "C:\code\node-0.12.0"). Commands below build a release and a debug version of node.
 
-## Using node-gyp (developers)
+## Using npm (Application developers)
+
+### Check prerequisites
+
+Check if your prerequisites are met. Open a command line and execute the following commands:
+
+	python --version
+
+The output should be something like: `Python 2.7.3`. If it fails, try reinstalling python and restarting.
+
+	node --version
+	
+The output should be: `v0.12.0`. If it fails, try reinstalling node and restarting.
+	
+	npm --version
+	
+The output should be similar to: `2.5.1`. If it fails, try reinstalling node and restarting.	
+
+### Build and test
+
+Let's say our working directory is "C:\code". 
+ - Download [https://github.com/joyent/node/archive/v0.12.0.zip]
+and extract the archive to "C:\code". This will create the folder: "C:\code\node-0.12.0"
+
+Build node:
+
+	cd "C:\code\node-0.12.0"
+	vcbuild release x64 nosign
+	vcbuild debug x64 nosign
+
+
+Install qminer:
+
+	cd "C:\code"
+	npm update
+	npm install qminer --nodedir="C:\code\node-0.12.0"
+
+Test:
+
+	npm install -g mocha
+	cd "c:\code\node_modules\qminer\test\nodejs"
+	mocha *.js
+
+## Using node-gyp (QMiner developers)
 
 ### Check prerequisites
 
@@ -67,48 +110,3 @@ If node-gyp configure build commands fails and the errors are related to python,
 
 	node-gyp configure build --nodedir="C:\code\node-0.12.0" --python="c:\Python27\python.exe"
 	node-gyp configure build --nodedir="C:\code\node-0.12.0" --python="c:\Python27\python.exe" --debug
-	
-	
-	
-## Using npm (non developers)
-
-### Check prerequisites
-
-Check if your prerequisites are met. Open a command line and execute the following commands:
-
-	python --version
-
-The output should be something like: `Python 2.7.3`. If it fails, try reinstalling python and restarting.
-
-	node --version
-	
-The output should be: `v0.12.0`. If it fails, try reinstalling node and restarting.
-	
-	npm --version
-	
-The output should be similar to: `2.5.1`. If it fails, try reinstalling node and restarting.	
-
-### Build and test
-
-Let's say our working directory is "C:\code". 
- - Download [https://github.com/joyent/node/archive/v0.12.0.zip]
-and extract the archive to "C:\code". This will create the folder: "C:\code\node-0.12.0"
-
-Build node:
-
-	cd "C:\code\node-0.12.0"
-	vcbuild release x64 nosign
-	vcbuild debug x64 nosign
-
-
-Install qminer:
-
-	cd "C:\code"
-	npm update
-	npm install qminer --nodedir="C:\code\node-0.12.0"
-
-Test:
-
-	npm install -g mocha
-	cd "c:\code\node_modules\qminer\test\nodejs"
-	mocha *.js
