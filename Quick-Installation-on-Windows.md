@@ -4,7 +4,6 @@
 
  - Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work on python 3.
  - [Node v0-12-0](http://blog.nodejs.org/2015/02/06/node-v0-12-0-stable/). Install it using the msi file. This will also install npm. Restart the system.
- - Visual studio 2013
 
 ### Build
 
