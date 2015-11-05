@@ -26,7 +26,7 @@ npm (Node Package Manager)
 
 	sudo npm install qminer
 
-### testing (using mocha)
+### Test (using mocha)
 
 Tests require mocha
 
