@@ -14,5 +14,4 @@
 + [C++ Documentation](http://agava.ijs.si/~blazf/qminer/)
 + [Issues](https://github.com/qminer/qminer/issues)
 + [Roadmap](https://github.com/qminer/qminer/wiki/Roadmap)
-+ [History](https://github.com/qminer/qminer/wiki/History)
 + [Archive](https://github.com/qminer/qminer/wiki/Archive)
