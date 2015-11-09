@@ -1,6 +1,6 @@
 ## Movies.js
 
-Example showing how to extracte features from movie dataset and use them to build classification and regression models to predict movie genre and rating.
+Example showing how to extract features from movie dataset and use them to build classification and regression models to predict movie genre and rating.
 
  - [Code](https://github.com/qminer/qminer/tree/master/examples/movies)
 
