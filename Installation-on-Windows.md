@@ -1,6 +1,6 @@
 ## Prerequisites
 
- - node.js v0.12 64: [https://nodejs.org/download/release/v0.12.7/x64/node-v0.12.7-x64.msi].
+ - node.js v0.12.7 (or any version v0.12.x) 64: [https://nodejs.org/download/release/v0.12.7/x64/node-v0.12.7-x64.msi].
  - check the windows requirements listed at: https://github.com/nodejs/node-gyp (Python 2.7.3, Visual Studio 2013 and  Windows 7 64-bit SDK)
  - git, if you will contribute
 
@@ -14,7 +14,7 @@ The output should be something like: `Python 2.7.3`. If it fails, try reinstalli
 
 	node --version
 	
-The output should look like: `v0.12.7` (any version v0.12.x should work). If it fails, try reinstalling node and restarting.
+The output should look like: `v0.12.7` (or any version v0.12.x). If it fails, try reinstalling node and restarting.
 	
 	npm --version
 	
