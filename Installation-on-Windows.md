@@ -34,7 +34,7 @@ First time without git:
 npm install qminer/qminer --build-from-source
 ```
 
-After the first build you can open the Visual Studio solution file **build\binding.sln** and build from IDE.
+After the first build you can open the Visual Studio solution file **qminer\build\binding.sln** and build from IDE.
 
 ## Run unit tests (from qminer root folder)
 
