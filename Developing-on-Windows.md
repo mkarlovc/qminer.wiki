@@ -1,3 +1,5 @@
+These instructions are for compiling, unit testing and debugging the C++ based node.js addon. If you only want to use the qminer module, you only need to follow the steps in README.md.
+
 ### Prerequisites
 
  - node.js v0.12.7 x64 (or any 64bit version v0.12.x): [https://nodejs.org/download/release/v0.12.7/x64/node-v0.12.7-x64.msi].
