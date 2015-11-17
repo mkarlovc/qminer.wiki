@@ -33,7 +33,8 @@ Recently implemented stuff is crossed out.
 - Add option to value key index which lets us ignore character cases (EriK -> erik)
 - Change all code to use 4-space instead of tab, add tests to enforce this
 - Snap documentation
-- Refresh qminer Wiki
+- Refresh qminer Wiki and README.md
+  - Add links to examples
 - Base-level statistics on memory usage and other resources and activities
 
 **Analytics unit tests, examples and documentation**: 
