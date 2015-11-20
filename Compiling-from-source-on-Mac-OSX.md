@@ -1,3 +1,5 @@
+These instructions are for compiling, unit testing and debugging the C++ based node.js addon. If you only want to use the qminer module, just follow the steps in README.md.
+
 ### Prerequisites
 
 Apple XCode 
