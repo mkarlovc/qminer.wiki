@@ -2,7 +2,7 @@ These instructions are for compiling, unit testing and debugging the C++ based n
 
 ### Prerequisites
 
-- node.js **v0.12** [x64](https://nodejs.org/download/release/v0.12.7/x64/node-v0.12.7-x64.msi) or [x86](https://nodejs.org/download/release/v0.12.7/node-v0.12.7-x86.msi)
+ - node.js **v0.12** [x64](https://nodejs.org/download/release/v0.12.7/x64/node-v0.12.7-x64.msi) or [x86](https://nodejs.org/download/release/v0.12.7/node-v0.12.7-x86.msi)
  - check the Windows requirements listed at: https://github.com/nodejs/node-gyp (you will need at least Python 2.7.3, Visual Studio 2013 (Express works fine), refer to the link for other possible requirements and troubleshooting)
  - git
 
