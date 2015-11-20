@@ -1,57 +1,32 @@
 ### Prerequisites
 
-
+Apple XCode 
 
 Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work on python 3.
 
 	sudo brew install python2.7
 
-Git is required if you want to build node.js from source
+node.js v0.12.x	
 
-	sudo brew install git
-
-node.js v0.12.0	
-
-	git clone --branch 'v0.12.0' https://github.com/joyent/node.git
+	git clone --branch 'v0.12.7-release' https://github.com/nodejs/node.git
 	cd node
 	./configure
 	sudo make install
 
-npm (Node Package Manager)
+### Build
 
-	sudo apt-get update
-	sudo apt-get install npm
-	sudo npm update
-	sudo apt-get install uuid-dev
+	git clone https://github.com/qminer/qminer.git && cd qminer
+	npm install --build-from-source
 
-### QMiner `npm` module
+### Run unit tests (from qminer root folder)
 
-	sudo npm install qminer
+	npm install -g mocha
+	cd test\nodejs
+	mocha *.js --timeout 30000
 
-Tests require mocha
-
-	sudo npm install -g mocha
-
-In module root folder of the qminer module (includes index.js, package.json,...)
-
-	./test/nodejs/mac_test.sh
-
-
-### Alternative way without `npm`
-
-	git clone https://github.com/qminer/qminer
+### XCode 
 
 To generate XCode project files, say:
 
 	npm install node-gyp -g
 	node-gyp configure --target=v0.12.0 -- -f xcode
-
-Build module (append --debug for debug build)
-
-	node-gyp build --target=v0.12.0
-	
-Install dependencies (check this)
-
-	npm install -g mocha
-	npm install bindings
-	./test/nodejs/mac_test.sh
