@@ -1,9 +1,9 @@
 + [Wiki home](https://github.com/qminer/qminer/wiki/Home)
 + [QMiner homepage](http://qminer.ijs.si/)
-+ Installation:
-  + [Linux](https://github.com/qminer/qminer/wiki/Installation-on-Linux)
-  + [Windows](https://github.com/qminer/qminer/wiki/Quick-Installation-on-Windows)
-  + [Mac OS X](https://github.com/qminer/qminer/wiki/Installation-on-Mac-OSX)
++ Compiling from source:
+  + [Linux](https://github.com/qminer/qminer/wiki/Compiling-from-source-on-Linux)
+  + [Windows](https://github.com/qminer/qminer/wiki/Compiling-from-source-on-Windows)
+  + [Mac OS X](https://github.com/qminer/qminer/wiki/Compiling-from-source-on-Mac-OSX)
 + [Examples](https://github.com/qminer/qminer/wiki/Example)
 + [Architecture](https://github.com/qminer/qminer/wiki/Architecture)
 + [JavaScript API](https://rawgit.com/qminer/qminer/master/nodedoc/index.html)
