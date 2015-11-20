@@ -1,10 +1,10 @@
-These instructions are for compiling, unit testing and debugging the C++ based node.js addon. If you only want to use the qminer module, you only need to follow the steps in README.md.
+These instructions are for compiling, unit testing and debugging the C++ based node.js addon. If you only want to use the qminer module, just follow the steps in README.md.
 
 ### Prerequisites
 
- - node.js v0.12.7 x64 (or any 64bit version v0.12.x): [https://nodejs.org/download/release/v0.12.7/x64/node-v0.12.7-x64.msi].
+ - node.js v0.12.7 (or any v0.12.x) [https://nodejs.org/download/release/v0.12.7/x64/node-v0.12.7-x64.msi](x64) or [https://nodejs.org/download/release/v0.12.7/node-v0.12.7-x86.msi](x86).
  - check the Windows requirements listed at: https://github.com/nodejs/node-gyp (you will need at least Python 2.7.3, Visual Studio 2013 (Express works fine), refer to the link for other possible requirements and troubleshooting)
- - git, if you will contribute
+ - git
 
 ### Check prerequisites
 
@@ -24,16 +24,9 @@ The output should be similar or higher: `2.5.1`. If it fails, try reinstalling n
 
 ### Build
 
-First time install with git:
-
 ```
 git clone https://github.com/qminer/qminer.git && cd qminer
 npm install --build-from-source
-```
-
-First time without git:
-```
-npm install qminer/qminer --build-from-source
 ```
 
 After the first build you can open the Visual Studio solution file **qminer\build\binding.sln** and build from IDE.
@@ -42,7 +35,7 @@ After the first build you can open the Visual Studio solution file **qminer\buil
 
 	npm install -g mocha
 	cd test\nodejs
-	mocha *.js
+	mocha --timeout 30000 *.js
 
 ### Debug C++ code executed when running scripts
 
@@ -65,4 +58,3 @@ Then select action_after_build - properties - Debugging and set:
 ### Linear algebra:
 
 TODO
-
