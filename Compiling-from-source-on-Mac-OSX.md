@@ -1,12 +1,14 @@
 ### Prerequisites
 
+
+
 Python v2.7.3 is recommended. It was also tested on python 2.6. It doesn't work on python 3.
 
-	sudo apt-get install python2.7
+	sudo brew install python2.7
 
 Git is required if you want to build node.js from source
 
-	sudo apt-get install git
+	sudo brew install git
 
 node.js v0.12.0	
 
