@@ -26,6 +26,8 @@ Recently implemented stuff is crossed out.
 - Refresh qminer Wiki and README.md
   - Add links to examples
 - Base-level statistics on memory usage and other resources and activities
+- Small field joins
+- Memory usage statistics for stores and base
 
 **Analytics unit tests, examples and documentation**: 
 - ThresholdModel
