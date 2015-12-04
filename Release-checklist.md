@@ -25,6 +25,6 @@ The osx-binaries branch should never be edited (except for .travis.yml if necess
 qminer-try
 
 0. Do the following from a linux box after npm publish!
-1. `npm install --prefix ./ qminer && cd node_modules/qminer && sed 's/"name": "qminer",/"name": "qminer-try", "files": [ "index.js", "out", "src" ],/g' package.json > new-package.json && mv new-package.json package.json` && npm publish
+1. `npm install --prefix ./ qminer && cd node_modules/qminer && sed 's/"name": "qminer",/"name": "qminer-try", "files": [ "index.js", "out", "src" ],/g' package.json > new-package.json && mv new-package.json package.json && npm publish`
 
 The commands above publish a qminer renamed to `qminer-try`. The new package includes a linux binary which skips compilation and node-pre-gyp
