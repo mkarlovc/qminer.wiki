@@ -31,4 +31,4 @@ node.js version 5.x, 4.x or 0.12.x.
 To generate XCode project files, say:
 
 	npm install node-gyp -g
-	node-gyp configure --target=v0.12.0 -- -f xcode
+	node-gyp configure -- -f xcode
