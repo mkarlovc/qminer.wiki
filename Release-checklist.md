@@ -2,15 +2,15 @@ Publishing a new release
 
 1. Change log (on GitHub)
 2. Create local clone of qminer/qminer: `git clone git@github.com:qminer/qminer.git qminer_master`
-3. Update version: `npm version [major|minor|patch] -m "New release: %s [publish binary]"`
-4. Push local clone to qminer/qminer
-5. Create new release on GitHub
-6. Update os-x branch (instructions below)
-7. Build and publish ARMv7 (manual)
-8. Wait for 20 minutes so binaries for new version are created
-9. Publish to NPM: `npm publish`
-10. Send email to qminer mailing list
-
+3. Update documentation.
+4. Update version: `npm version [major|minor|patch] -m "New release: %s [publish binary]"`
+5. Push local clone to qminer/qminer
+6. Create new release on GitHub
+7. Update os-x branch (instructions below)
+8. Build and publish ARMv7 (manual)
+9. Wait for 20 minutes so binaries for new version are created
+10. Publish to NPM: `npm publish`
+11. Send email to qminer mailing list
 
 Publish osx-binaries:
 
