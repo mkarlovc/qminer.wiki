@@ -4,7 +4,6 @@ Recently implemented stuff is crossed out.
 
 **Deployment**:
 - Check issues on GitHub
-  - Add sampling stuff
   - Check error handling
   - Store.push should take JS objects
 - New simpler website (hosted on github?)
@@ -16,17 +15,14 @@ Recently implemented stuff is crossed out.
   - Create Twitter account with announcements
 - Jan to add perceptron to analytics.js
 - BlazF to add "lloyd" online clustering to analytics.js
-- Remove LAPACKE dependency 
+- Remove LAPACKE dependency
 - Move lock to base and keep it if base is open in write mode
 - Environment path (QMINER_HOME) now points to glib/bin, which is not ideal
 - Make sure that Node.JS and Json side uses unix timestamp * 1000 and C++ uses Windows time stamp (e.g., recordSet.getVector, store.getVector, stream aggregates)
 - Add option to value key index which lets us ignore character cases (EriK -> erik)
 - Change all code to use 4-space instead of tab, add tests to enforce this
 - Snap documentation
-- Refresh qminer Wiki and README.md
-  - Add links to examples
 - Base-level statistics on memory usage and other resources and activities
-- Small field joins
 - Memory usage statistics for stores and base
 
 **Analytics unit tests, examples and documentation**: 
