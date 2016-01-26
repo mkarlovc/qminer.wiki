@@ -1,9 +1,9 @@
 ###TRecBuffer
 ###TTimeSeriesTick
 Exponential Moving Average
-* TEma.OnAddRec(const TRec& Rec);
-* TEma.OnTime(const uint64& TmMsec);
-* TEma.OnStep();
+* TEma.OnAddRec(const TRec& Rec); // extract time and value and update both states
+* TEma.OnTime(const uint64& TmMsec); // update just the time state
+* TEma.OnStep(); // not implemented
 ```
 // Time series tick.
 void TTimeSeriesTick::OnAddRec(const TRec& Rec) {
@@ -13,7 +13,6 @@ void TTimeSeriesTick::OnAddRec(const TRec& Rec) {
 }
 
 void TTimeSeriesTick::OnTime(const uint64& Time) {
-	printf("Set Tick %i \n", Time);
 	TmMSecs = Time;
 	InitP = true;
 }
