@@ -47,6 +47,45 @@ void TMerger::OnAddRec(const TQm::TRec& Rec) {
 		OnAddRec(Rec, FieldMapIdx);
 	}
 }
+
+void TMerger::OnAddRec(const TQm::TRec& Rec, const TInt& FieldMapIdx) {
+	const int InterpIdx = FieldMapIdx; //StoreIdFldIdPrBuffIdxH.GetDat(StoreIdInFldIdPr);
+	
+	// get record time and value
+	TTm Tm; Rec.GetFieldTm(FieldMapV[InterpIdx].TmFldId, Tm);
+	const uint64 RecTm = TTm::GetMSecsFromTm(Tm);
+	TRec JoinRec;
+	// do single join and get the record
+	if (FieldMapV[FieldMapIdx].InFldJoinSeq.GetJoinIdV().Len() > 0) {
+		JoinRec = Rec.DoSingleJoin(GetBase(), FieldMapV[FieldMapIdx].InFldJoinSeq.GetJoinIdV());
+	} else {
+		JoinRec = Rec;
+	}
+	// extract the value
+	const TFlt RecVal = JoinRec.GetFieldFlt(FieldMapV[FieldMapIdx].InFldId);
+
+	QmAssertR(NextInterpTm == TUInt64::Mx || RecTm >= NextInterpTm, "Timestamp of the next record is lower then the current interpolation time!");
+
+	AddToBuff(InterpIdx, RecTm, RecVal);
+
+	// checks
+	if (!CheckInitialized(InterpIdx, RecTm)) { return; }
+	HandleEdgeCases(RecTm);
+
+	// interpolate points
+	while (CanInterpolate()) {
+		// interpolate point
+		TFltV ValV(NInFlds,0);
+		for (int i = 0; i < NInFlds; i++) {
+			ValV.Add(InterpV[i]->Interpolate(NextInterpTm));
+		}
+
+		// add the record to the output store
+		AddRec(ValV, NextInterpTm, Rec);
+		// update the next interpolation time
+		UpdateNextInterpTm();
+	}
+}
 ```
 ###TResampler
 ###TFtrExtAggr
