@@ -7,6 +7,9 @@ Test only - don't want this to merge with qminer/qminer repository.
 ##TWinAggr
 ##TWinAggrSpVec
 ##TEma
+Exponential Moving Average
+### Updating:
+*TEma.OnAddRec(const TRec& Rec);
 ##TEmaSpVec
 ##TCov
 ##TCorr
