@@ -1,9 +1,9 @@
 ###TRecBuffer
 ###TTimeSeriesTick
 Exponential Moving Average
-* TEma.OnAddRec(const TRec& Rec); // extract time and value and update both states
-* TEma.OnTime(const uint64& TmMsec); // update just the time state
-* TEma.OnStep(); // not implemented
+* TTimeSeriesTick.OnAddRec(const TRec& Rec); // extract time and value and update both states
+* TTimeSeriesTick.OnTime(const uint64& TmMsec); // update just the time state
+* TTimeSeriesTick.OnStep(); // not implemented
 ```
 // Time series tick.
 void TTimeSeriesTick::OnAddRec(const TRec& Rec) {
@@ -32,6 +32,7 @@ Exponential Moving Average
 ###TCov
 ###TCorr
 ###TMerger
+* TMerger.OnAddRec(const TRec& Rec); // extract time and value and update both states
 ```
 void TMerger::OnAddRec(const TQm::TRec& Rec) {
 	// extract all the input fields that belong to this store
