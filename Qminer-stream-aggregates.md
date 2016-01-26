@@ -89,6 +89,62 @@ void TMerger::OnAddRec(const TQm::TRec& Rec, const TInt& FieldMapIdx) {
 }
 ```
 ###TResampler
+```
+void TResampler::OnAddRec(const TRec& Rec) {
+	QmAssertR(Rec.GetStoreId() == InStore->GetStoreId(), "Wrong store calling OnAddRec in Resampler");
+    // get record time
+    const uint64 RecTmMSecs = Rec.GetFieldTmMSecs(TimeFieldId);
+
+    // update interpolators
+    for (int FieldN = 0; FieldN < InFieldIdV.Len(); FieldN++) {
+        // get field value
+        const double Val = Rec.GetFieldFlt(InFieldIdV[FieldN]);
+        // update interpolator
+        InterpolatorV[FieldN]->AddPoint(Val, RecTmMSecs);
+    }
+
+    // only do this first time when interpolation time not defined
+	if (InterpPointMSecs == 0) {
+		InterpPointMSecs = RecTmMSecs;
+		RefreshInterpolators(RecTmMSecs);
+	}
+
+	// warning if Rec time > InterpPointMSecs, this is the first update and we cannot interpolate
+	if (!UpdatedP && !CanInterpolate()) {
+		if (InterpPointMSecs < RecTmMSecs) {
+			InfoLog("Warning: resampler: start interpolation time is lower than the first record time, cannot interpolate. If future timestamps will keep increasing it might be possible that the resampler will be stuck and unable to interpolate.");
+		}
+	}
+	UpdatedP = true;
+
+    // insert new records while the interpolators allow us
+	while (InterpPointMSecs <= RecTmMSecs && CanInterpolate()) {
+		// we start existing record
+		PJsonVal JsonVal = Rec.GetJson(GetBase(), true, false, false, false, false);
+		// update timestamp
+		TStr RecTmStr = TTm::GetTmFromMSecs(InterpPointMSecs).GetWebLogDateTimeStr(true, "T", true);
+		JsonVal->AddToObj(InStore->GetFieldNm(TimeFieldId), RecTmStr);
+
+		// update fields
+		for (int FieldN = 0; FieldN < InFieldIdV.Len(); FieldN++) {
+			const double FieldVal = InterpolatorV[FieldN]->Interpolate(InterpPointMSecs);
+			EAssertR(!TFlt::IsNan(FieldVal), "TResampler: interpolated to a NaN value!");
+			JsonVal->AddToObj(InStore->GetFieldNm(InFieldIdV[FieldN]), FieldVal);
+		}
+
+		//TODO use TRec instead of PJsonVal
+		// add new record
+		uint64 NewRecId = OutStore->AddRec(JsonVal);
+		if (OutStore->IsJoinNm("source")) {
+			OutStore->AddJoin(OutStore->GetJoinId("source"), NewRecId, Rec.GetRecId(), 1);
+		}
+
+		InterpPointMSecs += IntervalMSecs;
+	}
+
+	RefreshInterpolators(RecTmMSecs);
+}
+```
 ###TFtrExtAggr
 ###TOnlineHistogram
 ###TTDigest
