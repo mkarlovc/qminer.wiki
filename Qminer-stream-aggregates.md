@@ -1,5 +1,13 @@
 Test only - don't want this to merge with qminer/qminer repository.
-
+##TRecBuffer
+##TTimeSeriesTick
+##TWinBuf
+##TWinBufFlt
+##TWinBufFtrSpVec
+##TWinAggr
+##TWinAggrSpVec
+##TEma
+##TEmaSpVec
 ##TCov
 ##TCorr
 ##TMerger
