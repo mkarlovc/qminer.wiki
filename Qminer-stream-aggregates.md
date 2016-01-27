@@ -1,4 +1,14 @@
 ###TRecBuffer
+* TRecBuffer.OnAddRec(const TRec& Rec);
+* TRecBuffer.OnTime(const uint64& TmMsec);
+* TRecBuffer.OnStep();
+```
+void TRecBuffer::OnAddRec(const TRec& Rec) {
+	QmAssertR(Rec.IsByRef(), "TRecBuffer::OnAddRec supports records by ref only!"); 
+	QmAssertR(Rec.GetStoreId() == Store->GetStoreId(), "TRecBuffer::OnAddRec record store id mismatch"); 
+	Buffer.Update(Rec.GetRecId());
+}
+```
 ###TTimeSeriesTick
 Exponential Moving Average
 * TTimeSeriesTick.OnAddRec(const TRec& Rec); // extract time and value and update both states
