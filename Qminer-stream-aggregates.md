@@ -71,9 +71,9 @@ void TWinBuf<TVal>::OnAddRec(const TRec& Rec) {
 ###TWinAggr
 ###TEma
 Exponential Moving Average
-* TEma.OnAddRec(const TRec& Rec);
-* TEma.OnTime(const uint64& TmMsec);
-* TEma.OnStep();
+* TEma.OnAddRec(const TRec& Rec); // calls OnStep();
+* TEma.OnTime(const uint64& TmMsec); // calls OnStep();
+* TEma.OnStep(); // takes time and value from the input aggregate (uses the current TEma.onAdd() code)
 ```
 void TEma::OnAddRec(const TRec& Rec) {
 	if (InAggr->IsInit()) {
