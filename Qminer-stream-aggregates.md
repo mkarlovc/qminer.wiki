@@ -134,7 +134,13 @@ void TEma::Update(const double& Val, const uint64& NewTmMSecs) {
 }
 ```
 ###TWinAggr
+* TWinAggr.OnAddRec(const TRec& Rec); // extract time and value and update both states
+* TWinAggr.OnTime(const uint64& TmMsec); // update just the time state
+* TWinAggr.OnStep(); // not implemented
 ###TCov
+* TCov.OnAddRec(const TRec& Rec); // extract time and value and update both states
+* TCov.OnTime(const uint64& TmMsec); // update just the time state
+* TCov.OnStep(); // not implemented
 ```
 void TCov::OnAddRec(const TRec& Rec) {
     TFltV ValVX; InAggrValX->GetOutValV(ValVX);
@@ -147,6 +153,9 @@ void TCov::OnAddRec(const TRec& Rec) {
 }
 ```
 ###TCorr
+* TCorr.OnAddRec(const TRec& Rec); // extract time and value and update both states
+* TCorr.OnTime(const uint64& TmMsec); // update just the time state
+* TCorr.OnStep(); // not implemented
 ###TMerger
 * TMerger.OnAddRec(const TRec& Rec); // extract time and value and update both states
 ```
@@ -205,6 +214,9 @@ void TMerger::OnAddRec(const TQm::TRec& Rec, const TInt& FieldMapIdx) {
 }
 ```
 ###TResampler
+* TResampler.OnAddRec(const TRec& Rec); // extract time and value and update both states
+* TResampler.OnTime(const uint64& TmMsec); // update just the time state
+* TResampler.OnStep(); // not implemented
 ```
 void TResampler::OnAddRec(const TRec& Rec) {
 	QmAssertR(Rec.GetStoreId() == InStore->GetStoreId(), "Wrong store calling OnAddRec in Resampler");
