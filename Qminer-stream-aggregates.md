@@ -1,18 +1,19 @@
 ###TTimeSeriesTick
+* Constructor requires interpolator type. Default and for now only interpolator is "prevPoint"
 * TTimeSeriesTick.OnAddRec(const TRec& Rec); // extract time and value and update both states
-* TTimeSeriesTick.OnTime(const uint64& TmMsec); // update just the time state
+* TTimeSeriesTick.OnTime(const uint64& TmMsec); // update just the time state, interpolate value
 * TTimeSeriesTick.OnStep(); // not implemented
 ```
 // Time series tick.
 void TTimeSeriesTick::OnAddRec(const TRec& Rec) {
 	TickVal = ValReader.GetFlt(Rec);
 	TmMSecs = Rec.GetFieldTmMSecs(TimeFieldId);
-    InitP = true;
+	InitP = true; // should be decided by interpolator
 }
 
 void TTimeSeriesTick::OnTime(const uint64& Time) {
 	TmMSecs = Time;
-	InitP = true;
+	// previous point interpolator does do nothing
 }
 ```
 Node example:
@@ -63,7 +64,7 @@ Exponential Moving Average
 * TEma.OnTime(const uint64& TmMsec); // calls OnStep();
 * TEma.OnStep(); // takes time and value from the input aggregate (uses the current TEma.onAdd() code)
 ```
-void TEma::OnAddRec(const TRec& Rec) {
+void TEma::OnStep() {
 	if (InAggr->IsInit()) {
 		Ema.Update(InAggrVal->GetFlt(), InAggrVal->GetTmMSecs());
 	}
@@ -124,8 +125,8 @@ void TEma::Update(const double& Val, const uint64& NewTmMSecs) {
 ```
 ###TRecBuffer
 * TRecBuffer.OnAddRec(const TRec& Rec);
-* TRecBuffer.OnTime(const uint64& TmMsec);
-* TRecBuffer.OnStep();
+* TRecBuffer.OnTime(const uint64& TmMsec); // do nothing
+* TRecBuffer.OnStep(); // do nothing
 ```
 void TRecBuffer::OnAddRec(const TRec& Rec) {
 	QmAssertR(Rec.IsByRef(), "TRecBuffer::OnAddRec supports records by ref only!"); 
@@ -134,14 +135,14 @@ void TRecBuffer::OnAddRec(const TRec& Rec) {
 }
 ```
 ###TWinAggr
-* TWinAggr.OnAddRec(const TRec& Rec); 
-* TWinAggr.OnTime(const uint64& TmMsec);
-* TWinAggr.OnStep(); // not implemented
+* TWinAggr.OnAddRec(const TRec& Rec); // call OnStep
+* TWinAggr.OnTime(const uint64& TmMsec); // call OnStep
+* TWinAggr.OnStep(); // same as now OnAddRec
 
 ###TCov
-* TCov.OnAddRec(const TRec& Rec); 
-* TCov.OnTime(const uint64& TmMsec); 
-* TCov.OnStep(); // not implemented
+* TCov.OnAddRec(const TRec& Rec);  // call OnStep
+* TCov.OnTime(const uint64& TmMsec);  // call OnStep
+* TCov.OnStep();  // same as now OnAddRec
 ```
 void TCov::OnAddRec(const TRec& Rec) {
     TFltV ValVX; InAggrValX->GetOutValV(ValVX);
@@ -154,12 +155,15 @@ void TCov::OnAddRec(const TRec& Rec) {
 }
 ```
 ###TCorr
-* TCorr.OnAddRec(const TRec& Rec);
-* TCorr.OnTime(const uint64& TmMsec);
-* TCorr.OnStep(); // not implemented
+* TCorr.OnAddRec(const TRec& Rec);  // call OnStep
+* TCorr.OnTime(const uint64& TmMsec);  // call OnStep
+* TCorr.OnStep(); // same as now OnAddRec
 
 ###TMerger
 * TMerger.OnAddRec(const TRec& Rec);
+* .OnTime(const uint64& TmMsec); // exception: not supported
+* .OnStep(); // throw exception: should not be executed
+
 ```
 void TMerger::OnAddRec(const TQm::TRec& Rec) {
 	// extract all the input fields that belong to this store
@@ -216,9 +220,9 @@ void TMerger::OnAddRec(const TQm::TRec& Rec, const TInt& FieldMapIdx) {
 }
 ```
 ###TResampler
-* TResampler.OnAddRec(const TRec& Rec);
-* TResampler.OnTime(const uint64& TmMsec); 
-* TResampler.OnStep();
+* TResampler.OnAddRec(const TRec& Rec); // same as now
+* TResampler.OnTime(const uint64& TmMsec); // exception: not supported
+* TResampler.OnStep(); // expection: should not be executed
 ```
 void TResampler::OnAddRec(const TRec& Rec) {
 	QmAssertR(Rec.GetStoreId() == InStore->GetStoreId(), "Wrong store calling OnAddRec in Resampler");
@@ -276,13 +280,18 @@ void TResampler::OnAddRec(const TRec& Rec) {
 }
 ```
 ###TFtrExtAggr
-TFtrExtAggr.OnAddRec(const TRec& Rec);
+TFtrExtAggr.OnAddRec(const TRec& Rec); // same as now
+TFtrExtAggr.OnTime(...); // do nothing
+TFtrExtAggr.OnStep(); // do nothing
 ```
 void TFtrExtAggr::OnAddRec(const TRec& Rec) {
 	FtrSpace->GetFullV(Rec, Vec);
 }
 ```
 ###TOnlineHistogram
+* .OnAddRec(const TRec& Rec); // call OnStep
+* .OnTime(const uint64& TmMsec); // call OnStep
+* .OnStep(); // same as OnAddRec now
 ```
 void TOnlineHistogram::OnAddRec(const TRec& Rec) {
 	if (BufferedP) {
@@ -305,6 +314,9 @@ void TOnlineHistogram::OnAddRec(const TRec& Rec) {
 ```
 ###TTDigest
 * TTDigest.OnAddRec(const TRec& Rec) // currently doesn't use timestamp
+* .OnAddRec(const TRec& Rec); // call OnStep
+* .OnTime(const uint64& TmMsec); // call OnStep
+* .OnStep(); // same as OnAddRec now
 ```
 void TTDigest::OnAddRec(const TRec& Rec) {
     TFlt Val = InAggrVal->GetFlt();
@@ -325,7 +337,9 @@ void TTDigest::Update(const double& V, const double& Count) {
 }
 ```
 ###TChiSquare
-* TChiSquare.OnAddRec(const TRec& Rec) // currently doesn't use timestamp
+* .OnAddRec(const TRec& Rec); // call OnStep
+* .OnTime(const uint64& TmMsec); // call OnStep
+* .OnStep(); // same as OnAddRec now
 ```
 void TChiSquare::OnAddRec(const TRec& Rec) {
     TFltV ValVX; InAggrValX->GetValV(ValVX);        
@@ -360,11 +374,10 @@ void TChiSquare::Update(const TFltV& OutValVX, const TFltV& OutValVY) {
 	}
 }
 ```
-###TSlottedHistogram
 ###TOnlineSlottedHistogram
-* TOnlineSlottedHistogram.OnAddRec(const TRec& Rec);
-* TOnlineSlottedHistogram.OnTime(const uint64& TmMsec);
-* TOnlineSlottedHistogram.OnStep();
+* .OnAddRec(const TRec& Rec); // call OnStep
+* .OnTime(const uint64& TmMsec); // call OnStep
+* .OnStep(); // same as OnAddRec now
 ```
 void TOnlineSlottedHistogram::OnAddRec(const TRec& Rec) {
 	if (BufferedP) {
@@ -384,4 +397,6 @@ void TOnlineSlottedHistogram::OnAddRec(const TRec& Rec) {
 }
 ```
 ###TVecDiff
-* void OnAddRec(const TRec& Rec) {} // do nothing
+* .OnAddRec(const TRec& Rec); // call OnStep
+* .OnTime(const uint64& TmMsec); // call OnStep
+* .OnStep(); // do nothing /_(o.o)_/
