@@ -26,17 +26,6 @@ console.log("out date:");
 var outdate = new Date(tick.getTimestamp() - 11644473600000);
 console.log(outdate.toString());
 ```
-###TRecBuffer
-* TRecBuffer.OnAddRec(const TRec& Rec);
-* TRecBuffer.OnTime(const uint64& TmMsec);
-* TRecBuffer.OnStep();
-```
-void TRecBuffer::OnAddRec(const TRec& Rec) {
-	QmAssertR(Rec.IsByRef(), "TRecBuffer::OnAddRec supports records by ref only!"); 
-	QmAssertR(Rec.GetStoreId() == Store->GetStoreId(), "TRecBuffer::OnAddRec record store id mismatch"); 
-	Buffer.Update(Rec.GetRecId());
-}
-```
 ###TWinBuf
 * TWinBuf.onAdd(TRec) // extracts time and value, moves the window
 * TWinBuf.onTime(TTm) // just moves the window
@@ -131,6 +120,17 @@ void TEma::Update(const double& Val, const uint64& NewTmMSecs) {
 	LastVal = Val;
 	// update curret time
 	TmMSecs = NewTmMSecs;
+}
+```
+###TRecBuffer
+* TRecBuffer.OnAddRec(const TRec& Rec);
+* TRecBuffer.OnTime(const uint64& TmMsec);
+* TRecBuffer.OnStep();
+```
+void TRecBuffer::OnAddRec(const TRec& Rec) {
+	QmAssertR(Rec.IsByRef(), "TRecBuffer::OnAddRec supports records by ref only!"); 
+	QmAssertR(Rec.GetStoreId() == Store->GetStoreId(), "TRecBuffer::OnAddRec record store id mismatch"); 
+	Buffer.Update(Rec.GetRecId());
 }
 ```
 ###TWinAggr
