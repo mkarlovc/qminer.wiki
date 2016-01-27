@@ -137,6 +137,7 @@ void TEma::Update(const double& Val, const uint64& NewTmMSecs) {
 * TWinAggr.OnAddRec(const TRec& Rec); // extract time and value and update both states
 * TWinAggr.OnTime(const uint64& TmMsec); // update just the time state
 * TWinAggr.OnStep(); // not implemented
+
 ###TCov
 * TCov.OnAddRec(const TRec& Rec); // extract time and value and update both states
 * TCov.OnTime(const uint64& TmMsec); // update just the time state
