@@ -10,7 +10,6 @@ void TRecBuffer::OnAddRec(const TRec& Rec) {
 }
 ```
 ###TTimeSeriesTick
-Exponential Moving Average
 * TTimeSeriesTick.OnAddRec(const TRec& Rec); // extract time and value and update both states
 * TTimeSeriesTick.OnTime(const uint64& TmMsec); // update just the time state
 * TTimeSeriesTick.OnStep(); // not implemented
