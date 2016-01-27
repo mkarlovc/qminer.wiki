@@ -17,6 +17,17 @@ void TTimeSeriesTick::OnTime(const uint64& Time) {
 	InitP = true;
 }
 ```
+Node example:
+```
+store.push({ Time: '2015-06-10T14:13:35.400', Value: 9 });
+store.push({ Time: '2015-06-10T14:13:32.0', Value: 10 });
+var date = new Date();
+var current = date.getTime();
+tick.onTime(current);
+console.log("out date:");
+var outdate = new Date(tick.getTimestamp() - 11644473600000);
+console.log(outdate.toString());
+```
 ###TWinBuf
 ###TWinBufFlt
 ###TWinBufFtrSpVec
