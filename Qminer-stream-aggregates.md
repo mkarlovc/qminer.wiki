@@ -148,6 +148,26 @@ void TResampler::OnAddRec(const TRec& Rec) {
 ###TFtrExtAggr
 ###TOnlineHistogram
 ###TTDigest
+* TTDigest.OnAddRec(const TRec& Rec) // currently doesn't use timestamp
+```
+void TTDigest::OnAddRec(const TRec& Rec) {
+    TFlt Val = InAggrVal->GetFlt();
+	if (InAggr->IsInit()) {
+	    Model.Update(Val);
+	}
+}
+
+void TTDigest::Update(const double& V, const double& Count) {
+	if (TempLast >= TempWeight.Len()) {
+		MergeValues();
+	}
+	TInt N_ = TempLast++;
+	TempWeight[N_] = Count;
+	TempMean[N_] = V;
+	UnmergedSum += Count;
+	MergeValues();
+}
+```
 ###TChiSquare
 * TChiSquare.OnAddRec(const TRec& Rec) // currently doesn't use timestamp
 ```
