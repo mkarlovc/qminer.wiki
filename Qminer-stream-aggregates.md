@@ -276,6 +276,12 @@ void TResampler::OnAddRec(const TRec& Rec) {
 }
 ```
 ###TFtrExtAggr
+TFtrExtAggr.OnAddRec(const TRec& Rec);
+```
+void TFtrExtAggr::OnAddRec(const TRec& Rec) {
+	FtrSpace->GetFullV(Rec, Vec);
+}
+```
 ###TOnlineHistogram
 ```
 void TOnlineHistogram::OnAddRec(const TRec& Rec) {
