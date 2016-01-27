@@ -68,10 +68,7 @@ void TWinBuf<TVal>::OnAddRec(const TRec& Rec) {
 	//Print(true);
 }
 ```
-###TWinBufFlt
-###TWinBufFtrSpVec
 ###TWinAggr
-###TWinAggrSpVec
 ###TEma
 Exponential Moving Average
 * TEma.OnAddRec(const TRec& Rec);
@@ -137,8 +134,6 @@ void TEma::Update(const double& Val, const uint64& NewTmMSecs) {
 	TmMSecs = NewTmMSecs;
 }
 ```
-
-###TEmaSpVec
 ###TCov
 ###TCorr
 ###TMerger
@@ -356,7 +351,5 @@ void TOnlineSlottedHistogram::OnAddRec(const TRec& Rec) {
 		Model->Add(InAggrVal->GetTmMSecs(), (int)InAggrVal->GetFlt());
 	}
 }
-
-
 ```
 ###TVecDiff
