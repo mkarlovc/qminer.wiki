@@ -29,6 +29,36 @@ var outdate = new Date(tick.getTimestamp() - 11644473600000);
 console.log(outdate.toString());
 ```
 ###TWinBuf
+* TWinBuf.onAdd(TRec) // extracts time and value, moves the window
+* TWinBuf.onTime(TTm) // just moves the window
+* TWinBuf.onTick() // no implementation
+```
+template <class TVal>
+void TWinBuf<TVal>::OnAddRec(const TRec& Rec) {
+	InitP = true;
+
+	Timestamp = Rec.GetFieldTmMSecs(TimeFieldId);
+
+	A = B;
+	// B = first record ID in the buffer, or first record ID after the buffer (indicates an empty buffer)
+	while (BeforeBuffer(B, Timestamp)) {
+		B++;
+	}
+
+	C = D;
+	// D = the first record ID after the buffer
+	while (!AfterBuffer(D, Timestamp)) {
+		D++;
+	}
+
+	// Call update on all incomming records, which includes records that skipped the buffer (both incomming and outgoing at the same time)
+	// C + Skip, D - 1
+	for (uint64 RecId = C; RecId < D; RecId++) {
+		RecUpdate(RecId);
+	}
+	//Print(true);
+}
+```
 ###TWinBufFlt
 ###TWinBufFtrSpVec
 ###TWinAggr
