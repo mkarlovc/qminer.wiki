@@ -378,3 +378,4 @@ void TOnlineSlottedHistogram::OnAddRec(const TRec& Rec) {
 }
 ```
 ###TVecDiff
+* void OnAddRec(const TRec& Rec) {} // do nothing
