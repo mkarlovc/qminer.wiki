@@ -336,6 +336,9 @@ void TChiSquare::Update(const TFltV& OutValVX, const TFltV& OutValVY) {
 ```
 ###TSlottedHistogram
 ###TOnlineSlottedHistogram
+* TOnlineSlottedHistogram.OnAddRec(const TRec& Rec);
+* TOnlineSlottedHistogram.OnTime(const uint64& TmMsec);
+* TOnlineSlottedHistogram.OnStep();
 ```
 void TOnlineSlottedHistogram::OnAddRec(const TRec& Rec) {
 	if (BufferedP) {
