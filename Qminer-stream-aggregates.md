@@ -68,7 +68,6 @@ void TWinBuf<TVal>::OnAddRec(const TRec& Rec) {
 	//Print(true);
 }
 ```
-###TWinAggr
 ###TEma
 Exponential Moving Average
 * TEma.OnAddRec(const TRec& Rec); // calls OnStep();
@@ -134,6 +133,7 @@ void TEma::Update(const double& Val, const uint64& NewTmMSecs) {
 	TmMSecs = NewTmMSecs;
 }
 ```
+###TWinAggr
 ###TCov
 ###TCorr
 ###TMerger
