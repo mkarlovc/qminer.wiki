@@ -158,6 +158,26 @@ void TResampler::OnAddRec(const TRec& Rec) {
 ```
 ###TFtrExtAggr
 ###TOnlineHistogram
+```
+void TOnlineHistogram::OnAddRec(const TRec& Rec) {
+	if (BufferedP) {
+		TFltV UpdateV;
+		InAggrValBuffer->GetInValV(UpdateV);
+		for (int ElN = 0; ElN < UpdateV.Len(); ElN++) {
+			Model.Increment(UpdateV[ElN]);
+		}
+		TFltV ForgetV;
+		InAggrValBuffer->GetOutValV(ForgetV);
+		for (int ElN = 0; ElN < ForgetV.Len(); ElN++) {
+			Model.Decrement(ForgetV[ElN]);
+		}
+	} else {
+		Model.Increment(InAggrVal->GetFlt());
+	}
+}
+
+
+```
 ###TTDigest
 * TTDigest.OnAddRec(const TRec& Rec) // currently doesn't use timestamp
 ```
@@ -217,4 +237,24 @@ void TChiSquare::Update(const TFltV& OutValVX, const TFltV& OutValVY) {
 ```
 ###TSlottedHistogram
 ###TOnlineSlottedHistogram
+```
+void TOnlineSlottedHistogram::OnAddRec(const TRec& Rec) {
+	if (BufferedP) {
+		LastTm = InAggrValBuffer->GetInTmMSecs();
+		Model->Add(InAggrValBuffer->GetInTmMSecs(), (int)InAggrValBuffer->GetInVal());
+		TFltV ForgetV;
+		TUInt64V ForgetTmV;
+		InAggrValBuffer->GetOutValV(ForgetV);
+		InAggrValBuffer->GetOutTmMSecsV(ForgetTmV);
+		for (int ElN = 0; ElN < ForgetV.Len(); ElN++) {
+			Model->Remove(ForgetTmV[ElN], (int)ForgetV[ElN]);
+		}
+	} else {
+		LastTm = InAggrVal->GetTmMSecs();
+		Model->Add(InAggrVal->GetTmMSecs(), (int)InAggrVal->GetFlt());
+	}
+}
+
+
+```
 ###TVecDiff
