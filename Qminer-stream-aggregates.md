@@ -38,6 +38,66 @@ Exponential Moving Average
 * TEma.OnAddRec(const TRec& Rec);
 * TEma.OnTime(const uint64& TmMsec);
 * TEma.OnStep();
+```
+void TEma::OnAddRec(const TRec& Rec) {
+	if (InAggr->IsInit()) {
+		Ema.Update(InAggrVal->GetFlt(), InAggrVal->GetTmMSecs());
+	}
+}
+
+void TEma::Update(const double& Val, const uint64& NewTmMSecs) {
+	double TmInterval1;
+	// EMA(first_point) = first_point (no smoothing is possible)
+	if (InitMinMSecs == 0) {
+		if (LastVal == TFlt::Mn) { LastVal = Val; Ema = Val; TmMSecs = NewTmMSecs; InitP = true;  return; }
+	}
+	if(NewTmMSecs == TmMSecs) {
+		TmInterval1 = 1.0;
+    } else{
+		TmInterval1 = (double)(NewTmMSecs - TmMSecs);
+    }
+	if (InitP) {
+		// computer parameters for EMA
+		double Alpha;
+		if (Decay == 0.0) {			
+			Alpha = TmInterval1 / TmInterval;
+		} else {			
+			Alpha = TmInterval1 / TmInterval  * (-1.0) * TMath::Log(Decay);
+		}
+		const double Mi = exp(-Alpha);
+		const double Ni = GetNi(Alpha, Mi);
+		// compute new ema
+		Ema = Mi*Ema + (Ni - Mi)*LastVal + (1.0 - Ni)*Val;
+	} else {
+		// update buffers
+		InitValV.Add(Val);
+		InitMSecsV.Add(NewTmMSecs);
+		// initialize when enough data
+		const uint64 StartInitMSecs = InitMSecsV[0] + InitMinMSecs;
+		if (StartInitMSecs < NewTmMSecs) {
+			// Initialize using "buildup time interval",
+			//TODO: check how interpolation type influences this code
+			const int Vals = InitMSecsV.Len();	
+			// compute weights for each value in buffer
+			TFltV WeightV(Vals, 0);
+			for (int ValN = 0; ValN < Vals; ValN++) {
+				const double Alpha = (double)(TmInterval1) / Decay;
+				WeightV.Add(exp(-Alpha));
+			}
+			// normalize weights so they sum to 1.0
+			TLinAlg::NormalizeL1(WeightV);
+			// compute initial value of EMA as weighted sum
+			Ema = TLinAlg::DotProduct(WeightV, InitValV);
+			// mark that we are done and clean up after us
+			InitP = true; InitValV.Clr(); InitMSecsV.Clr();
+		}
+	}
+	// update last value
+	LastVal = Val;
+	// update curret time
+	TmMSecs = NewTmMSecs;
+}
+```
 
 ###TEmaSpVec
 ###TCov
