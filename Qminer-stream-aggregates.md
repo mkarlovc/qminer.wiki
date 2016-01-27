@@ -135,6 +135,17 @@ void TEma::Update(const double& Val, const uint64& NewTmMSecs) {
 ```
 ###TWinAggr
 ###TCov
+```
+void TCov::OnAddRec(const TRec& Rec) {
+    TFltV ValVX; InAggrValX->GetOutValV(ValVX);
+    TUInt64V TmMSecsV; InAggrValX->GetOutTmMSecsV(TmMSecsV);        
+    TFltV ValVY; InAggrValY->GetOutValV(ValVY);
+	if (InAggrX->IsInit() && InAggrY->IsInit()) {
+		Cov.Update(InAggrValX->GetInVal(), InAggrValY->GetInVal(), 
+            InAggrValX->GetInTmMSecs(), ValVX, ValVY, TmMSecsV, InAggrValX->GetVals());
+	}
+}
+```
 ###TCorr
 ###TMerger
 * TMerger.OnAddRec(const TRec& Rec); // extract time and value and update both states
