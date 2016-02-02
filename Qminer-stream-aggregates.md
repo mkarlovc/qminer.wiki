@@ -27,7 +27,7 @@ console.log("out date:");
 var outdate = new Date(tick.getTimestamp() - 11644473600000);
 console.log(outdate.toString());
 ```
-###TWinBuf
+###TWinBuf - x (add exception)
 * TWinBuf.onAdd(TRec) // extracts time and value, moves the window
 * TWinBuf.onTime(TTm) // just moves the window
 * TWinBuf.onTick() // no implementation
@@ -58,7 +58,7 @@ void TWinBuf<TVal>::OnAddRec(const TRec& Rec) {
 	//Print(true);
 }
 ```
-###TEma
+###TEma - x
 Exponential Moving Average
 * TEma.OnAddRec(const TRec& Rec); // calls OnStep();
 * TEma.OnTime(const uint64& TmMsec); // calls OnStep();
@@ -123,7 +123,7 @@ void TEma::Update(const double& Val, const uint64& NewTmMSecs) {
 	TmMSecs = NewTmMSecs;
 }
 ```
-###TRecBuffer
+###TRecBuffer - x add exceptions
 * TRecBuffer.OnAddRec(const TRec& Rec);
 * TRecBuffer.OnTime(const uint64& TmMsec); // do nothing
 * TRecBuffer.OnStep(); // do nothing
@@ -139,7 +139,7 @@ void TRecBuffer::OnAddRec(const TRec& Rec) {
 * TWinAggr.OnTime(const uint64& TmMsec); // call OnStep
 * TWinAggr.OnStep(); // same as now OnAddRec
 
-###TCov
+###TCov - x
 * TCov.OnAddRec(const TRec& Rec);  // call OnStep
 * TCov.OnTime(const uint64& TmMsec);  // call OnStep
 * TCov.OnStep();  // same as now OnAddRec
@@ -154,12 +154,12 @@ void TCov::OnAddRec(const TRec& Rec) {
 	}
 }
 ```
-###TCorr
+###TCorr - x
 * TCorr.OnAddRec(const TRec& Rec);  // call OnStep
 * TCorr.OnTime(const uint64& TmMsec);  // call OnStep
 * TCorr.OnStep(); // same as now OnAddRec
 
-###TMerger
+###TMerger - x
 * TMerger.OnAddRec(const TRec& Rec);
 * .OnTime(const uint64& TmMsec); // exception: not supported
 * .OnStep(); // throw exception: should not be executed
