@@ -1,4 +1,4 @@
-###TTimeSeriesTick - x, add interpolation
+###TTimeSeriesTick - add interpolation
 * Constructor requires interpolator type. Default and for now only interpolator is "prevPoint"
 * TTimeSeriesTick.OnAddRec(const TRec& Rec); // extract time and value and update both states
 * TTimeSeriesTick.OnTime(const uint64& TmMsec); // update just the time state, interpolate value
@@ -27,7 +27,7 @@ console.log("out date:");
 var outdate = new Date(tick.getTimestamp() - 11644473600000);
 console.log(outdate.toString());
 ```
-###TWinBuf - x
+###TWinBuf - check implementation
 * TWinBuf.onAdd(TRec) // extracts time and value, moves the window
 * TWinBuf.onTime(TTm) // just moves the window
 * TWinBuf.onStep() // no implementation
@@ -58,7 +58,7 @@ void TWinBuf<TVal>::OnAddRec(const TRec& Rec) {
 	//Print(true);
 }
 ```
-###TEma - x
+###TEma
 Exponential Moving Average
 * TEma.OnAddRec(const TRec& Rec); // calls OnStep();
 * TEma.OnTime(const uint64& TmMsec); // calls OnStep();
@@ -123,7 +123,7 @@ void TEma::Update(const double& Val, const uint64& NewTmMSecs) {
 	TmMSecs = NewTmMSecs;
 }
 ```
-###TRecBuffer - x
+###TRecBuffer
 * TRecBuffer.OnAddRec(const TRec& Rec);
 * TRecBuffer.OnTime(const uint64& TmMsec); // do nothing
 * TRecBuffer.OnStep(); // do nothing
@@ -134,12 +134,12 @@ void TRecBuffer::OnAddRec(const TRec& Rec) {
 	Buffer.Update(Rec.GetRecId());
 }
 ```
-###TWinAggr - x
+###TWinAggr
 * TWinAggr.OnAddRec(const TRec& Rec); // call OnStep
 * TWinAggr.OnTime(const uint64& TmMsec); // call OnStep
 * TWinAggr.OnStep(); // same as now OnAddRec
 
-###TCov - x
+###TCov
 * TCov.OnAddRec(const TRec& Rec);  // call OnStep
 * TCov.OnTime(const uint64& TmMsec);  // call OnStep
 * TCov.OnStep();  // same as now OnAddRec
@@ -154,12 +154,12 @@ void TCov::OnAddRec(const TRec& Rec) {
 	}
 }
 ```
-###TCorr - x
+###TCorr
 * TCorr.OnAddRec(const TRec& Rec);  // call OnStep
 * TCorr.OnTime(const uint64& TmMsec);  // call OnStep
 * TCorr.OnStep(); // same as now OnAddRec
 
-###TMerger - x
+###TMerger
 * TMerger.OnAddRec(const TRec& Rec);
 * .OnTime(const uint64& TmMsec); // exception: not supported
 * .OnStep(); // throw exception: should not be executed
@@ -219,7 +219,7 @@ void TMerger::OnAddRec(const TQm::TRec& Rec, const TInt& FieldMapIdx) {
 	}
 }
 ```
-###TResampler - x
+###TResampler
 * TResampler.OnAddRec(const TRec& Rec); // same as now
 * TResampler.OnTime(const uint64& TmMsec); // exception: not supported
 * TResampler.OnStep(); // expection: should not be executed
@@ -279,7 +279,7 @@ void TResampler::OnAddRec(const TRec& Rec) {
 	RefreshInterpolators(RecTmMSecs);
 }
 ```
-###TFtrExtAggr - x
+###TFtrExtAggr
 TFtrExtAggr.OnAddRec(const TRec& Rec); // same as now
 TFtrExtAggr.OnTime(...); // do nothing
 TFtrExtAggr.OnStep(); // do nothing
@@ -288,7 +288,7 @@ void TFtrExtAggr::OnAddRec(const TRec& Rec) {
 	FtrSpace->GetFullV(Rec, Vec);
 }
 ```
-###TOnlineHistogram - x
+###TOnlineHistogram
 * .OnAddRec(const TRec& Rec); // call OnStep
 * .OnTime(const uint64& TmMsec); // call OnStep
 * .OnStep(); // same as OnAddRec now
@@ -312,7 +312,7 @@ void TOnlineHistogram::OnAddRec(const TRec& Rec) {
 
 
 ```
-###TTDigest - x
+###TTDigest
 * TTDigest.OnAddRec(const TRec& Rec) // currently doesn't use timestamp
 * .OnAddRec(const TRec& Rec); // call OnStep
 * .OnTime(const uint64& TmMsec); // call OnStep
@@ -336,7 +336,7 @@ void TTDigest::Update(const double& V, const double& Count) {
 	MergeValues();
 }
 ```
-###TChiSquare - x
+###TChiSquare
 * .OnAddRec(const TRec& Rec); // call OnStep
 * .OnTime(const uint64& TmMsec); // call OnStep
 * .OnStep(); // same as OnAddRec now
@@ -374,7 +374,7 @@ void TChiSquare::Update(const TFltV& OutValVX, const TFltV& OutValVY) {
 	}
 }
 ```
-###TVecDiff - x
+###TVecDiff
 * .OnAddRec(const TRec& Rec); // call OnStep
 * .OnTime(const uint64& TmMsec); // call OnStep
 * .OnStep(); // do nothing /_(o.o)_/
