@@ -27,7 +27,7 @@ console.log("out date:");
 var outdate = new Date(tick.getTimestamp() - 11644473600000);
 console.log(outdate.toString());
 ```
-###TWinBuf - check implementation
+###TWinBuf
 * TWinBuf.onAdd(TRec) // extracts time and value, moves the window
 * TWinBuf.onTime(TTm) // just moves the window
 * TWinBuf.onStep() // no implementation
@@ -134,7 +134,7 @@ void TRecBuffer::OnAddRec(const TRec& Rec) {
 	Buffer.Update(Rec.GetRecId());
 }
 ```
-###TWinAggr
+###TWinAggr - check implementation
 * TWinAggr.OnAddRec(const TRec& Rec); // call OnStep
 * TWinAggr.OnTime(const uint64& TmMsec); // call OnStep
 * TWinAggr.OnStep(); // same as now OnAddRec
