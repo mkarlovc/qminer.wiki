@@ -219,7 +219,7 @@ void TMerger::OnAddRec(const TQm::TRec& Rec, const TInt& FieldMapIdx) {
 	}
 }
 ```
-###TResampler
+###TResampler - x
 * TResampler.OnAddRec(const TRec& Rec); // same as now
 * TResampler.OnTime(const uint64& TmMsec); // exception: not supported
 * TResampler.OnStep(); // expection: should not be executed
