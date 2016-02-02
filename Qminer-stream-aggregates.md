@@ -1,4 +1,4 @@
-###TTimeSeriesTick
+###TTimeSeriesTick - x, add interpolation
 * Constructor requires interpolator type. Default and for now only interpolator is "prevPoint"
 * TTimeSeriesTick.OnAddRec(const TRec& Rec); // extract time and value and update both states
 * TTimeSeriesTick.OnTime(const uint64& TmMsec); // update just the time state, interpolate value
@@ -27,10 +27,10 @@ console.log("out date:");
 var outdate = new Date(tick.getTimestamp() - 11644473600000);
 console.log(outdate.toString());
 ```
-###TWinBuf - x (add exception)
+###TWinBuf - x
 * TWinBuf.onAdd(TRec) // extracts time and value, moves the window
 * TWinBuf.onTime(TTm) // just moves the window
-* TWinBuf.onTick() // no implementation
+* TWinBuf.onStep() // no implementation
 ```
 template <class TVal>
 void TWinBuf<TVal>::OnAddRec(const TRec& Rec) {
@@ -123,7 +123,7 @@ void TEma::Update(const double& Val, const uint64& NewTmMSecs) {
 	TmMSecs = NewTmMSecs;
 }
 ```
-###TRecBuffer - x add exceptions
+###TRecBuffer - x
 * TRecBuffer.OnAddRec(const TRec& Rec);
 * TRecBuffer.OnTime(const uint64& TmMsec); // do nothing
 * TRecBuffer.OnStep(); // do nothing
@@ -134,7 +134,7 @@ void TRecBuffer::OnAddRec(const TRec& Rec) {
 	Buffer.Update(Rec.GetRecId());
 }
 ```
-###TWinAggr
+###TWinAggr - x
 * TWinAggr.OnAddRec(const TRec& Rec); // call OnStep
 * TWinAggr.OnTime(const uint64& TmMsec); // call OnStep
 * TWinAggr.OnStep(); // same as now OnAddRec
@@ -279,7 +279,7 @@ void TResampler::OnAddRec(const TRec& Rec) {
 	RefreshInterpolators(RecTmMSecs);
 }
 ```
-###TFtrExtAggr
+###TFtrExtAggr - x
 TFtrExtAggr.OnAddRec(const TRec& Rec); // same as now
 TFtrExtAggr.OnTime(...); // do nothing
 TFtrExtAggr.OnStep(); // do nothing
@@ -288,7 +288,7 @@ void TFtrExtAggr::OnAddRec(const TRec& Rec) {
 	FtrSpace->GetFullV(Rec, Vec);
 }
 ```
-###TOnlineHistogram
+###TOnlineHistogram - x
 * .OnAddRec(const TRec& Rec); // call OnStep
 * .OnTime(const uint64& TmMsec); // call OnStep
 * .OnStep(); // same as OnAddRec now
@@ -312,7 +312,7 @@ void TOnlineHistogram::OnAddRec(const TRec& Rec) {
 
 
 ```
-###TTDigest
+###TTDigest - x
 * TTDigest.OnAddRec(const TRec& Rec) // currently doesn't use timestamp
 * .OnAddRec(const TRec& Rec); // call OnStep
 * .OnTime(const uint64& TmMsec); // call OnStep
@@ -336,7 +336,7 @@ void TTDigest::Update(const double& V, const double& Count) {
 	MergeValues();
 }
 ```
-###TChiSquare
+###TChiSquare - x
 * .OnAddRec(const TRec& Rec); // call OnStep
 * .OnTime(const uint64& TmMsec); // call OnStep
 * .OnStep(); // same as OnAddRec now
@@ -374,29 +374,7 @@ void TChiSquare::Update(const TFltV& OutValVX, const TFltV& OutValVY) {
 	}
 }
 ```
-###TOnlineSlottedHistogram
-* .OnAddRec(const TRec& Rec); // call OnStep
-* .OnTime(const uint64& TmMsec); // call OnStep
-* .OnStep(); // same as OnAddRec now
-```
-void TOnlineSlottedHistogram::OnAddRec(const TRec& Rec) {
-	if (BufferedP) {
-		LastTm = InAggrValBuffer->GetInTmMSecs();
-		Model->Add(InAggrValBuffer->GetInTmMSecs(), (int)InAggrValBuffer->GetInVal());
-		TFltV ForgetV;
-		TUInt64V ForgetTmV;
-		InAggrValBuffer->GetOutValV(ForgetV);
-		InAggrValBuffer->GetOutTmMSecsV(ForgetTmV);
-		for (int ElN = 0; ElN < ForgetV.Len(); ElN++) {
-			Model->Remove(ForgetTmV[ElN], (int)ForgetV[ElN]);
-		}
-	} else {
-		LastTm = InAggrVal->GetTmMSecs();
-		Model->Add(InAggrVal->GetTmMSecs(), (int)InAggrVal->GetFlt());
-	}
-}
-```
-###TVecDiff
+###TVecDiff - x
 * .OnAddRec(const TRec& Rec); // call OnStep
 * .OnTime(const uint64& TmMsec); // call OnStep
 * .OnStep(); // do nothing /_(o.o)_/
